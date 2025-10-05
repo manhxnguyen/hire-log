@@ -1,0 +1,88 @@
+<div class="space-y-4 md:space-y-6">
+  <!-- Page Header -->
+  <div class="flex justify-between items-center">
+    <h1 class="text-2xl md:text-3xl font-bold">📄 My Applications</h1>
+  </div>
+
+  <!-- Filter by Status -->
+  <div class="card bg-base-100 shadow-lg">
+    <div class="card-body p-3 md:p-6">
+      <div class="flex flex-wrap gap-2">
+        <%= link_to "All", applications_path, class: "btn btn-xs md:btn-sm #{params[:status].blank? ? 'btn-primary' : 'btn-ghost'}" %>
+        <% Application::STATUSES.each do |status| %>
+          <%= link_to status.titleize, applications_path(status: status), class: "btn btn-xs md:btn-sm #{params[:status] == status ? 'btn-primary' : 'btn-ghost'}" %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+
+  <!-- Applications List -->
+  <% if @applications.any? %>
+    <div class="space-y-3 md:space-y-4">
+      <% @applications.each do |application| %>
+        <div class="card bg-base-100 shadow-lg hover:shadow-xl transition-shadow">
+          <div class="card-body p-4 md:p-6">
+            <div class="flex flex-col lg:flex-row justify-between items-start gap-3">
+              <div class="flex-1 w-full lg:w-auto">
+                <h2 class="card-title text-base md:text-xl mb-2">
+                  <%= link_to application.job_title, application, class: "link link-hover break-words" %>
+                </h2>
+                <p class="text-sm md:text-base text-base-content/70 mb-3">
+                  <%= link_to application.company_name, application.job.company, class: "link link-primary" %>
+                </p>
+
+                <div class="flex flex-wrap gap-2">
+                  <span class="badge badge-<%= status_badge_color(application.status) %> badge-sm md:badge-lg">
+                    <%= application.human_readable_status %>
+                  </span>
+                  <% if application.job.location_type %>
+                    <span class="badge badge-info badge-sm md:badge-md"><%= application.job.human_readable_location_type %></span>
+                  <% end %>
+                  <% if application.job.employment_type %>
+                    <span class="badge badge-secondary badge-sm md:badge-md"><%= application.job.human_readable_employment_type %></span>
+                  <% end %>
+                </div>
+
+                <div class="flex flex-wrap gap-3 md:gap-4 mt-3 text-xs md:text-sm">
+                  <% if application.applied_at %>
+                    <span class="text-base-content/70">
+                      📅 <%= time_ago_in_words(application.applied_at) %> ago
+                    </span>
+                  <% end %>
+                  <% if application.hr_name %>
+                    <span class="text-base-content/70 truncate max-w-[150px] md:max-w-none">👤 <%= application.hr_name %></span>
+                  <% end %>
+                  <% if application.interview_count > 0 %>
+                    <span class="text-base-content/70">🎤 <%= application.interview_count %> interviews</span>
+                  <% end %>
+                  <% if application.next_interview %>
+                    <span class="badge badge-warning badge-sm md:badge-md">Next: <%= format_datetime(application.next_interview.interview_date) %></span>
+                  <% end %>
+                </div>
+              </div>
+
+              <div class="flex flex-row lg:flex-col gap-2 w-full lg:w-auto">
+                <%= link_to "View", application, class: "btn btn-primary btn-sm flex-1 lg:flex-initial" %>
+                <%= link_to export_application_pdf_path(application), class: "btn btn-ghost btn-sm flex-1 lg:flex-initial" do %>
+                  📄 PDF
+                <% end %>
+              </div>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  <% else %>
+    <div class="card bg-base-100 shadow-lg">
+      <div class="card-body text-center py-8 md:py-12 px-4">
+        <p class="text-lg md:text-xl text-base-content/60">No applications yet.</p>
+        <p class="text-sm md:text-base text-base-content/40">Start by browsing jobs and creating your first application!</p>
+        <%= link_to jobs_path, class: "btn btn-primary mt-4 w-full sm:w-auto" do %>
+          Browse Jobs
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+</div>
+
+<%= content_for :title, "Applications - HireLog" %>

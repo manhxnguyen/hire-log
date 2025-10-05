@@ -1,0 +1,16 @@
+<div class="max-w-4xl mx-auto">
+  <div class="card bg-base-100 shadow-lg">
+    <div class="card-body">
+      <h1 class="card-title text-2xl mb-4">📝 New Application</h1>
+      <div class="alert alert-info mb-4">
+        <div>
+          <strong>Job:</strong> <%= @job.job_title %><br>
+          <strong>Company:</strong> <%= @job.company.name %>
+        </div>
+      </div>
+      <%= render "form", application: @application, job: @job %>
+    </div>
+  </div>
+</div>
+
+<%= content_for :title, "New Application - HireLog" %>

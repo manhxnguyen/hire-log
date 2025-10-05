@@ -1,0 +1,144 @@
+<div class="space-y-6">
+  <!-- Company Header -->
+  <div class="card bg-base-100 shadow-lg">
+    <div class="card-body">
+      <div class="flex justify-between items-start">
+        <div class="flex-1">
+          <h1 class="text-3xl font-bold mb-2">
+            <%= @company.name %>
+            <% if @company.company_type %>
+              <span class="badge badge-lg"><%= @company.company_type.humanize %></span>
+            <% end %>
+          </h1>
+
+          <div class="space-y-2 text-base-content/70">
+            <% if @company.location %>
+              <p class="flex items-center gap-2">
+                📍 <%= @company.location %>
+              </p>
+            <% end %>
+
+            <% if @company.website %>
+              <p>
+                🌐 <%= link_to @company.website, @company.website, target: "_blank", class: "link link-primary" %>
+              </p>
+            <% end %>
+
+            <% if @company.rating %>
+              <div class="flex items-center gap-2">
+                <% @company.rating.times do %>⭐<% end %>
+                <span>(<%= @company.rating %>/5)</span>
+              </div>
+            <% end %>
+          </div>
+
+          <% if @company.notes.present? %>
+            <div class="mt-4">
+              <h3 class="font-bold mb-2">Notes:</h3>
+              <p class="text-base-content/80 whitespace-pre-wrap"><%= @company.notes %></p>
+            </div>
+          <% end %>
+        </div>
+
+        <div class="dropdown dropdown-end">
+          <div tabindex="0" role="button" class="btn btn-ghost btn-sm">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+              <path d="M10 6a2 2 0 110-4 2 2 0 010 4zM10 12a2 2 0 110-4 2 2 0 010 4zM10 18a2 2 0 110-4 2 2 0 010 4z" />
+            </svg>
+          </div>
+          <ul tabindex="0" class="dropdown-content z-[1] menu p-2 shadow bg-base-100 rounded-box w-52">
+            <li><%= link_to "Edit", edit_company_path(@company) %></li>
+            <li><%= link_to "Delete", @company, data: { turbo_method: :delete, turbo_confirm: "Are you sure?" }, class: "text-error" %></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="stats stats-horizontal shadow mt-4">
+        <div class="stat">
+          <div class="stat-title">Total Jobs</div>
+          <div class="stat-value text-primary"><%= @company.job_count %></div>
+        </div>
+        <div class="stat">
+          <div class="stat-title">Total Applications</div>
+          <div class="stat-value text-secondary"><%= @company.total_applications_count %></div>
+        </div>
+        <div class="stat">
+          <div class="stat-title">Active Applications</div>
+          <div class="stat-value text-success"><%= @company.active_applications_count %></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Jobs Section -->
+  <div class="card bg-base-100 shadow-lg">
+    <div class="card-body">
+      <div class="flex justify-between items-center mb-4">
+        <h2 class="card-title text-2xl">💼 Jobs</h2>
+        <%= link_to new_company_job_path(@company), class: "btn btn-primary btn-sm" do %>
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd" />
+          </svg>
+          Add Job
+        <% end %>
+      </div>
+
+      <% if @jobs.any? %>
+        <div class="space-y-4">
+          <% @jobs.each do |job| %>
+            <div class="card bg-base-200 hover:shadow-md transition-shadow">
+              <div class="card-body">
+                <div class="flex justify-between items-start">
+                  <div class="flex-1">
+                    <h3 class="font-bold text-lg"><%= job.job_title %></h3>
+
+                    <div class="flex flex-wrap gap-2 mt-2">
+                      <% if job.job_id %>
+                        <span class="badge badge-outline">ID: <%= job.job_id %></span>
+                      <% end %>
+                      <% if job.location_type %>
+                        <span class="badge badge-info"><%= job.human_readable_location_type %></span>
+                      <% end %>
+                      <% if job.employment_type %>
+                        <span class="badge badge-secondary"><%= job.human_readable_employment_type %></span>
+                      <% end %>
+                      <% if job.salary_range %>
+                        <span class="badge badge-success"><%= job.salary_range %></span>
+                      <% end %>
+                    </div>
+
+                    <div class="flex gap-4 mt-2 text-sm text-base-content/70">
+                      <span><%= job.applications_count %> applications</span>
+                      <span>Created <%= time_ago_in_words(job.created_at) %> ago</span>
+                    </div>
+                  </div>
+
+                  <div class="flex gap-2">
+                    <%= link_to "View", job, class: "btn btn-ghost btn-sm" %>
+                    <%= link_to new_job_application_path(job), class: "btn btn-primary btn-sm" do %>
+                      Apply
+                    <% end %>
+                  </div>
+                </div>
+              </div>
+            </div>
+          <% end %>
+        </div>
+      <% else %>
+        <div class="text-center py-8 text-base-content/60">
+          <p>No jobs posted yet.</p>
+          <%= link_to "Add the first job", new_company_job_path(@company), class: "btn btn-primary btn-sm mt-2" %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <!-- Back Button -->
+  <div>
+    <%= link_to companies_path, class: "btn btn-ghost" do %>
+      ← Back to Companies
+    <% end %>
+  </div>
+</div>
+
+<%= content_for :title, "#{@company.name} - HireLog" %>

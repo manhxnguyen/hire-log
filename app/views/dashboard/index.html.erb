@@ -1,0 +1,224 @@
+<div class="space-y-4 md:space-y-6">
+  <!-- Page Header -->
+  <div class="flex justify-between items-center">
+    <h1 class="text-2xl md:text-3xl font-bold">📊 Dashboard</h1>
+  </div>
+
+  <!-- Statistics Cards -->
+  <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 md:gap-4">
+    <div class="stat bg-base-100 shadow-lg rounded-lg p-3 md:p-4">
+      <div class="stat-figure text-primary hidden md:block">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" class="inline-block w-8 h-8 stroke-current">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+        </svg>
+      </div>
+      <div class="stat-title text-xs md:text-sm">Companies</div>
+      <div class="stat-value text-primary text-xl md:text-3xl"><%= @stats[:total_companies] %></div>
+      <div class="stat-desc text-xs hidden sm:block"><%= link_to "View all →", companies_path, class: "link link-primary" %></div>
+    </div>
+
+    <div class="stat bg-base-100 shadow-lg rounded-lg p-3 md:p-4">
+      <div class="stat-figure text-secondary hidden md:block">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" class="inline-block w-8 h-8 stroke-current">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+        </svg>
+      </div>
+      <div class="stat-title text-xs md:text-sm">Jobs</div>
+      <div class="stat-value text-secondary text-xl md:text-3xl"><%= @stats[:total_jobs] %></div>
+      <div class="stat-desc text-xs hidden sm:block"><%= link_to "View all →", jobs_path, class: "link link-secondary" %></div>
+    </div>
+
+    <div class="stat bg-base-100 shadow-lg rounded-lg p-3 md:p-4">
+      <div class="stat-figure text-accent hidden md:block">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" class="inline-block w-8 h-8 stroke-current">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+        </svg>
+      </div>
+      <div class="stat-title text-xs md:text-sm">Applications</div>
+      <div class="stat-value text-accent text-xl md:text-3xl"><%= @stats[:total_applications] %></div>
+      <div class="stat-desc text-xs hidden sm:block"><%= link_to "View all →", applications_path, class: "link link-accent" %></div>
+    </div>
+
+    <div class="stat bg-base-100 shadow-lg rounded-lg p-3 md:p-4">
+      <div class="stat-figure text-success hidden md:block">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" class="inline-block w-8 h-8 stroke-current">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+        </svg>
+      </div>
+      <div class="stat-title text-xs md:text-sm">Active</div>
+      <div class="stat-value text-success text-xl md:text-3xl"><%= @stats[:active_applications] %></div>
+      <div class="stat-desc text-xs hidden sm:block">Active apps</div>
+    </div>
+
+    <div class="stat bg-base-100 shadow-lg rounded-lg p-3 md:p-4">
+      <div class="stat-figure text-warning hidden md:block">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" class="inline-block w-8 h-8 stroke-current">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+        </svg>
+      </div>
+      <div class="stat-title text-xs md:text-sm">Interviews</div>
+      <div class="stat-value text-warning text-xl md:text-3xl"><%= @stats[:upcoming_interviews] %></div>
+      <div class="stat-desc text-xs hidden sm:block">Upcoming</div>
+    </div>
+  </div>
+
+  <!-- Applications by Status Chart -->
+  <div class="card bg-base-100 shadow-lg">
+    <div class="card-body p-4 md:p-6">
+      <h2 class="card-title text-lg md:text-xl">Applications by Status</h2>
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 md:gap-4 mt-4">
+        <% Application::STATUSES.each do |status| %>
+          <div class="stat bg-base-200 rounded-lg p-3">
+            <div class="stat-title text-xs"><%= status.titleize %></div>
+            <div class="stat-value text-xl md:text-2xl"><%= @applications_by_status[status] || 0 %></div>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+
+  <!-- Two Column Layout -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-6">
+    <!-- Recent Applications -->
+    <div class="card bg-base-100 shadow-lg">
+      <div class="card-body p-4 md:p-6">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-4">
+          <h2 class="card-title text-lg md:text-xl">Recent Applications</h2>
+          <%= link_to "View all →", applications_path, class: "link link-primary text-sm" %>
+        </div>
+
+        <% if @recent_applications.any? %>
+          <div class="overflow-x-auto -mx-4 md:mx-0">
+            <table class="table table-zebra table-sm md:table-md">
+              <tbody>
+                <% @recent_applications.each do |application| %>
+                  <tr>
+                    <td class="p-2 md:p-3">
+                      <div class="font-bold text-sm md:text-base truncate max-w-[150px] md:max-w-none"><%= application.job_title %></div>
+                      <div class="text-xs md:text-sm opacity-50 truncate"><%= application.company_name %></div>
+                    </td>
+                    <td class="p-2 md:p-3">
+                      <span class="badge badge-<%= status_badge_color(application.status) %> badge-sm md:badge-md">
+                        <span class="hidden sm:inline"><%= application.human_readable_status %></span>
+                        <span class="sm:hidden"><%= application.status[0..2] %></span>
+                      </span>
+                    </td>
+                    <td class="p-2 md:p-3">
+                      <%= link_to "View", application, class: "btn btn-ghost btn-xs" %>
+                    </td>
+                  </tr>
+                <% end %>
+              </tbody>
+            </table>
+          </div>
+        <% else %>
+          <div class="text-center py-6 md:py-8 text-base-content/60">
+            <p class="text-sm md:text-base">No applications yet.</p>
+            <p class="text-xs md:text-sm"><%= link_to "Create your first application", companies_path, class: "link link-primary" %></p>
+          </div>
+        <% end %>
+      </div>
+    </div>
+
+    <!-- Upcoming Interviews -->
+    <div class="card bg-base-100 shadow-lg">
+      <div class="card-body p-4 md:p-6">
+        <h2 class="card-title text-lg md:text-xl">Upcoming Interviews</h2>
+
+        <% if @upcoming_interviews.any? %>
+          <div class="space-y-2 md:space-y-3">
+            <% @upcoming_interviews.each do |interview| %>
+              <div class="alert alert-info p-3 md:p-4">
+                <div class="w-full">
+                  <div class="font-bold text-sm md:text-base truncate"><%= interview.round_name %></div>
+                  <div class="text-xs md:text-sm truncate"><%= interview.application.job_title %> at <%= interview.application.company_name %></div>
+                  <div class="text-xs opacity-70 mt-1">
+                    <%= interview.formatted_date %>
+                  </div>
+                </div>
+                <%= link_to "View", interview.application, class: "btn btn-ghost btn-xs flex-shrink-0" %>
+              </div>
+            <% end %>
+          </div>
+        <% else %>
+          <div class="text-center py-6 md:py-8 text-base-content/60 text-sm md:text-base">
+            No upcoming interviews scheduled.
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Companies -->
+  <div class="card bg-base-100 shadow-lg">
+    <div class="card-body p-4 md:p-6">
+      <h2 class="card-title text-lg md:text-xl">Top Companies by Applications</h2>
+
+      <% if @companies_with_most_applications.any? %>
+        <div class="overflow-x-auto -mx-4 md:mx-0">
+          <table class="table table-sm md:table-md">
+            <thead>
+              <tr>
+                <th class="p-2 md:p-3">Company</th>
+                <th class="p-2 md:p-3 hidden sm:table-cell">Type</th>
+                <th class="p-2 md:p-3 hidden md:table-cell">Rating</th>
+                <th class="p-2 md:p-3">Apps</th>
+                <th class="p-2 md:p-3"></th>
+              </tr>
+            </thead>
+            <tbody>
+              <% @companies_with_most_applications.each do |company| %>
+                <tr>
+                  <td class="p-2 md:p-3">
+                    <div class="font-bold text-sm md:text-base truncate max-w-[120px] md:max-w-none"><%= company.name %></div>
+                    <div class="text-xs md:text-sm opacity-50 truncate hidden lg:block"><%= company.location %></div>
+                  </td>
+                  <td class="p-2 md:p-3 hidden sm:table-cell">
+                    <span class="badge badge-sm md:badge-md"><%= company.company_type&.humanize || 'N/A' %></span>
+                  </td>
+                  <td class="p-2 md:p-3 hidden md:table-cell">
+                    <% if company.rating %>
+                      <div class="rating rating-sm">
+                        <% company.rating.times do %>
+                          <span class="text-xs">⭐</span>
+                        <% end %>
+                      </div>
+                    <% else %>
+                      <span class="text-xs md:text-sm opacity-50">N/A</span>
+                    <% end %>
+                  </td>
+                  <td class="p-2 md:p-3">
+                    <span class="badge badge-primary badge-sm md:badge-md"><%= company.applications_count %></span>
+                  </td>
+                  <td class="p-2 md:p-3">
+                    <%= link_to "View", company, class: "btn btn-ghost btn-xs" %>
+                  </td>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
+        </div>
+      <% else %>
+        <div class="text-center py-6 md:py-8 text-base-content/60 text-sm md:text-base">
+          No companies yet.
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>
+
+<% content_for :head do %>
+  <% define_singleton_method :status_badge_color do |status| %>
+    <% case status %>
+    <% when 'saved' then 'neutral' %>
+    <% when 'applied' then 'info' %>
+    <% when 'interviewing' then 'warning' %>
+    <% when 'offer' then 'success' %>
+    <% when 'rejected' then 'error' %>
+    <% when 'withdrawn' then 'ghost' %>
+    <% else 'neutral' %>
+    <% end %>
+  <% end %>
+<% end %>
+
+<%= content_for :title, "Dashboard - HireLog" %>

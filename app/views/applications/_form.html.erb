@@ -1,0 +1,74 @@
+<%= form_with(model: [:job, application], class: "space-y-4") do |form| %>
+  <% if application.errors.any? %>
+    <div class="alert alert-error">
+      <h2 class="font-bold"><%= pluralize(application.errors.count, "error") %> prohibited this application from being saved:</h2>
+      <ul class="list-disc list-inside">
+        <% application.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="form-control">
+    <%= form.label :status, "Application Status *", class: "label" %>
+    <%= form.select :status,
+        options_for_select(Application::STATUSES.map { |s| [s.titleize, s] }, application.status || 'saved'),
+        {},
+        class: "select select-bordered w-full" %>
+  </div>
+
+  <div class="form-control">
+    <%= form.label :applied_at, "Applied Date", class: "label" %>
+    <%= form.datetime_local_field :applied_at, class: "input input-bordered w-full" %>
+    <label class="label">
+      <span class="label-text-alt">Leave empty to auto-set when status changes to 'applied'</span>
+    </label>
+  </div>
+
+  <div class="divider">HR Information</div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div class="form-control">
+      <%= form.label :hr_name, "HR Name", class: "label" %>
+      <%= form.text_field :hr_name, class: "input input-bordered w-full", placeholder: "e.g., Jane Smith" %>
+    </div>
+
+    <div class="form-control">
+      <%= form.label :hr_linkedin, "HR LinkedIn Profile", class: "label" %>
+      <%= form.url_field :hr_linkedin, class: "input input-bordered w-full", placeholder: "https://linkedin.com/in/..." %>
+    </div>
+  </div>
+
+  <div class="divider">Referral Information</div>
+
+  <div class="form-control">
+    <label class="label cursor-pointer justify-start gap-2">
+      <%= form.check_box :asked_referral, class: "checkbox checkbox-primary" %>
+      <span class="label-text">Asked for referral?</span>
+    </label>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div class="form-control">
+      <%= form.label :referral_name, "Referral Name", class: "label" %>
+      <%= form.text_field :referral_name, class: "input input-bordered w-full", placeholder: "e.g., John Doe" %>
+    </div>
+
+    <div class="form-control">
+      <%= form.label :referral_linkedin, "Referral LinkedIn Profile", class: "label" %>
+      <%= form.url_field :referral_linkedin, class: "input input-bordered w-full", placeholder: "https://linkedin.com/in/..." %>
+    </div>
+  </div>
+
+  <div class="form-control">
+    <%= form.label :notes, class: "label" %>
+    <%= form.text_area :notes, rows: 4, class: "textarea textarea-bordered w-full", placeholder: "Notes about this application..." %>
+  </div>
+
+  <div class="flex gap-2 justify-end">
+    <%= link_to "Cancel", application.persisted? ? application : (application.job || applications_path), class: "btn btn-ghost" %>
+    <%= form.submit class: "btn btn-primary" %>
+  </div>
+<% end %>
+

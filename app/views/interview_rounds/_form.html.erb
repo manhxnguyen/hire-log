@@ -1,0 +1,56 @@
+<%= form_with(model: [:application, interview_round], class: "space-y-4") do |form| %>
+  <% if interview_round.errors.any? %>
+    <div class="alert alert-error">
+      <h2 class="font-bold"><%= pluralize(interview_round.errors.count, "error") %> prohibited this interview round from being saved:</h2>
+      <ul class="list-disc list-inside">
+        <% interview_round.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="form-control">
+    <%= form.label :round_name, "Round Name *", class: "label" %>
+    <%= form.text_field :round_name, class: "input input-bordered w-full", placeholder: "e.g., Technical Interview, HR Screening" %>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div class="form-control">
+      <%= form.label :interview_type, class: "label" %>
+      <%= form.select :interview_type,
+          options_for_select(InterviewRound::INTERVIEW_TYPES.map { |t| [t.humanize, t] }, interview_round.interview_type),
+          { include_blank: "Select interview type..." },
+          class: "select select-bordered w-full" %>
+    </div>
+
+    <div class="form-control">
+      <%= form.label :interview_date, "Interview Date & Time", class: "label" %>
+      <%= form.datetime_local_field :interview_date, class: "input input-bordered w-full" %>
+    </div>
+  </div>
+
+  <div class="form-control">
+    <%= form.label :interviewers, "Interviewers", class: "label" %>
+    <%= form.text_field :interviewers, class: "input input-bordered w-full", placeholder: "e.g., John Doe, Jane Smith" %>
+    <label class="label">
+      <span class="label-text-alt">Enter interviewer names separated by commas</span>
+    </label>
+  </div>
+
+  <div class="form-control">
+    <%= form.label :notes, "Notes (Before Interview)", class: "label" %>
+    <%= form.text_area :notes, rows: 4, class: "textarea textarea-bordered w-full", placeholder: "Preparation notes, topics to cover, questions to ask..." %>
+  </div>
+
+  <div class="form-control">
+    <%= form.label :feedback, "Feedback (After Interview)", class: "label" %>
+    <%= form.text_area :feedback, rows: 4, class: "textarea textarea-bordered w-full", placeholder: "Interview feedback, impressions, follow-up items..." %>
+  </div>
+
+  <div class="flex gap-2 justify-end">
+    <%= link_to "Cancel", interview_round.persisted? ? interview_round.application : (interview_round.application || applications_path), class: "btn btn-ghost" %>
+    <%= form.submit class: "btn btn-primary" %>
+  </div>
+<% end %>
+
