@@ -1,0 +1,16 @@
+<div class="dropdown dropdown-end">
+  <div tabindex="0" role="button" class="btn btn-ghost btn-sm gap-2" aria-label="<%= t('layouts.locale_switcher.label') %>">
+    <i class="fa-solid fa-language text-lg" aria-hidden="true"></i>
+    <span class="uppercase"><%= I18n.locale %></span>
+  </div>
+  <ul tabindex="0" class="menu dropdown-content z-50 mt-2 w-44 rounded-box bg-base-100 p-2 shadow">
+    <% { en: t('layouts.locale_switcher.en'), vi: t('layouts.locale_switcher.vi') }.each do |locale, name| %>
+      <li>
+        <%= button_to name, locale_path, method: :patch, params: { locale: },
+                      class: (I18n.locale == locale ? 'menu-active' : nil),
+                      form: { data: { turbo: false } },
+                      lang: locale %>
+      </li>
+    <% end %>
+  </ul>
+</div>

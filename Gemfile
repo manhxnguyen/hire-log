@@ -76,3 +76,5 @@ group :test do
   gem 'webmock', '~> 5.1'
   gem 'vcr', '~> 6.4'
 end
+
+gem 'rails-i18n', '~> 8.1'

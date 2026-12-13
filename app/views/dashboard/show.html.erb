@@ -1,0 +1,14 @@
+<% content_for :title, t('.title') %>
+<% add_breadcrumb t('.title') %>
+
+<section class="mx-auto max-w-3xl">
+  <h1 class="mb-6 text-2xl font-bold"><%= t('.title') %></h1>
+
+  <div class="card border border-base-300 bg-base-200">
+    <div class="card-body items-center text-center">
+      <i class="fa-solid fa-briefcase text-5xl text-primary" aria-hidden="true"></i>
+      <h2 class="card-title"><%= t('.empty.heading') %></h2>
+      <p class="text-base-content/70"><%= t('.empty.body') %></p>
+    </div>
+  </div>
+</section>
