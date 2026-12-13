@@ -1,5 +1,13 @@
 ---
 vi:
+  activerecord:
+    attributes:
+      user:
+        email_address: Email
+        password: Mật khẩu
+        password_confirmation: Xác nhận mật khẩu
+    models:
+      user: Người dùng
   dashboard:
     show:
       empty:
@@ -25,5 +33,59 @@ vi:
       label: Đổi giao diện
       light: Sáng
       system: Theo hệ thống
+    user_menu:
+      label: Menu tài khoản
+      sign_out: Đăng xuất
   navigation:
     dashboard: Tổng quan
+  passwords:
+    create:
+      sent: Nếu email này đã có tài khoản, chúng tôi đã gửi hướng dẫn đặt lại mật khẩu.
+    edit:
+      submit: Lưu mật khẩu
+      title: Đặt mật khẩu mới
+    invalid_token: Link đặt lại mật khẩu không hợp lệ hoặc đã hết hạn. Vui lòng yêu cầu link mới.
+    new:
+      back: Quay lại đăng nhập
+      intro: Nhập email của bạn, chúng tôi sẽ gửi link để bạn đặt mật khẩu mới.
+      submit: Gửi link đặt lại
+      title: Quên mật khẩu?
+    rate_limited: Bạn đã thử quá nhiều lần. Vui lòng thử lại sau vài phút.
+    update:
+      updated: Mật khẩu đã được đặt lại. Vui lòng đăng nhập.
+  passwords_mailer:
+    reset:
+      action: Đặt mật khẩu mới
+      expires: Link này sẽ hết hạn sau %{time}.
+      greeting: Xin chào,
+      ignore: Nếu bạn không yêu cầu việc này, hãy bỏ qua email. Mật khẩu của bạn sẽ không thay đổi.
+      intro: Chúng tôi nhận được yêu cầu đặt lại mật khẩu cho tài khoản Hirelog của bạn. Hãy dùng link bên dưới để đặt mật khẩu mới.
+      subject: Đặt lại mật khẩu Hirelog
+  registrations:
+    create:
+      welcome: Chào mừng bạn đến với Hirelog!
+    new:
+      have_account: Đã có tài khoản?
+      password_hint:
+        other: Tối thiểu %{count} ký tự.
+      sign_in: Đăng nhập
+      submit: Tạo tài khoản
+      title: Tạo tài khoản
+    rate_limited: Bạn đã thử quá nhiều lần. Vui lòng thử lại sau vài phút.
+  sessions:
+    create:
+      invalid: Email hoặc mật khẩu không đúng.
+      signed_in: Đăng nhập thành công.
+    destroy:
+      signed_out: Bạn đã đăng xuất.
+    new:
+      forgot_password: Quên mật khẩu?
+      no_account: Chưa có tài khoản?
+      sign_up: Tạo tài khoản
+      submit: Đăng nhập
+      title: Đăng nhập
+    rate_limited: Bạn đã đăng nhập sai quá nhiều lần. Vui lòng thử lại sau vài phút.
+  shared:
+    form_errors:
+      heading:
+        other: 'Vui lòng sửa %{count} lỗi sau:'

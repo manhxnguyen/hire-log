@@ -1,4 +1,6 @@
 RSpec.describe 'Content Security Policy' do
+  before { sign_in create(:user) }
+
   subject(:policy) do
     get root_path
     response.headers['Content-Security-Policy']
@@ -27,5 +29,12 @@ RSpec.describe 'Content Security Policy' do
     script_tags = response.body.scan(/<script\b[^>]*>/)
     expect(script_tags).not_to be_empty
     expect(script_tags).to all(include(%(nonce="#{nonce}")))
+  end
+
+  it 'sends the same policy on the sign-in page' do
+    delete session_path
+    get new_session_path
+
+    expect(response.headers['Content-Security-Policy']).to match(/script-src 'self' 'nonce-[^']+'/)
   end
 end

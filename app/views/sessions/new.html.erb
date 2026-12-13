@@ -1,0 +1,27 @@
+<% content_for :title, t('.title') %>
+
+<h1 class="card-title justify-center text-xl"><%= t('.title') %></h1>
+
+<%= form_with url: session_path, class: 'flex flex-col gap-3' do |form| %>
+  <fieldset class="fieldset">
+    <%= form.label :email_address, User.human_attribute_name(:email_address), class: 'fieldset-legend' %>
+    <%= form.email_field :email_address, value: @email_address, required: true, autofocus: true,
+                         autocomplete: 'username', maxlength: User::EMAIL_MAX_LENGTH, class: 'input w-full' %>
+  </fieldset>
+
+  <fieldset class="fieldset">
+    <%= form.label :password, User.human_attribute_name(:password), class: 'fieldset-legend' %>
+    <%= form.password_field :password, required: true, autocomplete: 'current-password',
+                            maxlength: 72, class: 'input w-full' %>
+  </fieldset>
+
+  <%= form.submit t('.submit'), class: 'btn btn-primary w-full' %>
+<% end %>
+
+<div class="flex flex-col items-center gap-1 text-sm">
+  <%= link_to t('.forgot_password'), new_password_path, class: 'link link-hover' %>
+  <span>
+    <%= t('.no_account') %>
+    <%= link_to t('.sign_up'), new_registration_path, class: 'link link-primary' %>
+  </span>
+</div>

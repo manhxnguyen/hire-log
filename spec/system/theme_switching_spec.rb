@@ -4,7 +4,7 @@ RSpec.describe 'Switching the theme', :js do
   end
 
   it 'applies light, dark and system themes and keeps the choice after a reload' do
-    visit root_path
+    sign_in create(:user)
     expect(html_theme).to be_nil
 
     find('[aria-label="Change theme"]').click

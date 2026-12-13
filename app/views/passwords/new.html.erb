@@ -1,0 +1,18 @@
+<% content_for :title, t('.title') %>
+
+<h1 class="card-title justify-center text-xl"><%= t('.title') %></h1>
+<p class="text-center text-sm text-base-content/70"><%= t('.intro') %></p>
+
+<%= form_with url: passwords_path, class: 'flex flex-col gap-3' do |form| %>
+  <fieldset class="fieldset">
+    <%= form.label :email_address, User.human_attribute_name(:email_address), class: 'fieldset-legend' %>
+    <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: 'username',
+                         maxlength: User::EMAIL_MAX_LENGTH, class: 'input w-full' %>
+  </fieldset>
+
+  <%= form.submit t('.submit'), class: 'btn btn-primary w-full' %>
+<% end %>
+
+<p class="text-center text-sm">
+  <%= link_to t('.back'), new_session_path, class: 'link link-hover' %>
+</p>

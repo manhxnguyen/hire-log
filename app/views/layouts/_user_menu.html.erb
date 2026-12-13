@@ -1,0 +1,17 @@
+<% if (user = Current.user) %>
+  <div class="dropdown dropdown-end">
+    <div tabindex="0" role="button" class="btn btn-ghost btn-sm gap-2" aria-label="<%= t('layouts.user_menu.label') %>">
+      <i class="fa-solid fa-circle-user text-lg" aria-hidden="true"></i>
+      <span class="hidden max-w-48 truncate sm:inline"><%= user.email_address %></span>
+    </div>
+    <ul tabindex="0" class="menu dropdown-content z-50 mt-2 w-56 rounded-box bg-base-100 p-2 shadow">
+      <li class="menu-title truncate sm:hidden"><%= user.email_address %></li>
+      <li>
+        <%= button_to session_path, method: :delete, form: { data: { turbo: false } } do %>
+          <i class="fa-solid fa-right-from-bracket w-5 text-center" aria-hidden="true"></i>
+          <%= t('layouts.user_menu.sign_out') %>
+        <% end %>
+      </li>
+    </ul>
+  </div>
+<% end %>

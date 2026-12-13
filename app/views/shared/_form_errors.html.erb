@@ -1,0 +1,14 @@
+<%# locals: (record:) %>
+<% if record.errors.any? %>
+  <div role="alert" class="alert alert-error alert-soft items-start" id="error_explanation">
+    <i class="fa-solid fa-circle-exclamation mt-0.5" aria-hidden="true"></i>
+    <div>
+      <p class="font-semibold"><%= t('shared.form_errors.heading', count: record.errors.count) %></p>
+      <ul class="list-inside list-disc text-sm">
+        <% record.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  </div>
+<% end %>

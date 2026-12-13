@@ -1,4 +1,6 @@
 RSpec.describe 'Locales' do
+  before { sign_in create(:user) }
+
   describe 'PATCH /locale' do
     it 'stores an available locale and redirects back' do
       patch locale_path, params: { locale: 'vi' }, headers: { 'HTTP_REFERER' => root_url }

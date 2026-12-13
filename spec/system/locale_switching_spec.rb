@@ -1,6 +1,6 @@
 RSpec.describe 'Switching the UI language' do
   it 'switches between English and Vietnamese and remembers the choice' do
-    visit root_path
+    sign_in create(:user)
     expect(page).to have_css('h1', text: 'Dashboard')
 
     click_on 'Tiếng Việt'
