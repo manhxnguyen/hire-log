@@ -1,0 +1,25 @@
+require 'capybara/cuprite'
+
+Capybara.register_driver(:cuprite) do |app|
+  Capybara::Cuprite::Driver.new(
+    app,
+    window_size: [ 1400, 900 ],
+    process_timeout: 15,
+    timeout: 10,
+    headless: ENV['HEADLESS'] != 'false',
+    browser_options: ENV['CI'] ? { 'no-sandbox' => nil } : {}
+  )
+end
+
+Capybara.default_max_wait_time = 5
+Capybara.disable_animation = true
+
+RSpec.configure do |config|
+  config.before(:each, type: :system) do
+    driven_by :rack_test
+  end
+
+  config.before(:each, :js, type: :system) do
+    driven_by :cuprite
+  end
+end
