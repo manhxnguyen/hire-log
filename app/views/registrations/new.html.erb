@@ -25,6 +25,7 @@
                             maxlength: 72, class: 'input w-full' %>
   </fieldset>
 
+  <%= hidden_field_tag :time_zone, nil, id: nil, data: { controller: 'time-zone' } %>
   <%= form.submit t('.submit'), class: 'btn btn-primary w-full' %>
 <% end %>
 

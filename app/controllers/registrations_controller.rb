@@ -13,6 +13,7 @@ class RegistrationsController < ApplicationController
 
   def create
     @user = User.new(registration_params)
+    @user.assign_attributes(detected_preferences)
 
     if @user.save
       start_new_session_for @user
@@ -23,6 +24,12 @@ class RegistrationsController < ApplicationController
   end
 
   private
+
+  # The browser's time zone (hidden field) and the language picked before signing up.
+  # Anything unexpected is dropped, so it never blocks the sign-up.
+  def detected_preferences
+    { time_zone: User.canonical_time_zone(params[:time_zone]), locale: session[:locale] }.compact
+  end
 
   def registration_params
     params.expect(user: %i[email_address password password_confirmation])

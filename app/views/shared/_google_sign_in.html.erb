@@ -1,8 +1,10 @@
 <div class="divider text-sm text-base-content/60"><%= t('.or') %></div>
 
-<%# POST (not a link): OmniAuth 2 rejects GET, and button_to adds the CSRF token. %>
+<%# POST (not a link): OmniAuth 2 rejects GET, and button_to adds the CSRF token.
+    time_zone comes back in omniauth.params and is used if Google creates a new account. %>
 <%= button_to '/auth/google_oauth2', method: :post, data: { turbo: false }, class: 'btn btn-outline w-full',
-                                     form: { class: 'w-full' } do %>
+                                     form: { class: 'w-full', data: { controller: 'time-zone' } },
+                                     params: { time_zone: '' } do %>
   <i class="fa-brands fa-google" aria-hidden="true"></i>
   <%= t('.continue') %>
 <% end %>

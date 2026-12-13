@@ -4,7 +4,8 @@ module NavigationHelper
 
   def nav_items
     [
-      NavItem.new(label: t('navigation.dashboard'), icon: 'fa-gauge-high', path: root_path)
+      NavItem.new(label: t('navigation.dashboard'), icon: 'fa-gauge-high', path: root_path),
+      NavItem.new(label: t('navigation.settings'), icon: 'fa-gear', path: settings_path)
     ]
   end
 

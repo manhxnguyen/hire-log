@@ -15,6 +15,15 @@ RSpec.describe 'Google sign-in' do
     expect(response.body).to include('jane@gmail.com')
   end
 
+  it 'uses the browser time zone sent with the Google button for a new account' do
+    mock_google_auth(email: 'jane@gmail.com')
+
+    post '/auth/google_oauth2', params: { time_zone: 'Asia/Ho_Chi_Minh' }
+    follow_redirect!
+
+    expect(User.last.time_zone).to eq('Asia/Ho_Chi_Minh')
+  end
+
   it 'signs in the same user next time' do
     mock_google_auth(uid: 'g-1')
     sign_in_with_google

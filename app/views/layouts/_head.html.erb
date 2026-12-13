@@ -6,9 +6,15 @@
 <%= csrf_meta_tags %>
 <%= csp_meta_tag %>
 
-<%# Apply the saved theme before first paint to avoid a light/dark flash. %>
+<%# Apply the saved theme before first paint to avoid a light/dark flash. A signed-in user's
+    saved theme (data-user-theme) wins over this browser's localStorage and replaces it. %>
 <%= javascript_tag do %>
-  try { const t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t } catch (_) {}
+  try {
+    const root = document.documentElement, saved = root.dataset.userTheme
+    if (saved) localStorage.setItem("theme", saved)
+    const t = saved || localStorage.getItem("theme")
+    if (t === "light" || t === "dark") root.dataset.theme = t; else delete root.dataset.theme
+  } catch (_) {}
 <% end %>
 
 <%= yield :head %>
