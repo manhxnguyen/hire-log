@@ -10,6 +10,15 @@ Rails.application.routes.draw do
   get 'auth/failure', to: 'omniauth_callbacks#failure', as: :omniauth_failure
   resources :passwords, param: :token, only: %i[new create edit update]
 
+  # Settings (spec §3.7): one page, one controller per section.
+  resource :settings, only: :show
+  namespace :settings do
+    resource :profile, only: :update
+    resource :appearance, only: :update
+    resource :ai, only: :update, controller: 'ai'
+    resource :api_key, only: :destroy
+  end
+
   # UI language switcher (en / vi).
   resource :locale, only: :update
 

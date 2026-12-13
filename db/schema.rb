@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_13_091304) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_13_092134) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -39,6 +39,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_13_091304) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.boolean "password_set", default: true, null: false
+    t.string "name"
+    t.string "locale"
+    t.string "theme", default: "system", null: false
+    t.string "time_zone", default: "Etc/UTC", null: false
+    t.text "anthropic_api_key"
+    t.integer "llm_daily_limit", default: 50, null: false
+    t.datetime "api_key_validated_at"
     t.index ["email_address"], name: "index_users_on_email_address", unique: true
   end
 

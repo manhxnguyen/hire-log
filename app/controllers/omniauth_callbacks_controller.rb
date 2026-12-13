@@ -6,7 +6,7 @@ class OmniauthCallbacksController < ApplicationController
              with: -> { redirect_to new_session_path, alert: t('sessions.rate_limited') }
 
   def create
-    if (user = Auth::FromOmniauth.call(request.env['omniauth.auth']))
+    if (user = Auth::FromOmniauth.call(request.env['omniauth.auth'], defaults: new_user_preferences))
       start_new_session_for user
       redirect_to after_authentication_url, notice: t('.signed_in')
     else
@@ -18,5 +18,14 @@ class OmniauthCallbacksController < ApplicationController
   # message is never echoed back to the page.
   def failure
     redirect_to new_session_path, alert: t('.failed')
+  end
+
+  private
+
+  # Same preferences as the email sign-up: browser time zone (sent with the Google button)
+  # and the language chosen before signing in.
+  def new_user_preferences
+    omniauth_params = request.env['omniauth.params'] || {}
+    { time_zone: User.canonical_time_zone(omniauth_params['time_zone']), locale: session[:locale] }
   end
 end

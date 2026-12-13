@@ -166,6 +166,7 @@ search:
 ignore_unused:
   - 'activerecord.attributes.*'
   - 'activerecord.models.*'
+  - 'activerecord.errors.*' # looked up by Active Model validations
 # - '{devise,kaminari,will_paginate}.*'
 # - 'simple_form.{yes,no}'
 # - 'simple_form.{placeholders,hints,labels}.*'
