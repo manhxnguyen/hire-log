@@ -1,2 +1,0 @@
-module InterviewRoundsHelper
-end
