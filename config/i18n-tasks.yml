@@ -162,8 +162,10 @@ search:
 #     - '{devise,simple_form}.*'
 
 ## Consider these keys used:
-# ignore_unused:
-# - 'activerecord.attributes.*'
+# Model/attribute names are used implicitly by Rails (form labels, validation messages).
+ignore_unused:
+  - 'activerecord.attributes.*'
+  - 'activerecord.models.*'
 # - '{devise,kaminari,will_paginate}.*'
 # - 'simple_form.{yes,no}'
 # - 'simple_form.{placeholders,hints,labels}.*'

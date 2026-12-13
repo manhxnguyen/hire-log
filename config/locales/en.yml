@@ -1,5 +1,13 @@
 ---
 en:
+  activerecord:
+    attributes:
+      user:
+        email_address: Email
+        password: Password
+        password_confirmation: Password confirmation
+    models:
+      user: User
   dashboard:
     show:
       empty:
@@ -25,5 +33,61 @@ en:
       label: Change theme
       light: Light
       system: System
+    user_menu:
+      label: Account menu
+      sign_out: Sign out
   navigation:
     dashboard: Dashboard
+  passwords:
+    create:
+      sent: If an account exists for that email, we have sent instructions to reset the password.
+    edit:
+      submit: Save password
+      title: Choose a new password
+    invalid_token: This reset link is invalid or has expired. Please request a new one.
+    new:
+      back: Back to sign in
+      intro: Enter your email and we will send you a link to choose a new password.
+      submit: Send reset link
+      title: Forgot your password?
+    rate_limited: Too many attempts. Please try again in a few minutes.
+    update:
+      updated: Your password has been reset. Please sign in.
+  passwords_mailer:
+    reset:
+      action: Choose a new password
+      expires: This link expires in %{time}.
+      greeting: Hello,
+      ignore: If you did not ask for this, you can ignore this email. Your password will not change.
+      intro: We received a request to reset the password of your Hirelog account. Use the link below to choose a new one.
+      subject: Reset your Hirelog password
+  registrations:
+    create:
+      welcome: Welcome to Hirelog!
+    new:
+      have_account: Already have an account?
+      password_hint:
+        one: At least %{count} character.
+        other: At least %{count} characters.
+      sign_in: Sign in
+      submit: Create account
+      title: Create your account
+    rate_limited: Too many attempts. Please try again in a few minutes.
+  sessions:
+    create:
+      invalid: Incorrect email or password.
+      signed_in: Signed in.
+    destroy:
+      signed_out: You have been signed out.
+    new:
+      forgot_password: Forgot your password?
+      no_account: No account yet?
+      sign_up: Create one
+      submit: Sign in
+      title: Sign in
+    rate_limited: Too many sign-in attempts. Please try again in a few minutes.
+  shared:
+    form_errors:
+      heading:
+        one: 'Please fix this error:'
+        other: 'Please fix these %{count} errors:'
