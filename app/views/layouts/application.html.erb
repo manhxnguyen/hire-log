@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html>
+<html lang="<%= I18n.locale %>">
   <head>
-    <title><%= content_for(:title) || "Hirelog" %></title>
+    <title><%= content_for(:title) ? "#{content_for(:title)} · Hirelog" : 'Hirelog' %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="application-name" content="Hirelog">
@@ -9,23 +9,39 @@
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
 
-    <%= yield :head %>
+    <%# Apply the saved theme before first paint to avoid a light/dark flash. %>
+    <%= javascript_tag do %>
+      try { const t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t } catch (_) {}
+    <% end %>
 
-    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
-    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+    <%= yield :head %>
 
     <link rel="icon" href="/icon.png" type="image/png">
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icon.png">
 
-    <%# Includes all stylesheet files in app/assets/stylesheets %>
-    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= stylesheet_link_tag 'fontawesome/css/all.min', 'data-turbo-track': 'reload' %>
+    <%= stylesheet_link_tag :app, 'data-turbo-track': 'reload' %>
     <%= javascript_importmap_tags %>
   </head>
 
-  <body>
-    <main class="container mx-auto mt-28 px-5 flex">
-      <%= yield %>
-    </main>
+  <body class="min-h-screen bg-base-100 text-base-content">
+    <div class="drawer lg:drawer-open">
+      <input id="app-drawer" type="checkbox" class="drawer-toggle" aria-hidden="true">
+
+      <div class="drawer-content flex min-h-screen flex-col">
+        <%= render 'layouts/navbar' %>
+        <%= render 'layouts/flash' %>
+
+        <main id="main" class="flex-1 p-4 lg:p-8">
+          <%= yield %>
+        </main>
+      </div>
+
+      <div class="drawer-side z-40">
+        <label for="app-drawer" class="drawer-overlay" aria-label="<%= t('layouts.sidebar.close') %>"></label>
+        <%= render 'layouts/sidebar' %>
+      </div>
+    </div>
   </body>
 </html>

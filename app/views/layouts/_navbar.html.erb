@@ -1,0 +1,16 @@
+<header class="navbar sticky top-0 z-30 gap-2 border-b border-base-300 bg-base-100/90 px-4 backdrop-blur">
+  <div class="flex-none lg:hidden">
+    <label for="app-drawer" class="btn btn-square btn-ghost" aria-label="<%= t('layouts.navbar.open_menu') %>">
+      <i class="fa-solid fa-bars text-lg" aria-hidden="true"></i>
+    </label>
+  </div>
+
+  <div class="min-w-0 flex-1">
+    <%= render 'layouts/breadcrumbs' %>
+  </div>
+
+  <div class="flex flex-none items-center gap-1">
+    <%= render 'layouts/locale_switcher' %>
+    <%= render 'layouts/theme_switcher' %>
+  </div>
+</header>

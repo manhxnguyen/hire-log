@@ -1,0 +1,19 @@
+<aside class="flex min-h-full w-64 flex-col border-r border-base-300 bg-base-200">
+  <%= link_to root_path, class: 'flex items-center gap-2 px-6 py-5 text-xl font-bold' do %>
+    <i class="fa-solid fa-briefcase text-primary" aria-hidden="true"></i>
+    <span>Hirelog</span>
+  <% end %>
+
+  <nav aria-label="<%= t('layouts.sidebar.label') %>">
+    <ul class="menu w-full gap-1 px-3">
+      <% nav_items.each do |item| %>
+        <li>
+          <%= link_to item.path, class: nav_link_classes(item.path), aria: { current: current_page?(item.path) ? 'page' : nil } do %>
+            <i class="fa-solid <%= item.icon %> w-5 text-center" aria-hidden="true"></i>
+            <span><%= item.label %></span>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+  </nav>
+</aside>

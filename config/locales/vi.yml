@@ -1,2 +1,29 @@
-# UI strings (Vietnamese). Must mirror en.yml (checked by i18n-tasks).
-vi: {}
+---
+vi:
+  dashboard:
+    show:
+      empty:
+        body: Sắp tới bạn có thể dán link tin tuyển dụng vào đây, Hirelog sẽ lưu đơn ứng tuyển và tự điền thông tin cho bạn.
+        heading: Chưa có đơn ứng tuyển nào
+      title: Tổng quan
+  layouts:
+    breadcrumbs:
+      label: Đường dẫn trang
+    flash:
+      close: Đóng
+    locale_switcher:
+      en: English
+      label: Đổi ngôn ngữ
+      vi: Tiếng Việt
+    navbar:
+      open_menu: Mở menu
+    sidebar:
+      close: Đóng menu
+      label: Điều hướng chính
+    theme_switcher:
+      dark: Tối
+      label: Đổi giao diện
+      light: Sáng
+      system: Theo hệ thống
+  navigation:
+    dashboard: Tổng quan

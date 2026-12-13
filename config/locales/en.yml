@@ -1,2 +1,29 @@
-# UI strings (English). Keys are added from M1/02 onward.
-en: {}
+---
+en:
+  dashboard:
+    show:
+      empty:
+        body: Soon you will be able to paste a job URL here, and Hirelog will save the application and fill in the details for you.
+        heading: No applications yet
+      title: Dashboard
+  layouts:
+    breadcrumbs:
+      label: Breadcrumb
+    flash:
+      close: Close
+    locale_switcher:
+      en: English
+      label: Change language
+      vi: Tiếng Việt
+    navbar:
+      open_menu: Open menu
+    sidebar:
+      close: Close menu
+      label: Main navigation
+    theme_switcher:
+      dark: Dark
+      label: Change theme
+      light: Light
+      system: System
+  navigation:
+    dashboard: Dashboard

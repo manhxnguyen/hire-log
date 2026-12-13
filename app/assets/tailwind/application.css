@@ -1,1 +1,7 @@
 @import "tailwindcss";
+
+/* DaisyUI 5.8.3, vendored (no Node build). Light by default, dark when the OS prefers it;
+   the theme switcher overrides this with [data-theme] on <html>. */
+@plugin "./daisyui.mjs" {
+  themes: light --default, dark --prefersdark;
+}

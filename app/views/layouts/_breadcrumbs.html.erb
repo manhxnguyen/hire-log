@@ -1,0 +1,15 @@
+<% if breadcrumbs.any? %>
+  <nav class="breadcrumbs text-sm" aria-label="<%= t('layouts.breadcrumbs.label') %>">
+    <ul>
+      <% breadcrumbs.each_with_index do |crumb, index| %>
+        <li>
+          <% if crumb.path && index < breadcrumbs.size - 1 %>
+            <%= link_to crumb.label, crumb.path %>
+          <% else %>
+            <span aria-current="page"><%= crumb.label %></span>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+  </nav>
+<% end %>
