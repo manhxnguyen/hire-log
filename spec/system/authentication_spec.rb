@@ -59,8 +59,8 @@ RSpec.describe 'Authentication' do
   end
 
   it 'saves the browser time zone on sign-up', :js do
+    visit new_registration_path # start the browser before talking to it
     page.driver.browser.page.command('Emulation.setTimezoneOverride', timezoneId: 'Asia/Tokyo')
-
     visit new_registration_path
     fill_in 'Email', with: 'tokyo@example.com'
     fill_in 'Password', with: 'correct-horse-battery'
