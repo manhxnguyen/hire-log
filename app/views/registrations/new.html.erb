@@ -28,6 +28,8 @@
   <%= form.submit t('.submit'), class: 'btn btn-primary w-full' %>
 <% end %>
 
+<%= render 'shared/google_sign_in' %>
+
 <p class="text-center text-sm">
   <%= t('.have_account') %>
   <%= link_to t('.sign_in'), new_session_path, class: 'link link-primary' %>

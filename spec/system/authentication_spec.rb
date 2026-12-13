@@ -46,4 +46,15 @@ RSpec.describe 'Authentication' do
     click_on 'Sign in'
     expect(page).to have_css('h1', text: 'Dashboard')
   end
+
+  it 'signs in with Google' do
+    mock_google_auth(email: 'jane@gmail.com')
+
+    visit new_session_path
+    click_on 'Continue with Google'
+
+    expect(page).to have_text('Signed in with Google.')
+    expect(page).to have_css('h1', text: 'Dashboard')
+    expect(page).to have_text('jane@gmail.com')
+  end
 end

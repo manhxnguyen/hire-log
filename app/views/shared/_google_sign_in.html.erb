@@ -1,0 +1,8 @@
+<div class="divider text-sm text-base-content/60"><%= t('.or') %></div>
+
+<%# POST (not a link): OmniAuth 2 rejects GET, and button_to adds the CSRF token. %>
+<%= button_to '/auth/google_oauth2', method: :post, data: { turbo: false }, class: 'btn btn-outline w-full',
+                                     form: { class: 'w-full' } do %>
+  <i class="fa-brands fa-google" aria-hidden="true"></i>
+  <%= t('.continue') %>
+<% end %>

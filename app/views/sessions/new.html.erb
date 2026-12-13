@@ -18,6 +18,8 @@
   <%= form.submit t('.submit'), class: 'btn btn-primary w-full' %>
 <% end %>
 
+<%= render 'shared/google_sign_in' %>
+
 <div class="flex flex-col items-center gap-1 text-sm">
   <%= link_to t('.forgot_password'), new_password_path, class: 'link link-hover' %>
   <span>
