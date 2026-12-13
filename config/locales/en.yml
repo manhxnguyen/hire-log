@@ -38,6 +38,12 @@ en:
       sign_out: Sign out
   navigation:
     dashboard: Dashboard
+  omniauth_callbacks:
+    create:
+      not_linked: We could not sign you in with Google. Make sure your Google email is verified, or sign in with your password.
+      signed_in: Signed in with Google.
+    failure:
+      failed: Google sign-in was cancelled or failed. Please try again.
   passwords:
     create:
       sent: If an account exists for that email, we have sent instructions to reset the password.
@@ -91,3 +97,6 @@ en:
       heading:
         one: 'Please fix this error:'
         other: 'Please fix these %{count} errors:'
+    google_sign_in:
+      continue: Continue with Google
+      or: or

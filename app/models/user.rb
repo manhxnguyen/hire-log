@@ -6,6 +6,7 @@ class User < ApplicationRecord
 
   # Associations
   has_many :sessions, dependent: :destroy
+  has_many :identities, dependent: :destroy
 
   # Normalizations
   normalizes :email_address, with: ->(email) { email.strip.downcase }

@@ -21,6 +21,26 @@ bin/setup        # install gems, prepare the database, start the server
 bin/dev          # run the web server and the Tailwind watcher
 ```
 
+## Google sign-in (development)
+
+1. In Google Cloud Console, create an OAuth client of type **Web application** with the redirect URI
+   `http://localhost:3000/auth/google_oauth2/callback`, and add your Gmail as a test user.
+2. Store the client in the development credentials (the key `config/credentials/development.key` stays local):
+
+   ```bash
+   EDITOR=nano bin/rails credentials:edit --environment development
+   ```
+
+   ```yaml
+   google:
+     client_id: ...apps.googleusercontent.com
+     client_secret: ...
+   ```
+
+3. Open the app at `http://localhost:3000`, not `127.0.0.1`. Google treats them as different origins.
+
+Emails sent in development (e.g. password reset) can be read at http://localhost:3000/letter_opener.
+
 ## Checks
 
 ```bash

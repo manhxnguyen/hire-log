@@ -38,6 +38,12 @@ vi:
       sign_out: Đăng xuất
   navigation:
     dashboard: Tổng quan
+  omniauth_callbacks:
+    create:
+      not_linked: Không thể đăng nhập bằng Google. Hãy kiểm tra email Google của bạn đã được xác minh, hoặc đăng nhập bằng mật khẩu.
+      signed_in: Đã đăng nhập bằng Google.
+    failure:
+      failed: Đăng nhập Google đã bị huỷ hoặc thất bại. Vui lòng thử lại.
   passwords:
     create:
       sent: Nếu email này đã có tài khoản, chúng tôi đã gửi hướng dẫn đặt lại mật khẩu.
@@ -89,3 +95,6 @@ vi:
     form_errors:
       heading:
         other: 'Vui lòng sửa %{count} lỗi sau:'
+    google_sign_in:
+      continue: Tiếp tục với Google
+      or: hoặc
