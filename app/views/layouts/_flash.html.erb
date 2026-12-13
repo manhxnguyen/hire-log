@@ -1,0 +1,14 @@
+<%# Turbo Stream target for flash messages (later PRs append here). %>
+<div id="flash" class="toast toast-end toast-top z-50" aria-live="polite">
+  <% { notice: 'alert-success', alert: 'alert-error' }.each do |type, css| %>
+    <% if flash[type].present? %>
+      <div role="alert" class="alert <%= css %> shadow" data-controller="flash">
+        <span><%= flash[type] %></span>
+        <button type="button" class="btn btn-ghost btn-xs btn-circle" data-action="flash#close"
+                aria-label="<%= t('layouts.flash.close') %>">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
+    <% end %>
+  <% end %>
+</div>

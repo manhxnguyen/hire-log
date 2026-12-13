@@ -1,0 +1,20 @@
+<div class="dropdown dropdown-end" data-controller="theme">
+  <div tabindex="0" role="button" class="btn btn-ghost btn-sm btn-square" aria-label="<%= t('layouts.theme_switcher.label') %>">
+    <i class="fa-solid fa-circle-half-stroke text-lg" aria-hidden="true"></i>
+  </div>
+  <ul tabindex="0" class="menu dropdown-content z-50 mt-2 w-44 rounded-box bg-base-100 p-2 shadow">
+    <% {
+         light: [ 'fa-sun', t('layouts.theme_switcher.light') ],
+         dark: [ 'fa-moon', t('layouts.theme_switcher.dark') ],
+         system: [ 'fa-desktop', t('layouts.theme_switcher.system') ]
+       }.each do |theme, (icon, label)| %>
+      <li>
+        <button type="button" data-theme-target="option" data-action="theme#choose"
+                data-theme-theme-param="<%= theme %>" aria-pressed="false">
+          <i class="fa-solid <%= icon %> w-5 text-center" aria-hidden="true"></i>
+          <%= label %>
+        </button>
+      </li>
+    <% end %>
+  </ul>
+</div>

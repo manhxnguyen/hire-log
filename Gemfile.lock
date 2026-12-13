@@ -465,6 +465,7 @@ DEPENDENCIES
   propshaft
   puma (>= 5.0)
   rails (~> 8.1.4, >= 8.1.4.1)
+  rails-i18n (~> 8.1)
   rspec-rails (~> 8.1)
   rubocop-rails-omakase
   shoulda-matchers (~> 8.0)
