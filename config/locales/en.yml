@@ -2,6 +2,32 @@
 en:
   activerecord:
     attributes:
+      application:
+        applied_at: Applied on
+        asked_referral: Asked for a referral
+        company: Company
+        company_id: Company
+        company_name: Company
+        description: Job description
+        employment_type: Employment type
+        last_activity_at: Last activity
+        linkedin_url: LinkedIn job page
+        location_type: Workplace
+        notes: Notes
+        official_url: Official job page
+        reached_out: Reached out
+        salary: Salary
+        salary_currency: Currency
+        salary_max: Maximum salary
+        salary_min: Minimum salary
+        salary_period: Salary period
+        source: Found via
+        source_url: Job URL
+        status: Status
+        title: Job title
+      application_contact:
+        contact: Contact
+        role: Role
       company:
         company_type: Type
         location: Location
@@ -36,9 +62,44 @@ en:
               rejected: was rejected by Anthropic. Check that it is correct and active.
               unverifiable: could not be checked because Anthropic did not respond. Please try again.
     models:
+      application: Application
+      application_contact: Contact
       company: Company
       contact: Contact
+      status_change: Status change
       user: User
+  applications:
+    contacts:
+      add: Add
+      empty: Nobody linked yet.
+      existing: Existing contact
+      new_name: Or a new contact
+      remove: Remove %{name}
+      title: HR and referrers
+    create:
+      created: Application added.
+    destroy:
+      destroyed: Application deleted.
+    edit:
+      title: Edit %{name}
+    form:
+      company_hint: Pick one of your companies or type a new name to add it.
+    index:
+      empty:
+        body: Add a job you like or have applied to, and track it from here.
+        heading: No applications yet
+      new: New application
+      title: Applications
+    new:
+      title: New application
+    show:
+      delete_confirm: Delete this application and its history?
+      history: Status history
+      no_description: No job description.
+      no_rounds: No interview rounds yet.
+      rounds: Interview rounds
+    update:
+      updated: Application saved.
   companies:
     create:
       created: Company added.
@@ -58,7 +119,8 @@ en:
     rating:
       label: "%{rating} out of 5"
     show:
-      delete_confirm: Delete this company? Its contacts are kept.
+      delete_confirm: Delete this company? Its contacts and applications are kept.
+      no_applications: No applications at this company yet.
       no_contacts: No contacts at this company yet.
     update:
       updated: Company saved.
@@ -91,6 +153,39 @@ en:
         heading: No applications yet
       title: Dashboard
   enums:
+    application:
+      employment_type:
+        contract: Contract
+        contract_to_hire: Contract to hire
+        full_time: Full-time
+      location_type:
+        hybrid: Hybrid
+        onsite: On-site
+        remote: Remote
+      salary_period:
+        hour: hour
+        month: month
+        year: year
+      source:
+        company_site: Company site
+        job_board: Job board
+        linkedin: LinkedIn
+        other: Other
+        referral: Referral
+      status:
+        accepted: Accepted
+        applied: Applied
+        ghosted: Ghosted
+        interviewing: Interviewing
+        offer: Offer
+        rejected: Rejected
+        screening: Screening
+        wishlist: Wishlist
+        withdrawn: Withdrawn
+    application_contact:
+      role:
+        hr: HR
+        referrer: Referrer
     company:
       company_type:
         direct: Direct employer
@@ -104,6 +199,8 @@ en:
         referrer: Referrer
   errors:
     messages:
+      below_minimum: must not be lower than the minimum
+      invalid_currency: must be a 3-letter code such as USD
       invalid_url: is not a valid web address
   layouts:
     breadcrumbs:
@@ -128,6 +225,7 @@ en:
       label: Account menu
       sign_out: Sign out
   navigation:
+    applications: Applications
     companies: Companies
     contacts: Contacts
     dashboard: Dashboard
@@ -224,6 +322,7 @@ en:
       continue: Continue with Google
       or: or
     markdown_hint: Markdown is supported.
+    'no': 'No'
     no_notes: No notes.
     not_set: Not set
     pagination:
@@ -235,3 +334,4 @@ en:
     search:
       no_results: Nothing matches your search.
       submit: Search
+    'yes': 'Yes'

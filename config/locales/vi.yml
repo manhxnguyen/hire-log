@@ -2,6 +2,32 @@
 vi:
   activerecord:
     attributes:
+      application:
+        applied_at: Ngày ứng tuyển
+        asked_referral: Đã nhờ giới thiệu
+        company: Công ty
+        company_id: Công ty
+        company_name: Công ty
+        description: Mô tả công việc
+        employment_type: Hình thức
+        last_activity_at: Hoạt động gần nhất
+        linkedin_url: Link LinkedIn
+        location_type: Nơi làm việc
+        notes: Ghi chú
+        official_url: Trang tuyển dụng chính thức
+        reached_out: Đã chủ động liên hệ
+        salary: Mức lương
+        salary_currency: Tiền tệ
+        salary_max: Lương tối đa
+        salary_min: Lương tối thiểu
+        salary_period: Kỳ trả lương
+        source: Nguồn
+        source_url: Link tuyển dụng
+        status: Trạng thái
+        title: Vị trí
+      application_contact:
+        contact: Liên hệ
+        role: Vai trò
       company:
         company_type: Loại
         location: Địa điểm
@@ -36,9 +62,44 @@ vi:
               rejected: bị Anthropic từ chối. Hãy kiểm tra key đúng và còn hoạt động.
               unverifiable: chưa kiểm tra được vì Anthropic không phản hồi. Vui lòng thử lại.
     models:
+      application: Đơn ứng tuyển
+      application_contact: Liên hệ
       company: Công ty
       contact: Liên hệ
+      status_change: Thay đổi trạng thái
       user: Người dùng
+  applications:
+    contacts:
+      add: Thêm
+      empty: Chưa gắn liên hệ nào.
+      existing: Liên hệ đã có
+      new_name: Hoặc liên hệ mới
+      remove: Bỏ %{name}
+      title: HR và người giới thiệu
+    create:
+      created: Đã thêm đơn ứng tuyển.
+    destroy:
+      destroyed: Đã xoá đơn ứng tuyển.
+    edit:
+      title: Sửa %{name}
+    form:
+      company_hint: Chọn công ty đã có hoặc gõ tên mới để thêm.
+    index:
+      empty:
+        body: Thêm công việc bạn thích hoặc đã ứng tuyển để theo dõi tại đây.
+        heading: Chưa có đơn ứng tuyển nào
+      new: Thêm đơn ứng tuyển
+      title: Đơn ứng tuyển
+    new:
+      title: Thêm đơn ứng tuyển
+    show:
+      delete_confirm: Xoá đơn ứng tuyển này cùng lịch sử của nó?
+      history: Lịch sử trạng thái
+      no_description: Chưa có mô tả công việc.
+      no_rounds: Chưa có vòng phỏng vấn nào.
+      rounds: Vòng phỏng vấn
+    update:
+      updated: Đã lưu đơn ứng tuyển.
   companies:
     create:
       created: Đã thêm công ty.
@@ -58,7 +119,8 @@ vi:
     rating:
       label: "%{rating} trên 5"
     show:
-      delete_confirm: Xoá công ty này? Các liên hệ vẫn được giữ lại.
+      delete_confirm: Xoá công ty này? Các liên hệ và đơn ứng tuyển vẫn được giữ lại.
+      no_applications: Chưa có đơn ứng tuyển nào ở công ty này.
       no_contacts: Chưa có liên hệ nào ở công ty này.
     update:
       updated: Đã lưu công ty.
@@ -91,6 +153,39 @@ vi:
         heading: Chưa có đơn ứng tuyển nào
       title: Tổng quan
   enums:
+    application:
+      employment_type:
+        contract: Hợp đồng
+        contract_to_hire: Hợp đồng rồi tuyển chính thức
+        full_time: Toàn thời gian
+      location_type:
+        hybrid: Kết hợp
+        onsite: Tại văn phòng
+        remote: Từ xa
+      salary_period:
+        hour: giờ
+        month: tháng
+        year: năm
+      source:
+        company_site: Trang công ty
+        job_board: Trang việc làm
+        linkedin: LinkedIn
+        other: Khác
+        referral: Được giới thiệu
+      status:
+        accepted: Đã nhận offer
+        applied: Đã ứng tuyển
+        ghosted: Không phản hồi
+        interviewing: Phỏng vấn
+        offer: Có offer
+        rejected: Bị từ chối
+        screening: Sơ loại
+        wishlist: Quan tâm
+        withdrawn: Đã rút đơn
+    application_contact:
+      role:
+        hr: HR
+        referrer: Người giới thiệu
     company:
       company_type:
         direct: Tuyển trực tiếp
@@ -104,6 +199,8 @@ vi:
         referrer: Người giới thiệu
   errors:
     messages:
+      below_minimum: không được thấp hơn mức tối thiểu
+      invalid_currency: phải là mã 3 chữ cái, ví dụ USD
       invalid_url: không phải địa chỉ web hợp lệ
   layouts:
     breadcrumbs:
@@ -128,6 +225,7 @@ vi:
       label: Menu tài khoản
       sign_out: Đăng xuất
   navigation:
+    applications: Đơn ứng tuyển
     companies: Công ty
     contacts: Liên hệ
     dashboard: Tổng quan
@@ -222,6 +320,7 @@ vi:
       continue: Tiếp tục với Google
       or: hoặc
     markdown_hint: Hỗ trợ Markdown.
+    'no': Không
     no_notes: Chưa có ghi chú.
     not_set: Chưa chọn
     pagination:
@@ -233,3 +332,4 @@ vi:
     search:
       no_results: Không có kết quả phù hợp.
       submit: Tìm
+    'yes': Có

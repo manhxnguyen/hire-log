@@ -1,0 +1,8 @@
+<% content_for :title, t('.title') %>
+<% add_breadcrumb t('applications.index.title'), applications_path %>
+<% add_breadcrumb t('.title') %>
+
+<section class="mx-auto max-w-3xl">
+  <h1 class="mb-6 text-2xl font-bold"><%= t('.title') %></h1>
+  <%= render 'form', application: @application %>
+</section>

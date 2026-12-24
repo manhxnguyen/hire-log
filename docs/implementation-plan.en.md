@@ -144,7 +144,7 @@
   - Sets `applied_at = Date.current` when moving to `applied` if it is blank.
   - Touches `last_activity_at`.
 - `user_edited_fields` (jsonb array): the form controller records which fields the user changed, so the extractor never overwrites them (spec A6).
-- `ApplicationContact` join (roles `hr`, `referrer`), with contact pickers in the form (pick existing or create inline via Turbo Frame).
+- `ApplicationContact` join (roles `hr`, `referrer`), managed in a Turbo Frame on the show page (pick an existing contact or type a new name).
 - CRUD views: index table (Pagy), show page (details, Markdown JD, contacts, status history timeline, rounds placeholder), form.
 
 **Tests:** model (enums, validations, history writes, applied_at rule); requests (CRUD + IDOR + strong params ignore `user_id`); security (XSS in title/description/notes; `javascript:` in URLs).

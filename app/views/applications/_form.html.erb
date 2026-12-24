@@ -1,0 +1,84 @@
+<%# locals: (application:) %>
+<%= render 'shared/form_errors', record: application %>
+
+<%= form_with model: application, class: 'flex flex-col gap-2' do |form| %>
+  <fieldset class="fieldset">
+    <%= form.label :title, class: 'fieldset-legend' %>
+    <%= form.text_field :title, required: true, autofocus: application.new_record?, maxlength: Application::TITLE_MAX_LENGTH, class: 'input w-full' %>
+  </fieldset>
+
+  <div class="grid gap-x-4 sm:grid-cols-2">
+    <fieldset class="fieldset sm:col-span-2">
+      <%= form.label :company_name, class: 'fieldset-legend' %>
+      <%= form.text_field :company_name, list: 'company_names', autocomplete: 'off', maxlength: Company::NAME_MAX_LENGTH, class: 'input w-full' %>
+      <datalist id="company_names">
+        <% Current.user.companies.alphabetical.pluck(:name).each do |name| %>
+          <option value="<%= name %>"></option>
+        <% end %>
+      </datalist>
+      <p class="label whitespace-normal"><%= t('applications.form.company_hint') %></p>
+    </fieldset>
+
+    <fieldset class="fieldset">
+      <%= form.label :status, class: 'fieldset-legend' %>
+      <%= form.select :status, enum_options(Application, :status), {}, class: 'select w-full' %>
+    </fieldset>
+    <fieldset class="fieldset">
+      <%= form.label :applied_at, class: 'fieldset-legend' %>
+      <%= form.date_field :applied_at, class: 'input w-full' %>
+    </fieldset>
+
+    <% %i[location_type employment_type source].each do |attribute| %>
+      <fieldset class="fieldset">
+        <%= form.label attribute, class: 'fieldset-legend' %>
+        <%= form.select attribute, enum_options(Application, attribute), { include_blank: t('shared.not_set') }, class: 'select w-full' %>
+      </fieldset>
+    <% end %>
+  </div>
+
+  <div class="grid gap-x-4 sm:grid-cols-4">
+    <% %i[salary_min salary_max].each do |attribute| %>
+      <fieldset class="fieldset">
+        <%= form.label attribute, class: 'fieldset-legend' %>
+        <%= form.number_field attribute, min: Application::SALARY_RANGE.min, max: Application::SALARY_RANGE.max, step: 0.01, class: 'input w-full' %>
+      </fieldset>
+    <% end %>
+    <fieldset class="fieldset">
+      <%= form.label :salary_currency, class: 'fieldset-legend' %>
+      <%= form.text_field :salary_currency, maxlength: 3, placeholder: 'USD', autocomplete: 'off', class: 'input w-full uppercase' %>
+    </fieldset>
+    <fieldset class="fieldset">
+      <%= form.label :salary_period, class: 'fieldset-legend' %>
+      <%= form.select :salary_period, enum_options(Application, :salary_period), { include_blank: t('shared.not_set') }, class: 'select w-full' %>
+    </fieldset>
+  </div>
+
+  <% { source_url: 'https://', official_url: 'https://', linkedin_url: 'https://www.linkedin.com/jobs/view/…' }.each do |attribute, placeholder| %>
+    <fieldset class="fieldset">
+      <%= form.label attribute, class: 'fieldset-legend' %>
+      <%= form.text_field attribute, inputmode: 'url', placeholder:, maxlength: SafeUrlValidator::MAX_LENGTH, class: 'input w-full' %>
+    </fieldset>
+  <% end %>
+
+  <div class="flex flex-wrap gap-6 py-2">
+    <% %i[asked_referral reached_out].each do |attribute| %>
+      <%= form.label attribute, class: 'label' do %>
+        <%= form.check_box attribute, class: 'checkbox' %>
+        <%= Application.human_attribute_name(attribute) %>
+      <% end %>
+    <% end %>
+  </div>
+
+  <% { description: [ 12, Application::DESCRIPTION_MAX_LENGTH ], notes: [ 6, Application::NOTES_MAX_LENGTH ] }.each do |attribute, (rows, maxlength)| %>
+    <fieldset class="fieldset">
+      <%= form.label attribute, class: 'fieldset-legend' %>
+      <%= form.textarea attribute, rows:, maxlength:, class: 'textarea w-full' %>
+      <p class="label"><%= t('shared.markdown_hint') %></p>
+    </fieldset>
+  <% end %>
+
+  <div class="flex justify-end gap-2">
+    <%= link_to t('shared.actions.cancel'), (application.persisted? ? application_path(application) : applications_path), class: 'btn btn-ghost' %>
+    <%= form.submit t('shared.actions.save'), class: 'btn btn-primary' %>
+  </div>
+<% end %>

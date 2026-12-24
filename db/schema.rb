@@ -10,9 +10,53 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_24_044717) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_24_050300) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "application_contacts", force: :cascade do |t|
+    t.bigint "application_id", null: false
+    t.bigint "contact_id", null: false
+    t.string "role", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["application_id", "contact_id", "role"], name: "idx_on_application_id_contact_id_role_b05f6bf6da", unique: true
+    t.index ["contact_id"], name: "index_application_contacts_on_contact_id"
+  end
+
+  create_table "applications", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "company_id"
+    t.string "title"
+    t.string "source_url", limit: 2048
+    t.string "normalized_url", limit: 2048
+    t.string "linkedin_url", limit: 2048
+    t.string "official_url", limit: 2048
+    t.text "description"
+    t.string "status", default: "wishlist", null: false
+    t.string "location_type"
+    t.string "employment_type"
+    t.string "source"
+    t.date "applied_at"
+    t.decimal "salary_min", precision: 12, scale: 2
+    t.decimal "salary_max", precision: 12, scale: 2
+    t.string "salary_currency", limit: 3
+    t.string "salary_period"
+    t.boolean "asked_referral", default: false, null: false
+    t.boolean "reached_out", default: false, null: false
+    t.text "notes"
+    t.string "extraction_status"
+    t.string "extraction_error"
+    t.jsonb "user_edited_fields", default: [], null: false
+    t.datetime "last_activity_at", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["company_id"], name: "index_applications_on_company_id"
+    t.index ["user_id", "applied_at"], name: "index_applications_on_user_id_and_applied_at"
+    t.index ["user_id", "last_activity_at"], name: "index_applications_on_user_id_and_last_activity_at"
+    t.index ["user_id", "normalized_url"], name: "index_applications_on_user_id_and_normalized_url", unique: true, where: "(normalized_url IS NOT NULL)"
+    t.index ["user_id", "status"], name: "index_applications_on_user_id_and_status"
+  end
 
   create_table "companies", force: :cascade do |t|
     t.bigint "user_id", null: false
@@ -64,6 +108,15 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_24_044717) do
     t.index ["user_id"], name: "index_sessions_on_user_id"
   end
 
+  create_table "status_changes", force: :cascade do |t|
+    t.bigint "application_id", null: false
+    t.string "from_status"
+    t.string "to_status", null: false
+    t.datetime "changed_at", null: false
+    t.index ["application_id", "changed_at"], name: "index_status_changes_on_application_id_and_changed_at"
+    t.index ["to_status"], name: "index_status_changes_on_to_status"
+  end
+
   create_table "users", force: :cascade do |t|
     t.string "email_address", null: false
     t.string "password_digest", null: false
@@ -80,9 +133,14 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_24_044717) do
     t.index ["email_address"], name: "index_users_on_email_address", unique: true
   end
 
+  add_foreign_key "application_contacts", "applications", on_delete: :cascade
+  add_foreign_key "application_contacts", "contacts", on_delete: :cascade
+  add_foreign_key "applications", "companies", on_delete: :nullify
+  add_foreign_key "applications", "users"
   add_foreign_key "companies", "users"
   add_foreign_key "contacts", "companies", on_delete: :nullify
   add_foreign_key "contacts", "users"
   add_foreign_key "identities", "users"
   add_foreign_key "sessions", "users"
+  add_foreign_key "status_changes", "applications", on_delete: :cascade
 end

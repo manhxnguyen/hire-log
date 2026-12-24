@@ -1,0 +1,9 @@
+<% content_for :title, t('.title', name: @application.title_was) %>
+<% add_breadcrumb t('applications.index.title'), applications_path %>
+<% add_breadcrumb @application.title_was, application_path(@application) %>
+<% add_breadcrumb t('shared.actions.edit') %>
+
+<section class="mx-auto max-w-3xl">
+  <h1 class="mb-6 text-2xl font-bold break-words"><%= t('.title', name: @application.title_was) %></h1>
+  <%= render 'form', application: @application %>
+</section>

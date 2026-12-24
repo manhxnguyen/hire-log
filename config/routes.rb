@@ -10,6 +10,11 @@ Rails.application.routes.draw do
   get 'auth/failure', to: 'omniauth_callbacks#failure', as: :omniauth_failure
   resources :passwords, param: :token, only: %i[new create edit update]
 
+  # Job applications, and the HR people / referrers linked to each one.
+  resources :applications do
+    resources :contacts, only: %i[create destroy], controller: 'application_contacts'
+  end
+
   # Companies and contacts, private to each user (spec A9).
   resources :companies
   resources :contacts
