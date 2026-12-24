@@ -25,6 +25,7 @@
   </div>
 
   <%= render 'applications/extraction', application: @application %>
+  <%= render 'applications/paste_description', application: @application, text: @pasted_text, errors: @paste_errors %>
 
   <dl class="grid gap-4 rounded-box border border-base-300 p-4 sm:grid-cols-3">
     <% {

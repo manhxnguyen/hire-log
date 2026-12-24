@@ -49,6 +49,14 @@ RSpec.describe Llm::JobExtractor do
     expect(sent.last.dig(:output_config, :format, :schema, :required)).not_to include('description')
   end
 
+  it 'can do without a URL' do
+    application.update!(source_url: nil)
+    remember(stub_claude)
+    call
+
+    expect(sent.last.dig(:messages, 0, :content)).to eq("<job_posting>\nWe use Rails.\n</job_posting>")
+  end
+
   it 'cuts a very long text' do
     remember(stub_claude)
     call(text: 'a' * 70_000)

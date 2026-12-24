@@ -1,4 +1,4 @@
-# Reads a job's details from its URL (see JobExtraction::Run).
+# Reads a job's details from its URL, or from the description the user pasted.
 class JobExtractionJob < ApplicationJob
   queue_as :extraction
   limits_concurrency to: 2, key: ->(application) { "user_#{application.user_id}" }
@@ -12,7 +12,7 @@ class JobExtractionJob < ApplicationJob
     return unless application.extraction_in_progress? # already handled by another run
 
     application.update!(extraction_status: 'processing')
-    JobExtraction::Run.call(application)
+    (application.pasted_text? ? JobExtraction::RunPasted : JobExtraction::Run).call(application)
   rescue SafeFetcher::TemporaryError, Llm::TemporaryError
     raise # retried above; the application stays "processing" meanwhile
   rescue StandardError

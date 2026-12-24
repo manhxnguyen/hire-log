@@ -55,6 +55,29 @@ RSpec.describe 'Pasting a job URL' do
     expect(page).to have_no_css('#extraction .badge')
   end
 
+  it 'reads a pasted description when the page is blocked', :js do
+    user = create(:user, :with_api_key)
+    application = create(:application, user:, title: nil, source_url: 'https://www.linkedin.com/jobs/view/1', extraction_status: 'needs_review',
+                                       extraction_error: 'blocked')
+    sign_in user
+    visit application_path(application)
+    expect(page).to have_css('turbo-cable-stream-source[connected]', visible: :all)
+    fill_in 'pasted_text', with: "About us\nWe use Rails."
+    stub_claude
+    click_on 'Save description'
+    expect(page).to have_text('Job description saved.')
+    expect(page).to have_css('#extraction .badge', text: 'Waiting')
+    expect(page).to have_no_css('#paste_description')
+
+    perform_enqueued_jobs do
+      JobExtractionJob.perform_later(Application.find(application.id))
+      expect(page).to have_css('h1', text: 'Rails Engineer')
+    end
+    expect(page).to have_css('.markdown', text: 'We use Rails.')
+    expect(page).to have_no_css('#extraction .badge')
+    expect(page).to have_css('#paste_description:not([open])')
+  end
+
   it 'refreshes the list, and leaves a URL being typed alone', :js do
     user = create(:user)
     application = create(:application, user:, title: nil, source_url: 'https://acme.com/jobs/1', extraction_status: 'pending')

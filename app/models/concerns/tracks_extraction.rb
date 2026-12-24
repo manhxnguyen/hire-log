@@ -16,10 +16,15 @@ module TracksExtraction
     validates :extraction_error, inclusion: { in: EXTRACTION_ERRORS }, allow_nil: true
   end
 
+  # Whether to read the user's pasted description instead of the job page.
+  def pasted_text? = description_pasted? && description.present?
+
   def extraction_in_progress? = extraction_pending? || extraction_processing?
 
   # A stopped server loses its running jobs, so "in progress" can't be trusted forever.
   def extraction_retryable?
+    return false unless source_url || pasted_text? # nothing to read
+
     extraction_needs_review? || extraction_failed? || (extraction_in_progress? && updated_at < STALLED_AFTER.ago)
   end
 

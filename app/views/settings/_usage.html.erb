@@ -1,0 +1,29 @@
+<%# locals: (user:, usage:) %>
+<div id="llm_usage" class="flex flex-col gap-2">
+  <p><%= t('settings.usage.today') %> <strong><%= usage.today %> / <%= user.llm_daily_limit_in_database %></strong></p>
+  <% if usage.days.any? %>
+    <div class="overflow-x-auto">
+      <table class="table table-sm">
+        <caption class="pb-1 text-left text-sm text-base-content/70"><%= t('settings.usage.last_days', count: Llm::UsageSummary::DAYS) %></caption>
+        <thead>
+          <tr>
+            <th scope="col"><%= t('settings.usage.date') %></th>
+            <th scope="col" class="text-right"><%= t('settings.usage.requests') %></th>
+            <th scope="col" class="text-right"><%= t('settings.usage.input_tokens') %></th>
+            <th scope="col" class="text-right"><%= t('settings.usage.output_tokens') %></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% usage.days.each do |day| %>
+            <tr>
+              <th scope="row" class="font-normal"><%= l(day.date) %></th>
+              <td class="text-right"><%= number_with_delimiter(day.requests) %></td>
+              <td class="text-right"><%= number_with_delimiter(day.input_tokens) %></td>
+              <td class="text-right"><%= number_with_delimiter(day.output_tokens) %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% end %>
+</div>

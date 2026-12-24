@@ -245,9 +245,9 @@ Dán URL ─► Applications::CreateFromUrl
 **Test:** stub response của Messages API bằng WebMock (hợp lệ, enum sai, refusal, max_tokens, 401, 429 → retry, 529), race condition của quota (hai job, giới hạn 1 → chỉ một lần gọi), trang fixture chứa prompt injection (output vẫn hợp lệ theo schema, hoặc chuyển `needs_review`), và spec đảm bảo key không xuất hiện trong log hay LlmUsage.
 
 ### PR `m3/05-paste-jd-and-review` · M
-- Khung "Dán mô tả công việc" (Turbo Frame) trên mọi đơn, mở thẳng từ badge hoặc flash "cần xem lại" (spec mục 3.2 bước 6–7).
-- Text dán vào: ≤ 100 KB, chuyển về plain text, có `rate_limit`. Nếu có key và còn lượt → đưa vào `Llm::JobExtractor`; nếu không thì lưu làm mô tả Markdown.
-- Nút "Thử trích xuất lại" (tuân theo giới hạn lượt và idempotency: bỏ qua nếu đã `done`, trừ khi user ép chạy lại).
+- Khung "Dán mô tả công việc" trên mọi đơn, tự mở sẵn khi không đọc được job (spec mục 3.2 bước 6–7).
+- Text dán vào: ≤ 100 KB, làm sạch về plain text, có `rate_limit`. Text luôn được lưu làm mô tả trước và không bị thay thế. Nếu có key và còn lượt → `Llm::JobExtractor` đọc các trường còn lại từ đó (`applications.description_pasted`).
+- Nút "Thử trích xuất lại" (tuân theo giới hạn lượt và idempotency: bỏ qua nếu đã `done`; sau khi dán thì đọc lại đoạn text đã dán).
 - Trang Settings hiện "Lượt LLM hôm nay: X / giới hạn" và 7 ngày gần nhất.
 
 **Test:** system spec cho luồng giống LinkedIn (trang bị chặn → thông báo → dán JD → các trường được điền); hết lượt → có thông báo và không gọi API; XSS trong text dán vào.

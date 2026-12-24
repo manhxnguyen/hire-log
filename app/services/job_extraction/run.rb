@@ -17,8 +17,9 @@ module JobExtraction
 
     def call
       read_board || read_page
-      problem = ask_claude if @data.nil? || @data.gaps?
-      Fill.call(@application, @data || JobData.build(source: source), problem:)
+      result = AskClaude.call(@application, text: @text, data: @data)
+      data = result.data || JobData.build
+      Fill.call(@application, @data ? data : data.with(source:), problem: result.problem)
       log("status=#{@application.extraction_status} reason=#{@application.extraction_error}")
     rescue SafeFetcher::TemporaryError
       raise
@@ -56,21 +57,6 @@ module JobExtraction
       reason = UnreadableDetector.call(url: @url, response:, text: @text)
       raise SafeFetcher::TemporaryError if response.server_error? && !response.headers.key?('cf-mitigated')
       raise SafeFetcher::Error, reason if reason
-    end
-
-    # Adds what Claude finds to @data. Returns the reason when the user should know about a problem.
-    def ask_claude
-      return if @text.blank?
-
-      answer = Llm::JobExtractor.call(application: @application, text: @text, known: @data)
-      @data = @data ? @data.fill_gaps(answer) : answer.with(source:)
-      'suspicious' if Llm::InjectionDetector.call(@text)
-    rescue Llm::TemporaryError => error
-      raise unless @data&.complete? # otherwise good enough without Claude
-
-      error.reason
-    rescue Llm::Error => error
-      error.reason
     end
 
     def source

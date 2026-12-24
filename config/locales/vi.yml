@@ -88,6 +88,9 @@ vi:
       placeholder: Dán link tuyển dụng
       submit: Lưu
     rate_limited: Bạn thao tác quá nhiều lần. Vui lòng thử lại sau một phút.
+  application_pasted_descriptions:
+    create:
+      created: Đã lưu mô tả công việc.
   applications:
     contacts:
       add: Thêm
@@ -103,7 +106,7 @@ vi:
     edit:
       title: Sửa %{name}
     extraction:
-      in_progress: Đang đọc trang tuyển dụng. Trang này sẽ tự cập nhật.
+      in_progress: Đang đọc thông tin công việc. Trang này sẽ tự cập nhật.
       retry: Thử lại
     filter:
       any_company: Mọi công ty
@@ -129,6 +132,12 @@ vi:
       title: Đơn ứng tuyển
     new:
       title: Thêm đơn ứng tuyển
+    paste_description:
+      hint: Copy mô tả công việc từ trang tuyển dụng rồi dán vào đây. Claude sẽ đọc các thông tin còn lại từ đó.
+      no_key: 'Khi chưa có Claude API key, Hirelog chỉ lưu đoạn text. Bạn có thể thêm key tại đây:'
+      replaces: Nội dung này sẽ thay thế mô tả hiện tại.
+      submit: Lưu mô tả
+      title: Dán mô tả công việc
     show:
       delete_confirm: Xoá đơn ứng tuyển này cùng các vòng phỏng vấn và lịch sử của nó?
       history: Lịch sử trạng thái
@@ -200,12 +209,12 @@ vi:
         ai_failed: Có lỗi khi nhờ Claude đọc công việc này. Hãy thử lại sau hoặc tự điền thông tin.
         ai_no_answer: Claude không đọc được thông tin của công việc này. Hãy thử lại hoặc tự điền thông tin.
         ai_unavailable: Claude không phản hồi. Hãy thử lại sau hoặc tự điền thông tin.
-        blocked: Trang này không cho Hirelog đọc nội dung. Vui lòng tự điền thông tin.
+        blocked: Trang này không cho Hirelog đọc nội dung. Vui lòng dán mô tả công việc vào ô bên dưới.
         daily_limit: Bạn đã dùng hết lượt đọc bằng Claude trong ngày. Hãy thử lại vào ngày mai, tăng giới hạn trong Cài đặt, hoặc tự điền thông tin.
         forbidden_address: Hirelog không thể mở địa chỉ này. Hãy kiểm tra lại link hoặc tự điền thông tin.
         incomplete: Hirelog chỉ đọc được một phần thông tin. Vui lòng sửa đơn và điền phần còn lại.
         invalid_api_key: Anthropic từ chối Claude API key của bạn. Hãy thay key trong Cài đặt rồi thử lại, hoặc tự điền thông tin.
-        needs_javascript: Trang này gần như không có nội dung khi không chạy JavaScript nên Hirelog không đọc được. Vui lòng tự điền thông tin.
+        needs_javascript: Trang này gần như không có nội dung khi không chạy JavaScript nên Hirelog không đọc được. Vui lòng dán mô tả công việc vào ô bên dưới.
         no_api_key: Hirelog cần Claude API key để đọc trang này. Hãy thêm key trong Cài đặt rồi thử lại, hoặc tự điền thông tin.
         not_found: Trang tuyển dụng này không còn tồn tại. Hãy kiểm tra lại link hoặc tự điền thông tin.
         suspicious: Trang này có chứa chỉ dẫn nhắm vào công cụ AI nên thông tin có thể sai. Vui lòng kiểm tra và sửa lại nếu cần.
@@ -284,6 +293,7 @@ vi:
         pending: Chờ kết quả
   errors:
     messages:
+      being_read: đang được đọc. Vui lòng thử lại sau giây lát.
       below_minimum: không được thấp hơn mức tối thiểu
       duplicate_url: đã được lưu ở một đơn ứng tuyển khác của bạn
       invalid_currency: phải là mã 3 chữ cái, ví dụ USD
@@ -404,6 +414,13 @@ vi:
     save: Lưu
     saved: Đã lưu cài đặt.
     title: Cài đặt
+    usage:
+      date: Ngày
+      input_tokens: Token đầu vào
+      last_days: "%{count} ngày gần nhất"
+      output_tokens: Token đầu ra
+      requests: Lượt gọi
+      today: 'Đã dùng hôm nay:'
   shared:
     actions:
       cancel: Huỷ

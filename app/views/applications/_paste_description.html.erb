@@ -1,0 +1,27 @@
+<%# locals: (application:, text: nil, errors: nil) %>
+<%# For jobs Hirelog can't read by itself. Open when that just happened, or after an error. %>
+<% unless application.extraction_in_progress? && !application.extraction_retryable? %>
+  <% open = errors.present? || (application.description.nil? && application.extraction_retryable?) %>
+  <%= tag.details id: 'paste_description', open:, class: 'rounded-box border border-base-300' do %>
+    <summary class="cursor-pointer p-4 font-semibold"><%= t('applications.paste_description.title') %></summary>
+    <%= form_with url: application_pasted_description_path(application), class: 'flex flex-col gap-3 px-4 pb-4' do |form| %>
+      <p class="text-sm text-base-content/70" id="paste_description_hint">
+        <%= t('applications.paste_description.hint') %>
+        <%= t('applications.paste_description.replaces') if application.description %>
+        <% unless Current.user.anthropic_api_key? %>
+          <%= t('applications.paste_description.no_key') %>
+          <%= link_to t('settings.title'), settings_path, class: 'link' %>
+        <% end %>
+      </p>
+      <% if errors.present? %>
+        <div role="alert" class="alert alert-error alert-soft"><%= errors.full_messages.to_sentence %></div>
+      <% end %>
+      <%= form.textarea :text, value: text, id: 'pasted_text', rows: 8, required: true, maxlength: Application::DESCRIPTION_MAX_LENGTH,
+                               aria: { label: Application.human_attribute_name(:description), describedby: 'paste_description_hint' },
+                               class: 'textarea w-full' %>
+      <div class="flex justify-end">
+        <%= form.button t('applications.paste_description.submit'), type: :submit, name: nil, class: 'btn btn-primary' %>
+      </div>
+    <% end %>
+  <% end %>
+<% end %>

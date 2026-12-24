@@ -1,6 +1,6 @@
 // Pages refresh themselves by morphing when their data changes on the server. That must not
 // disturb what the user is doing: a form with the cursor or unsaved input in it is left as it
-// is, and so is a flash message that is still showing.
+// is, and so is a flash message that is still showing. A form that was just sent is done with.
 
 const isChanged = (field) => {
   if (field.type === "hidden" || field.type === "submit") return false
@@ -12,14 +12,22 @@ const isChanged = (field) => {
   return field.value !== field.defaultValue
 }
 
-const isInUse = (form) => form.contains(document.activeElement) || [...form.elements].some(isChanged)
+const sentForms = new WeakSet()
+
+const isInUse = (form) =>
+  !sentForms.has(form) && (form.contains(document.activeElement) || [...form.elements].some(isChanged))
+
+document.addEventListener("turbo:submit-end", (event) => {
+  if (event.detail.success) sentForms.add(event.target)
+})
+document.addEventListener("input", (event) => sentForms.delete(event.target.form))
 
 document.addEventListener("turbo:before-morph-element", (event) => {
   const { currentElement, newElement } = event.detail
 
   if (currentElement.id === "flash") {
     if (!newElement?.childElementCount) event.preventDefault()
-  } else if (currentElement.matches("form, turbo-frame")) {
+  } else if (currentElement.matches("form, turbo-frame, details")) {
     const forms = currentElement.matches("form") ? [currentElement] : [...currentElement.querySelectorAll("form")]
     if (forms.some(isInUse)) event.preventDefault()
   }
