@@ -1,5 +1,5 @@
 <%# locals: (application:) %>
-<li class="flex flex-col gap-2 rounded-box border border-base-300 bg-base-100 p-3" id="<%= dom_id(application, :card) %>">
+<li class="flex cursor-grab flex-col gap-2 rounded-box border border-base-300 bg-base-100 p-3" id="<%= dom_id(application, :card) %>">
   <%= link_to application_title(application), application, class: 'link link-hover font-medium break-words' %>
   <% if application.company %>
     <%= link_to application.company.name, application.company, class: 'link link-hover text-sm break-words' %>

@@ -317,8 +317,10 @@ en:
   kanban:
     closed: Closed
     hide: Hide closed
+    how_closed: How did it end?
     load_more: Load more
     move: Move
+    move_failed: The card could not be moved. Please check your connection and try again.
     show: Show closed
     status_of: Status of %{title}
   layouts:

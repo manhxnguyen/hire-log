@@ -19,30 +19,45 @@
       <%= render 'applications/no_results', show_all: kanban_path(range: 'all') %>
     <% end %>
 
-    <div class="flex items-start gap-3 overflow-x-auto pb-4" id="board" tabindex="0" role="region" aria-label="<%= t('navigation.kanban') %>">
-      <% @board.columns.each do |column| %>
-        <section class="flex w-72 shrink-0 flex-col gap-3 rounded-box bg-base-200 p-3" id="column_<%= column.key %>" aria-labelledby="column_<%= column.key %>_title">
-          <h2 class="flex items-center justify-between gap-2 font-semibold" id="column_<%= column.key %>_title">
-            <%= column.key == 'closed' ? t('kanban.closed') : enum_label(Application, :status, column.key) %>
-            <span class="badge badge-ghost"><%= column.count %></span>
-          </h2>
+    <div id="kanban" data-controller="kanban" data-action="turbo:submit-end->kanban#finish">
+      <p role="alert" class="alert alert-error mb-4" data-kanban-target="error" hidden><%= t('kanban.move_failed') %></p>
 
-          <% if column.key == 'closed' %>
-            <% if @board.closed_open? %>
-              <%= link_to t('kanban.hide'), kanban_path(@filter.to_params), class: 'btn btn-sm', id: 'toggle_closed' %>
-            <% else %>
-              <ul class="flex flex-wrap gap-2">
-                <% column.counts.each do |status, count| %>
-                  <li class="badge badge-ghost"><%= enum_label(Application, :status, status) %>: <%= count %></li>
-                <% end %>
-              </ul>
-              <%= link_to t('kanban.show'), kanban_path(@filter.to_params.merge(closed: 'open')), class: 'btn btn-sm', id: 'toggle_closed' if column.count.positive? %>
+      <div class="flex items-stretch gap-3 overflow-x-auto pb-4" id="board" tabindex="0" role="region" aria-label="<%= t('navigation.kanban') %>">
+        <% @board.columns.each do |column| %>
+          <section class="flex w-72 shrink-0 flex-col gap-3 rounded-box bg-base-200 p-3" id="column_<%= column.key %>" data-status="<%= column.key %>" aria-labelledby="column_<%= column.key %>_title">
+            <h2 class="flex items-center justify-between gap-2 font-semibold" id="column_<%= column.key %>_title">
+              <%= column.key == 'closed' ? t('kanban.closed') : enum_label(Application, :status, column.key) %>
+              <span class="badge badge-ghost"><%= column.count %></span>
+            </h2>
+
+            <% if column.key == 'closed' %>
+              <% if @board.closed_open? %>
+                <%= link_to t('kanban.hide'), kanban_path(@filter.to_params), class: 'btn btn-sm', id: 'toggle_closed' %>
+              <% else %>
+                <ul class="flex flex-wrap gap-2">
+                  <% column.counts.each do |status, count| %>
+                    <li class="badge badge-ghost"><%= enum_label(Application, :status, status) %>: <%= count %></li>
+                  <% end %>
+                </ul>
+                <%= link_to t('kanban.show'), kanban_path(@filter.to_params.merge(closed: 'open')), class: 'btn btn-sm', id: 'toggle_closed' if column.count.positive? %>
+              <% end %>
             <% end %>
-          <% end %>
 
-          <%= render 'kanban/cards', column:, filter: @filter %>
-        </section>
-      <% end %>
+            <%= render 'kanban/cards', column:, filter: @filter %>
+          </section>
+        <% end %>
+      </div>
+
+      <%# A card was dropped on "closed": ask how it ended. Buttons close the dialog with their value. %>
+      <dialog class="modal" id="close_dialog" aria-labelledby="close_dialog_title" data-kanban-target="dialog" data-action="close->kanban#choose">
+        <form method="dialog" class="modal-box flex max-w-sm flex-col gap-3">
+          <h2 class="text-lg font-semibold" id="close_dialog_title"><%= t('kanban.how_closed') %></h2>
+          <% Applications::Board::CLOSED.each do |status| %>
+            <button value="<%= status %>" class="btn"><%= enum_label(Application, :status, status) %></button>
+          <% end %>
+          <button value="" class="btn btn-ghost"><%= t('shared.actions.cancel') %></button>
+        </form>
+      </dialog>
     </div>
   <% end %>
 </section>

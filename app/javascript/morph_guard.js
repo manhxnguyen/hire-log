@@ -1,6 +1,7 @@
 // Pages refresh themselves by morphing when their data changes on the server. That must not
 // disturb what the user is doing: a form with the cursor or unsaved input in it is left as it
 // is, and so is a flash message that is still showing. A form that was just sent is done with.
+// While a card is dragged, the whole Kanban board waits ([data-busy]).
 
 const isChanged = (field) => {
   if (field.type === "hidden" || field.type === "submit") return false
@@ -27,6 +28,8 @@ document.addEventListener("turbo:before-morph-element", (event) => {
 
   if (currentElement.id === "flash") {
     if (!newElement?.childElementCount) event.preventDefault()
+  } else if (currentElement.matches("[data-busy]")) {
+    event.preventDefault()
   } else if (currentElement.matches("form, turbo-frame, details")) {
     const forms = currentElement.matches("form") ? [currentElement] : [...currentElement.querySelectorAll("form")]
     if (forms.some(isInUse)) event.preventDefault()

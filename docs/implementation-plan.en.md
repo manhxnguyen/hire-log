@@ -264,9 +264,9 @@ Paste URL ─► Applications::CreateFromUrl
 - One query for the first cards of all columns (window function); `preload(:company)`; counts with one `GROUP BY`.
 
 ### PR `m4/02-kanban-dnd` · M
-- Pin SortableJS 1.15.7 in importmap; a `kanban_controller` Stimulus wraps it (group = board; on drop → `fetch` PATCH `/applications/:id/status` with CSRF token).
-- Dropping on **Closed** opens a small Turbo Frame modal to choose `rejected / withdrawn / ghosted`; cancel → the card returns to its origin.
-- Server: `Applications::ChangeStatus` (validates the transition target is a known status, writes StatusChange via the concern) → responds with Turbo Stream (updated card and column counts). On error → card reverts plus a flash.
+- Pin SortableJS 1.15.7 in importmap; a `kanban_controller` Stimulus wraps it (group = board; on drop → submits the card's own status form, PATCH `/applications/:id/status`). SortableJS is only loaded on the board.
+- Dropping on **Closed** opens a small `<dialog>` to choose `rejected / withdrawn / ghosted`; cancel → the card returns to its origin.
+- Server: the endpoint from M4/01 (checks the status, writes StatusChange via the concern) redirects back and the board refreshes by morphing (cards and counts). On error → card reverts plus a message.
 - Broadcast refresh so other open tabs update.
 
 **Tests:** request specs for the status endpoint (valid, invalid status, IDOR); system spec with Cuprite: drag a card Applied → Interviewing, drag to Closed → pick Rejected; history rows created.
