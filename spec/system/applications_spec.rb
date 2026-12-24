@@ -28,4 +28,32 @@ RSpec.describe 'Applications' do
     click_on 'Jane Doe'
     expect(page).to have_css('h1', text: 'Jane Doe')
   end
+
+  it 'filters as soon as a filter changes, keeps the URL clean and works with Back', :js do
+    user = create(:user)
+    create(:application, user:, title: 'Offer job', status: 'offer')
+    create(:application, user:, title: 'Wish job')
+    create(:application, user:, title: 'Old job', applied_at: 1.year.ago)
+    sign_in user
+    click_on 'Applications'
+    expect(page).to have_no_text('Old job')
+
+    check 'Offer'
+    expect(page).to have_no_text('Wish job')
+    expect(page).to have_text('Offer job')
+    expect(Rack::Utils.parse_nested_query(URI(page.current_url).query)).to include('status' => %w[offer])
+    expect(page.current_url).not_to include('company_id')
+    expect(page.evaluate_script('document.activeElement.id')).to eq('filter_status_offer')
+
+    page.go_back
+    expect(page).to have_text('Wish job')
+    expect(page).to have_unchecked_field('Offer')
+
+    select 'Custom dates', from: 'Date range'
+    expect(page).to have_field('From')
+    expect(page).to have_text('Old job')
+
+    click_on 'Clear filters'
+    expect(page).to have_no_text('Old job')
+  end
 end

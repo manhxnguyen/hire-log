@@ -82,6 +82,18 @@ vi:
       destroyed: Đã xoá đơn ứng tuyển.
     edit:
       title: Sửa %{name}
+    filter:
+      any_company: Mọi công ty
+      any_employment_type: Mọi hình thức
+      any_location_type: Mọi nơi làm việc
+      any_source: Mọi nguồn
+      apply: Áp dụng
+      date_basis: Tính theo
+      from: Từ ngày
+      needs_import: Cần nhập tay
+      range: Khoảng thời gian
+      reset: Xoá bộ lọc
+      to: Đến ngày
     form:
       company_hint: Chọn công ty đã có hoặc gõ tên mới để thêm.
     index:
@@ -89,6 +101,8 @@ vi:
         body: Thêm công việc bạn thích hoặc đã ứng tuyển để theo dõi tại đây.
         heading: Chưa có đơn ứng tuyển nào
       new: Thêm đơn ứng tuyển
+      no_results: Không có đơn nào khớp bộ lọc.
+      show_all: Xem tất cả đơn
       title: Đơn ứng tuyển
     new:
       title: Thêm đơn ứng tuyển
@@ -186,6 +200,16 @@ vi:
       role:
         hr: HR
         referrer: Người giới thiệu
+    applications/filter:
+      date_basis:
+        activity: theo hoạt động gần nhất
+        applied: theo ngày ứng tuyển
+      range:
+        30d: 30 ngày gần nhất
+        7d: 7 ngày gần nhất
+        90d: 90 ngày gần nhất
+        all: Tất cả
+        custom: Tự chọn ngày
     company:
       company_type:
         direct: Tuyển trực tiếp

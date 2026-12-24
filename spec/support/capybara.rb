@@ -13,6 +13,7 @@ end
 
 Capybara.default_max_wait_time = 5
 Capybara.disable_animation = true
+Capybara.enable_aria_label = true # find controls by the name screen readers use
 
 RSpec.configure do |config|
   config.before(:each, type: :system) do

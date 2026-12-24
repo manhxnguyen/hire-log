@@ -1,0 +1,41 @@
+<%# locals: (filter:, needs_import:) %>
+<%# A GET form: the filters live in the URL, so a list can be bookmarked or shared. %>
+<%= form_with url: applications_path, method: :get, id: 'application_filter', autocomplete: 'off',
+              class: 'mb-4 flex flex-col gap-3', data: { controller: 'auto-submit', action: 'change->auto-submit#submit formdata->auto-submit#dropBlanks' } do |form| %>
+  <% filter.to_params.slice(:sort, :direction).each do |name, value| %>
+    <%= form.hidden_field name, value: %>
+  <% end %>
+
+  <div class="flex flex-wrap gap-2" role="group" aria-label="<%= Application.human_attribute_name(:status) %>">
+    <% enum_options(Application, :status).each do |label, value| %>
+      <%= check_box_tag 'status[]', value, filter.status.include?(value), id: "filter_status_#{value}", class: 'btn btn-sm', aria: { label: } %>
+    <% end %>
+    <% if needs_import %>
+      <%= check_box_tag 'extraction', 'needs_review', filter.extraction == 'needs_review', id: 'filter_extraction',
+                        class: 'btn btn-sm btn-warning btn-outline', aria: { label: t('applications.filter.needs_import') } %>
+    <% end %>
+  </div>
+
+  <div class="flex flex-wrap items-center gap-2">
+    <%= form.select :range, options_for_select(filter_options(:range, Applications::Filter::RANGES), filter.range), {},
+                    id: 'filter_range', class: 'select select-sm w-auto', aria: { label: t('applications.filter.range') } %>
+    <% if filter.custom_range? %>
+      <%= form.date_field :from, value: filter.from, id: 'filter_from', class: 'input input-sm w-auto', aria: { label: t('applications.filter.from') } %>
+      <%= form.date_field :to, value: filter.to, id: 'filter_to', class: 'input input-sm w-auto', aria: { label: t('applications.filter.to') } %>
+    <% end %>
+    <%= form.select :date_basis, options_for_select(filter_options(:date_basis, Applications::Filter::DATE_BASES), filter.date_basis), {},
+                    id: 'filter_date_basis', class: 'select select-sm w-auto', aria: { label: t('applications.filter.date_basis') } %>
+    <%= form.select :company_id, options_for_select(filter.companies, filter.company_id.to_i), { include_blank: t('applications.filter.any_company') },
+                    id: 'filter_company_id', class: 'select select-sm w-auto max-w-52', aria: { label: Application.human_attribute_name(:company) } %>
+    <% { location_type: t('applications.filter.any_location_type'), employment_type: t('applications.filter.any_employment_type'),
+         source: t('applications.filter.any_source') }.each do |attribute, any| %>
+      <%= form.select attribute, options_for_select(enum_options(Application, attribute), filter.public_send(attribute)), { include_blank: any },
+                      id: "filter_#{attribute}", class: 'select select-sm w-auto', aria: { label: Application.human_attribute_name(attribute) } %>
+    <% end %>
+
+    <noscript><button type="submit" class="btn btn-sm"><%= t('applications.filter.apply') %></button></noscript>
+    <% if filter.active? %>
+      <%= link_to t('applications.filter.reset'), applications_path, class: 'btn btn-ghost btn-sm' %>
+    <% end %>
+  </div>
+<% end %>
