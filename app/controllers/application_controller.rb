@@ -1,4 +1,5 @@
 class ApplicationController < ActionController::Base
+  include RejectsNullBytes
   include Authentication
   include Localization
   include UserTimeZone

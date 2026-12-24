@@ -9,9 +9,11 @@
       <%= button_to exports_path, params: { export: { format: 'full' } }, class: 'btn', form: { id: 'export_full' }, disabled: exports.any?(&:in_progress?) do %>
         <i class="fa-solid fa-file-zipper" aria-hidden="true"></i> <%= t('settings.data.export') %>
       <% end %>
-      <ul class="flex flex-wrap items-center gap-2 text-sm" role="status">
-        <%= render partial: 'exports/export', collection: exports %>
-      </ul>
+      <div role="status">
+        <ul class="flex flex-wrap items-center gap-2 text-sm">
+          <%= render partial: 'exports/export', collection: exports %>
+        </ul>
+      </div>
     </div>
 
     <%# Outside the form: morph_guard.js leaves a form with typed text as it is. %>

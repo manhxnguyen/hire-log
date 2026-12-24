@@ -28,7 +28,7 @@
 | Dashboard | Count by status, interview success rate, total offers, upcoming interviews |
 | LLM | Per-user Claude API key (encrypted), user-configurable daily limit, usage log |
 | UI | English + Vietnamese (user selectable), light/dark mode, DaisyUI + Tailwind + Font Awesome |
-| Ops | Runs locally; Mission Control – Jobs; GitHub Actions CI |
+| Ops | Runs locally; GitHub Actions CI (Mission Control – Jobs comes with the deployment) |
 
 ### 1.2 Out of scope (v1) → v2 candidates
 
@@ -214,7 +214,7 @@ All user-owned tables carry `user_id` (FK, indexed). Every query is scoped throu
 
 ## 7. Observability (v1)
 
-- Mission Control – Jobs at `/jobs` (restricted; dev only until deploy).
+- Mission Control – Jobs at `/jobs` (restricted): with the deployment. Development runs its jobs inside the web server, without Solid Queue, so there is nothing for it to show.
 - The `LlmUsage` table: per-user tokens and success/failure, shown in Settings.
 - Rails structured logs, with extraction failures logged with the adapter and reason.
 - Error tracking/APM (e.g. Sentry) is deferred until deployment.

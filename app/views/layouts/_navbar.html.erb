@@ -1,6 +1,7 @@
 <header class="navbar sticky top-0 z-30 gap-2 border-b border-base-300 bg-base-100/90 px-4 backdrop-blur">
   <div class="flex-none lg:hidden">
-    <label for="app-drawer" class="btn btn-square btn-ghost" aria-label="<%= t('layouts.navbar.open_menu') %>">
+    <%# For the mouse; the keyboard and screen readers use the checkbox (#app-drawer) itself. %>
+    <label for="app-drawer" class="drawer-button btn btn-square btn-ghost" aria-hidden="true">
       <i class="fa-solid fa-bars text-lg" aria-hidden="true"></i>
     </label>
   </div>

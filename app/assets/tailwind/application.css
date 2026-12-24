@@ -6,6 +6,18 @@
   themes: light --default, dark --prefersdark;
 }
 
+/* DaisyUI's primary and error colors are made to stand behind text. As the color of small text they
+   are too weak in one of the two themes (WCAG AA asks for 4.5:1), so text gets a stronger mix.
+   Not in a layer: it has to win over the utilities. */
+.link-primary,
+.markdown a {
+  color: color-mix(in oklab, var(--color-primary) 60%, var(--color-base-content));
+}
+.text-error,
+.btn-outline.btn-error:not(:hover, :active) {
+  color: color-mix(in oklab, var(--color-error) 50%, var(--color-base-content));
+}
+
 /* Rendered Markdown (MarkdownRenderer): Tailwind's reset removes these defaults. */
 @layer components {
   .markdown {

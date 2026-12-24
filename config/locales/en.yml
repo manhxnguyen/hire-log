@@ -371,13 +371,13 @@ en:
       label: Change language
       vi: Tiếng Việt
     navbar:
-      open_menu: Open menu
+      menu: Menu
     search:
       label: Search applications
       placeholder: Search applications
     sidebar:
-      close: Close menu
       label: Main navigation
+    skip_to_content: Skip to content
     theme_switcher:
       dark: Dark
       label: Change theme
