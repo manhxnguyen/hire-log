@@ -1,0 +1,45 @@
+<%# locals: (user:, account_error: nil) %>
+<% exports = recent_exports(Export.format_full).to_a %>
+<div class="card border border-base-300 bg-base-100" id="your_data">
+  <div class="card-body">
+    <h2 class="card-title"><i class="fa-solid fa-database" aria-hidden="true"></i><%= t('settings.data.title') %></h2>
+
+    <p class="text-sm text-base-content/70"><%= t('settings.data.export_hint') %></p>
+    <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+      <%= button_to exports_path, params: { export: { format: 'full' } }, class: 'btn', form: { id: 'export_full' }, disabled: exports.any?(&:in_progress?) do %>
+        <i class="fa-solid fa-file-zipper" aria-hidden="true"></i> <%= t('settings.data.export') %>
+      <% end %>
+      <ul class="flex flex-wrap items-center gap-2 text-sm" role="status">
+        <%= render partial: 'exports/export', collection: exports %>
+      </ul>
+    </div>
+
+    <%# Outside the form: morph_guard.js leaves a form with typed text as it is. %>
+    <div class="mt-4" id="account_error">
+      <% if account_error %>
+        <div role="alert" class="alert alert-error alert-soft"><%= account_error %></div>
+      <% end %>
+    </div>
+    <%= tag.details class: 'rounded-box border border-error/50', id: 'delete_account', open: account_error.present? do %>
+      <summary class="cursor-pointer p-4 font-semibold text-error"><%= t('settings.account.delete') %></summary>
+      <%= form_with url: settings_account_path, method: :delete, class: 'flex flex-col gap-3 px-4 pb-4',
+                    data: { turbo_confirm: t('settings.account.confirm') } do |form| %>
+        <p class="text-sm" id="delete_account_hint"><%= t('settings.account.hint') %></p>
+        <fieldset class="fieldset">
+          <% if user.password_set? %>
+            <%= form.label :password, t('settings.account.password'), for: 'delete_password', class: 'fieldset-legend' %>
+            <%= form.password_field :password, id: 'delete_password', required: true, autocomplete: 'current-password',
+                                               aria: { describedby: 'delete_account_hint' }, class: 'input w-full' %>
+          <% else %>
+            <%= form.label :email_address, t('settings.account.email', email: user.email_address), for: 'delete_email', class: 'fieldset-legend whitespace-normal' %>
+            <%= form.email_field :email_address, id: 'delete_email', required: true, autocomplete: 'off',
+                                                 aria: { describedby: 'delete_account_hint' }, class: 'input w-full' %>
+          <% end %>
+        </fieldset>
+        <div class="flex justify-end">
+          <%= form.button t('settings.account.submit'), type: :submit, name: nil, class: 'btn btn-error' %>
+        </div>
+      <% end %>
+    <% end %>
+  </div>
+</div>

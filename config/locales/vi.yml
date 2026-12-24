@@ -71,6 +71,9 @@ vi:
               invalid: không giống Claude API key (key bắt đầu bằng sk-ant-)
               rejected: bị Anthropic từ chối. Hãy kiểm tra key đúng và còn hoạt động.
               unverifiable: chưa kiểm tra được vì Anthropic không phản hồi. Vui lòng thử lại.
+            base:
+              wrong_email: Địa chỉ email không đúng. Tài khoản chưa bị xoá.
+              wrong_password: Mật khẩu không đúng. Tài khoản chưa bị xoá.
     models:
       application: Đơn ứng tuyển
       application_contact: Liên hệ
@@ -300,6 +303,7 @@ vi:
     export:
       format:
         csv: CSV
+        full: ZIP
         pdf: PDF
     interview_round:
       interview_type:
@@ -440,6 +444,16 @@ vi:
       title: Đăng nhập
     rate_limited: Bạn đã đăng nhập sai quá nhiều lần. Vui lòng thử lại sau vài phút.
   settings:
+    account:
+      confirm: Xoá tài khoản và toàn bộ dữ liệu? Không thể hoàn tác.
+      delete: Xoá tài khoản
+      email: Gõ lại địa chỉ email của bạn (%{email}) để xác nhận
+      hint: Thao tác này xoá vĩnh viễn các đơn ứng tuyển, phỏng vấn, công ty, liên hệ và cài đặt của bạn. Hãy xuất dữ liệu trước nếu bạn muốn giữ lại.
+      password: Mật khẩu của bạn
+      submit: Xoá tài khoản của tôi
+    accounts:
+      destroy:
+        deleted: Tài khoản đã đóng. Dữ liệu đang được xoá.
     ai:
       intro: Hirelog dùng Claude API key của chính bạn để đọc trang tuyển dụng. Chi phí tính vào tài khoản Anthropic của bạn.
       key_hint: Tạo key tại console.anthropic.com. Key được kiểm tra với Anthropic, lưu mã hoá và không bao giờ hiển thị lại.
@@ -457,6 +471,10 @@ vi:
     appearance:
       locale_auto: Tự động (theo ngôn ngữ trình duyệt)
       title: Giao diện
+    data:
+      export: Xuất toàn bộ dữ liệu
+      export_hint: File ZIP gồm mọi thứ bạn đã lưu ở dạng JSON, kèm bảng tính các đơn ứng tuyển. Không có mật khẩu và API key. File bị xoá sau 24 giờ.
+      title: Dữ liệu và tài khoản
     profile:
       time_zone_hint: Dùng để hiển thị ngày giờ và reset giới hạn mỗi ngày.
       title: Hồ sơ

@@ -310,8 +310,8 @@ Dán URL ─► Applications::CreateFromUrl
 **Test:** các con số thống kê trên bộ dữ liệu mẫu đã biết trước (gồm trường hợp chia cho 0 → "—"), cache được làm mới đúng lúc, trạng thái trống.
 
 ### PR `m6/03-account-data` · M
-- **Export toàn bộ dữ liệu:** `Exports::FullData` → file zip (rubyzip) gồm mỗi bảng một file JSON + `applications.csv`; dùng chung luồng Export/ExportJob.
-- **Xoá tài khoản:** xác nhận (nhập mật khẩu, hoặc gõ lại email với user chỉ dùng OAuth) → `Accounts::Destroy` đăng xuất và đưa `AccountDestroyJob` vào hàng đợi. Job xoá theo thứ tự phụ thuộc bằng `delete_all` theo từng lô, xoá file đính kèm, `llm_usages`, identities và sessions. Chạy lại an toàn.
+- **Export toàn bộ dữ liệu:** `Exports::FullData` → file zip (rubyzip) gồm mỗi bảng một file JSON + `applications.csv`; dùng chung luồng Export/ExportJob (`format: full`). Không có mật khẩu, API key và các bản export.
+- **Xoá tài khoản:** xác nhận (nhập mật khẩu, hoặc gõ lại email với user chỉ dùng OAuth) → `Accounts::Destroy` đóng tài khoản ngay (đổi email và mật khẩu thành giá trị ngẫu nhiên, xoá API key, sessions và identities, nên không ai đăng nhập được và email dùng lại được) rồi đưa `AccountDestroyJob` vào hàng đợi. Job xoá theo thứ tự phụ thuộc bằng `delete_all` theo từng lô, xoá file đính kèm, `llm_usages`, identities và sessions. Chạy lại an toàn.
 
 **Test:** nội dung file zip; xoá tài khoản thì mọi dòng thuộc user đều bị xoá (spec đếm từng bảng) và dữ liệu của user khác không bị ảnh hưởng; chạy lại an toàn.
 

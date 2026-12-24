@@ -1,4 +1,4 @@
-# Exports of the filtered list. Files are only reachable through `download`, for their owner.
+# Exports of the filtered list, and of all data from the settings. Files are only reachable through `download`, for their owner.
 class ExportsController < ApplicationController
   rate_limit to: 10, within: 1.minute, only: :create, by: -> { Current.user.id },
              with: -> { redirect_back_or_to applications_path, allow_other_host: false, alert: t('exports.rate_limited') }
@@ -6,8 +6,8 @@ class ExportsController < ApplicationController
   before_action :set_export, only: %i[download destroy]
 
   def create
-    filter = Applications::Filter.from_params(Current.user, params)
-    export = Current.user.exports.new(format: params.expect(export: [ :format ])[:format], filters: filter.to_params)
+    export = Current.user.exports.new(format: params.expect(export: [ :format ])[:format])
+    export.filters = export.format_full? ? { range: 'all' } : Applications::Filter.from_params(Current.user, params).to_params
     return head :unprocessable_content unless export.save
 
     ExportJob.perform_later(export)
@@ -21,7 +21,7 @@ class ExportsController < ApplicationController
   end
 
   def destroy
-    @export.destroy!
+    @export.remove!
     redirect_back_or_to applications_path, allow_other_host: false, status: :see_other
   end
 

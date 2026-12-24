@@ -68,6 +68,15 @@ RSpec.describe 'Password reset' do
       expect(User.authenticate_by(email_address: 'jane@example.com', password: 'brand-new-password')).to eq(user)
     end
 
+    it 'remembers that a user who came from Google has a password now' do
+      user = create(:user, password_set: false)
+      password = 'new-long-password'
+
+      put password_path(user.password_reset_token), params: { password:, password_confirmation: password }
+
+      expect(User.find(user.id)).to be_password_set
+    end
+
     it 'shows validation errors for a short password' do
       put password_path(token), params: { password: 'short', password_confirmation: 'short' }
 

@@ -1,5 +1,6 @@
 module ExportsHelper
   EXPORTS_SHOWN = 3
 
-  def recent_exports = Current.user.exports.available.newest_first.limit(EXPORTS_SHOWN)
+  # `scope`: which kind of exports.
+  def recent_exports(scope) = Current.user.exports.available.merge(scope).newest_first.limit(EXPORTS_SHOWN)
 end

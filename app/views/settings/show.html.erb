@@ -1,5 +1,8 @@
 <% content_for :title, t('settings.title') %>
 <% add_breadcrumb t('settings.title') %>
+<%# Errors are listed at the top of the page. %>
+<%= turbo_refreshes_with method: :morph, scroll: (@user.errors.any? ? :reset : :preserve) %>
+<%= turbo_stream_from(*Export.full_stream(@user.id)) %>
 
 <section class="mx-auto flex max-w-3xl flex-col gap-6">
   <h1 class="text-2xl font-bold"><%= t('settings.title') %></h1>
@@ -111,4 +114,6 @@
       <% end %>
     </div>
   </div>
+
+  <%= render 'settings/your_data', user: @user, account_error: @account_error %>
 </section>
