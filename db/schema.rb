@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_24_053830) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_24_062253) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -122,6 +122,20 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_24_053830) do
     t.index ["scheduled_at"], name: "index_interview_rounds_on_scheduled_at"
   end
 
+  create_table "llm_usages", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "application_id"
+    t.string "model", null: false
+    t.integer "input_tokens", default: 0, null: false
+    t.integer "output_tokens", default: 0, null: false
+    t.boolean "truncated", default: false, null: false
+    t.boolean "success"
+    t.string "error_code"
+    t.datetime "created_at", null: false
+    t.index ["application_id"], name: "index_llm_usages_on_application_id"
+    t.index ["user_id", "created_at"], name: "index_llm_usages_on_user_id_and_created_at"
+  end
+
   create_table "sessions", force: :cascade do |t|
     t.bigint "user_id", null: false
     t.string "ip_address"
@@ -167,6 +181,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_24_053830) do
   add_foreign_key "interview_round_contacts", "contacts", on_delete: :cascade
   add_foreign_key "interview_round_contacts", "interview_rounds", on_delete: :cascade
   add_foreign_key "interview_rounds", "applications", on_delete: :cascade
+  add_foreign_key "llm_usages", "applications", on_delete: :nullify
+  add_foreign_key "llm_usages", "users"
   add_foreign_key "sessions", "users"
   add_foreign_key "status_changes", "applications", on_delete: :cascade
 end

@@ -2,25 +2,36 @@ module JobExtraction
   # Writes what was read into the application. Fields the user has edited stay as they are
   # (spec A6), also when the edit happened while the page was being read.
   class Fill
+    # Problems the user has to solve before a retry can work.
+    FAILURES = %w[invalid_api_key ai_billing ai_failed].freeze
     SALARY_FIELDS = %w[salary_min salary_max salary_currency salary_period].freeze
 
-    def self.call(application, data) = new(application, data).call
+    # `problem`: why the job could not be read in full (TracksExtraction::EXTRACTION_ERRORS), if so.
+    def self.call(...) = new(...).call
 
-    def initialize(application, data)
+    def initialize(application, data, problem: nil)
       @application = application
       @data = data
+      @problem = problem
     end
 
     def call
       @application.with_lock do
         @application.assign_attributes(attributes)
         drop_invalid_values
-        complete = @application.title && @application.company_id && @application.description
-        complete ? @application.finish_extraction!('done') : @application.finish_extraction!('needs_review', error: 'incomplete')
+        finish
       end
     end
 
     private
+
+    # With the main details known, it does not matter that Claude could not add to them.
+    def finish
+      complete = @application.title && @application.company_id && @application.description
+      return @application.finish_extraction!('done') if complete && @problem != 'suspicious'
+
+      @application.finish_extraction!(FAILURES.include?(@problem) ? 'failed' : 'needs_review', error: @problem || 'incomplete')
+    end
 
     def attributes
       edited = @application.user_edited_fields

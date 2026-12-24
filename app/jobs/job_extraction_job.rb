@@ -4,7 +4,7 @@ class JobExtractionJob < ApplicationJob
   limits_concurrency to: 2, key: ->(application) { "user_#{application.user_id}" }
 
   discard_on ActiveJob::DeserializationError # the application was deleted
-  retry_on SafeFetcher::TemporaryError, attempts: 3, wait: :polynomially_longer do |job, error|
+  retry_on SafeFetcher::TemporaryError, Llm::TemporaryError, attempts: 3, wait: :polynomially_longer do |job, error|
     job.arguments.first.finish_extraction!('failed', error: error.reason)
   end
 
@@ -13,7 +13,7 @@ class JobExtractionJob < ApplicationJob
 
     application.update!(extraction_status: 'processing')
     JobExtraction::Run.call(application)
-  rescue SafeFetcher::TemporaryError
+  rescue SafeFetcher::TemporaryError, Llm::TemporaryError
     raise # retried above; the application stays "processing" meanwhile
   rescue StandardError
     application.finish_extraction!('failed', error: 'unexpected')

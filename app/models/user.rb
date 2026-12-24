@@ -15,6 +15,7 @@ class User < ApplicationRecord
   has_many :applications, dependent: :delete_all # their history, rounds and contact links cascade in the database
   has_many :contacts, dependent: :delete_all # before companies: contacts point at companies
   has_many :companies, dependent: :delete_all
+  has_many :llm_usages, dependent: :delete_all
 
   # Encryption (spec R5): the key is stored as ciphertext and filtered from logs.
   encrypts :anthropic_api_key

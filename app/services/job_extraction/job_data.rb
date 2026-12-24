@@ -60,5 +60,18 @@ module JobExtraction
         number if number&.finite? && number.positive? && Application::SALARY_RANGE.cover?(number)
       end
     end
+
+    def complete? = [ title, company_name, description ].all?
+
+    def salary? = [ salary_min, salary_max ].any?
+
+    # Whether reading the text could still add something.
+    def gaps? = !complete? || !salary? || location_type.nil? || employment_type.nil?
+
+    # What is known stays; the salary is taken as a whole.
+    def fill_gaps(other)
+      other = other.with(salary_min: nil, salary_max: nil, salary_currency: nil, salary_period: nil) if salary?
+      with(**other.to_h.select { |field, _| public_send(field).nil? })
+    end
   end
 end

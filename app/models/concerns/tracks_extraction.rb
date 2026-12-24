@@ -6,6 +6,7 @@ module TracksExtraction
   # Why a job could not be read; the UI has a message for each.
   EXTRACTION_ERRORS = %w[
     unavailable incomplete unexpected blocked needs_javascript not_found unreachable too_large unsupported_type forbidden_address
+    no_api_key daily_limit invalid_api_key ai_billing ai_unavailable ai_no_answer ai_failed suspicious
   ].freeze
   STALLED_AFTER = 5.minutes
 
