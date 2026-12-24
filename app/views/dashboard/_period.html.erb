@@ -1,0 +1,7 @@
+<%# locals: (filter:) %>
+<%# Which applications the numbers are about; lives in the URL like the filters of the list. %>
+<%= form_with url: root_path, method: :get, id: 'dashboard_period', autocomplete: 'off', class: 'flex flex-wrap items-center gap-2',
+              data: { controller: 'auto-submit', action: 'change->auto-submit#submit formdata->auto-submit#dropBlanks' } do |form| %>
+  <%= render 'applications/period_fields', form:, filter: %>
+  <noscript><button type="submit" class="btn btn-sm"><%= t('applications.filter.apply') %></button></noscript>
+<% end %>

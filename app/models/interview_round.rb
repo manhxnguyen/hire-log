@@ -37,6 +37,8 @@ class InterviewRound < ApplicationRecord
   # Scopes
   scope :in_order, -> { order(:position, arel_table[:scheduled_at].asc.nulls_last, :id) }
 
+  scope :outcome_pending_between, ->(from, to) { pending.where(scheduled_at: from..to).order(:scheduled_at, :id) }
+
   # Class methods
 
   # Number for the next round of an application: one after its last round.

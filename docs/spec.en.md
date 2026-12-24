@@ -137,9 +137,9 @@ All user-owned tables carry `user_id` (FK, indexed). Every query is scoped throu
 **Statuses:** `wishlist, applied, screening, interviewing, offer, accepted, rejected, withdrawn, ghosted` (Rails enum backed by a string column, easy to extend).
 
 **Analytics definitions**
-- Count by status: current status counts within the filter.
-- **Interview success rate** = applications that ever reached `offer` ÷ applications with ≥ 1 interview round.
-- Total offers = applications that ever reached `offer` (from StatusChange).
+- Count by status: current status counts within the filter (on the dashboard: a date range, all time by default).
+- **Interview success rate** = among applications with ≥ 1 interview round, the share that ever reached `offer` or `accepted`.
+- Total offers = applications that ever reached `offer` or `accepted` (from StatusChange).
 - Response metrics (v1.1-ready): time from `applied` to the first next status, from StatusChange.
 
 ---

@@ -1,0 +1,8 @@
+<%# locals: (id:, label:, value:, hint: nil) %>
+<div class="stat" id="stat_<%= id %>">
+  <dt class="stat-title whitespace-normal"><%= label %></dt>
+  <dd class="stat-value"><%= value %></dd>
+  <% if hint %>
+    <dd class="stat-desc whitespace-normal"><%= hint %></dd>
+  <% end %>
+</div>
