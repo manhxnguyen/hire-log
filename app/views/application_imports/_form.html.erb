@@ -1,0 +1,10 @@
+<%# locals: (id:, css: 'w-full') %>
+<%# `id` keeps the field ids unique: a page can show this form in the navbar and in its content. %>
+<%= form_with url: application_imports_path, id:, class: css do |form| %>
+  <div class="join w-full">
+    <%= form.text_field :url, id: "#{id}_url", required: true, inputmode: 'url', autocomplete: 'off', maxlength: SafeUrlValidator::MAX_LENGTH,
+                              placeholder: t('application_imports.form.placeholder'), aria: { label: t('application_imports.form.label') },
+                              class: 'input join-item min-w-0 flex-1' %>
+    <%= form.button t('application_imports.form.submit'), type: :submit, name: nil, class: 'btn btn-primary join-item' %>
+  </div>
+<% end %>

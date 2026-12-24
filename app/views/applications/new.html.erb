@@ -4,5 +4,8 @@
 
 <section class="mx-auto max-w-3xl">
   <h1 class="mb-6 text-2xl font-bold"><%= t('.title') %></h1>
+
+  <%# On larger screens the same form is in the navbar. %>
+  <%= render 'application_imports/form', id: 'new_import', css: 'mb-6 w-full md:hidden' %>
   <%= render 'form', application: @application %>
 </section>

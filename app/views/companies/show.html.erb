@@ -54,7 +54,7 @@
       <ul class="divide-y divide-base-300 rounded-box border border-base-300">
         <% @applications.each do |application| %>
           <li class="flex items-center justify-between gap-2 p-3">
-            <%= link_to application.title, application, class: 'link link-hover break-words' %>
+            <%= link_to application_title(application), application, class: 'link link-hover break-words' %>
             <%= status_badge(application.status) %>
           </li>
         <% end %>

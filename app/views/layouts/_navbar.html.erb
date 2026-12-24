@@ -9,6 +9,8 @@
     <%= render 'layouts/breadcrumbs' %>
   </div>
 
+  <%= render 'application_imports/form', id: 'navbar_import', css: 'hidden w-72 flex-none md:block xl:w-96' %>
+
   <div class="flex flex-none items-center gap-1">
     <%= render 'layouts/locale_switcher' %>
     <%= render 'layouts/theme_switcher' %>

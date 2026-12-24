@@ -11,6 +11,9 @@ Rails.application.configure do
     Bullet.raise = true
   end
 
+  # Jobs only run when a spec asks for it (perform_enqueued_jobs).
+  config.active_job.queue_adapter = :test
+
   # Surface lazy-loaded associations early.
   config.active_record.strict_loading_by_default = true
 

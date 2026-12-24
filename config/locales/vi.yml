@@ -78,6 +78,16 @@ vi:
       interview_round: Vòng phỏng vấn
       status_change: Thay đổi trạng thái
       user: Người dùng
+  application_imports:
+    create:
+      created: Đã lưu công việc.
+      duplicate: Bạn đã lưu công việc này rồi. Đây là đơn đã có.
+      invalid: Đây không phải địa chỉ web hợp lệ.
+    form:
+      label: Link tuyển dụng
+      placeholder: Dán link tuyển dụng
+      submit: Lưu
+    rate_limited: Bạn thao tác quá nhiều lần. Vui lòng thử lại sau một phút.
   applications:
     contacts:
       add: Thêm
@@ -92,6 +102,9 @@ vi:
       destroyed: Đã xoá đơn ứng tuyển.
     edit:
       title: Sửa %{name}
+    extraction:
+      in_progress: Đang đọc trang tuyển dụng. Trang này sẽ tự cập nhật.
+      retry: Thử lại
     filter:
       any_company: Mọi công ty
       any_employment_type: Mọi hình thức
@@ -120,6 +133,8 @@ vi:
       delete_confirm: Xoá đơn ứng tuyển này cùng các vòng phỏng vấn và lịch sử của nó?
       history: Lịch sử trạng thái
       no_description: Chưa có mô tả công việc.
+    untitled: Công việc chưa có tên
+    untitled_at: Công việc tại %{host}
     update:
       updated: Đã lưu đơn ứng tuyển.
   companies:
@@ -170,9 +185,9 @@ vi:
       updated: Đã lưu liên hệ.
   dashboard:
     show:
-      empty:
-        body: Sắp tới bạn có thể dán link tin tuyển dụng vào đây, Hirelog sẽ lưu đơn ứng tuyển và tự điền thông tin cho bạn.
-        heading: Chưa có đơn ứng tuyển nào
+      import:
+        body: Dán link tin tuyển dụng, Hirelog sẽ lưu thành một đơn ứng tuyển mới.
+        heading: Thêm công việc từ link
       title: Tổng quan
   enums:
     application:
@@ -180,6 +195,15 @@ vi:
         contract: Hợp đồng
         contract_to_hire: Hợp đồng rồi tuyển chính thức
         full_time: Toàn thời gian
+      extraction_error:
+        unavailable: Hirelog chưa thể tự đọc trang tuyển dụng. Vui lòng sửa đơn và tự điền thông tin.
+        unexpected: Có lỗi khi đọc trang tuyển dụng này. Hãy thử lại hoặc tự điền thông tin.
+      extraction_status:
+        done: Đã đọc xong
+        failed: Thất bại
+        needs_review: Cần nhập tay
+        pending: Đang chờ
+        processing: Đang đọc
       location_type:
         hybrid: Kết hợp
         onsite: Tại văn phòng
@@ -245,6 +269,7 @@ vi:
   errors:
     messages:
       below_minimum: không được thấp hơn mức tối thiểu
+      duplicate_url: đã được lưu ở một đơn ứng tuyển khác của bạn
       invalid_currency: phải là mã 3 chữ cái, ví dụ USD
       invalid_url: không phải địa chỉ web hợp lệ
   interview_rounds:

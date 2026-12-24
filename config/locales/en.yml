@@ -78,6 +78,16 @@ en:
       interview_round: Interview round
       status_change: Status change
       user: User
+  application_imports:
+    create:
+      created: Job saved.
+      duplicate: You already saved this job. Here it is.
+      invalid: That is not a valid web address.
+    form:
+      label: Job URL
+      placeholder: Paste a job URL
+      submit: Save job
+    rate_limited: Too many requests at once. Please try again in a minute.
   applications:
     contacts:
       add: Add
@@ -92,6 +102,9 @@ en:
       destroyed: Application deleted.
     edit:
       title: Edit %{name}
+    extraction:
+      in_progress: Reading the job page. This page updates by itself.
+      retry: Retry
     filter:
       any_company: Any company
       any_employment_type: Any employment type
@@ -120,6 +133,8 @@ en:
       delete_confirm: Delete this application with its interview rounds and history?
       history: Status history
       no_description: No job description.
+    untitled: Untitled job
+    untitled_at: Job at %{host}
     update:
       updated: Application saved.
   companies:
@@ -170,9 +185,9 @@ en:
       updated: Contact saved.
   dashboard:
     show:
-      empty:
-        body: Soon you will be able to paste a job URL here, and Hirelog will save the application and fill in the details for you.
-        heading: No applications yet
+      import:
+        body: Paste the link of a job posting and Hirelog saves it as a new application.
+        heading: Add a job from its link
       title: Dashboard
   enums:
     application:
@@ -180,6 +195,15 @@ en:
         contract: Contract
         contract_to_hire: Contract to hire
         full_time: Full-time
+      extraction_error:
+        unavailable: Reading job pages automatically is not available yet. Please edit the application and fill in the details.
+        unexpected: Something went wrong while reading this job page. Retry, or fill in the details yourself.
+      extraction_status:
+        done: Details read
+        failed: Failed
+        needs_review: Needs manual import
+        pending: Waiting
+        processing: Reading
       location_type:
         hybrid: Hybrid
         onsite: On-site
@@ -245,6 +269,7 @@ en:
   errors:
     messages:
       below_minimum: must not be lower than the minimum
+      duplicate_url: is already saved in another of your applications
       invalid_currency: must be a 3-letter code such as USD
       invalid_url: is not a valid web address
   interview_rounds:
