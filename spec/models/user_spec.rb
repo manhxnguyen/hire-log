@@ -7,11 +7,12 @@ RSpec.describe User do
       user = create(:user)
       user.sessions.create!
       create(:identity, user:)
-      create(:contact, :with_company, user:)
+      contact = create(:contact, :with_company, user:)
+      create(:application_contact, contact:, application: create(:application, user:, company_id: contact.company_id))
 
       user.destroy!
 
-      expect([ Session, Identity, Contact, Company ].map(&:count)).to all(eq(0))
+      expect([ Session, Identity, Contact, Company, Application, StatusChange, ApplicationContact ].map(&:count)).to all(eq(0))
     end
   end
 

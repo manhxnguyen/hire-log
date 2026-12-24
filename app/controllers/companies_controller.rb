@@ -8,6 +8,7 @@ class CompaniesController < ApplicationController
 
   def show
     @contacts = Current.user.contacts.where(company: @company).alphabetical
+    @applications = Current.user.applications.where(company: @company).recent_activity
   end
 
   def new

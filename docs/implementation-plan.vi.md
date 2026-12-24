@@ -144,7 +144,7 @@
   - Gán `applied_at = Date.current` khi chuyển sang `applied` nếu đang trống.
   - Cập nhật `last_activity_at`.
 - `user_edited_fields` (mảng jsonb): controller của form ghi lại những trường user đã sửa, để bộ trích xuất không bao giờ ghi đè (spec A6).
-- Bảng nối `ApplicationContact` (vai trò `hr`, `referrer`); form có ô chọn contact (chọn có sẵn hoặc tạo nhanh qua Turbo Frame).
+- Bảng nối `ApplicationContact` (vai trò `hr`, `referrer`), quản lý trong một Turbo Frame ở trang chi tiết (chọn liên hệ có sẵn hoặc gõ tên mới).
 - View CRUD: bảng danh sách (Pagy), trang chi tiết (thông tin, JD dạng Markdown, contact, timeline lịch sử trạng thái, chỗ cho các vòng phỏng vấn), form.
 
 **Test:** model (enum, validation, ghi lịch sử, quy tắc applied_at); request (CRUD + IDOR + strong params bỏ qua `user_id`); bảo mật (XSS trong title/description/notes; `javascript:` trong URL).

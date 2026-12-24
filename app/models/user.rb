@@ -12,6 +12,7 @@ class User < ApplicationRecord
   # Associations (delete_all: no callbacks on these, and it works with strict loading)
   has_many :sessions, dependent: :delete_all
   has_many :identities, dependent: :delete_all
+  has_many :applications, dependent: :delete_all # their history and contact links cascade in the database
   has_many :contacts, dependent: :delete_all # before companies: contacts point at companies
   has_many :companies, dependent: :delete_all
 

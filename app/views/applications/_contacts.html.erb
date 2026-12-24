@@ -1,0 +1,46 @@
+<%# locals: (application:, application_contacts:, contacts:, errors: nil) %>
+<%# A Turbo Frame: the forms below only refresh this section. Links leave the frame (_top). %>
+<%= turbo_frame_tag 'application_contacts', class: 'block' do %>
+  <h2 class="mb-2 text-lg font-semibold"><%= t('applications.contacts.title') %></h2>
+
+  <% if application_contacts.empty? %>
+    <p class="text-base-content/70"><%= t('applications.contacts.empty') %></p>
+  <% else %>
+    <ul class="divide-y divide-base-300 rounded-box border border-base-300">
+      <% application_contacts.each do |link| %>
+        <li class="flex items-center justify-between gap-2 p-3">
+          <span class="flex flex-wrap items-center gap-2">
+            <%= link_to link.contact.name, link.contact, class: 'link link-hover break-words', data: { turbo_frame: '_top' } %>
+            <span class="badge badge-ghost"><%= enum_label(ApplicationContact, :role, link.role) %></span>
+          </span>
+          <%= button_to application_contact_path(application, link), method: :delete, class: 'btn btn-ghost btn-sm btn-square',
+                        aria: { label: t('applications.contacts.remove', name: link.contact.name) } do %>
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+  <% end %>
+
+  <% if errors&.any? %>
+    <div role="alert" class="alert alert-error alert-soft mt-3"><%= errors.full_messages.to_sentence %></div>
+  <% end %>
+
+  <%= form_with url: application_contacts_path(application), scope: :application_contact, class: 'mt-3 flex flex-wrap items-end gap-3' do |form| %>
+    <fieldset class="fieldset">
+      <%= form.label :role, ApplicationContact.human_attribute_name(:role), class: 'fieldset-legend' %>
+      <%= form.select :role, enum_options(ApplicationContact, :role), {}, class: 'select w-36' %>
+    </fieldset>
+    <% if contacts.any? %>
+      <fieldset class="fieldset">
+        <%= form.label :contact_id, t('applications.contacts.existing'), class: 'fieldset-legend' %>
+        <%= form.collection_select :contact_id, contacts, :id, :name, { include_blank: t('shared.not_set') }, class: 'select w-52' %>
+      </fieldset>
+    <% end %>
+    <fieldset class="fieldset">
+      <%= form.label :name, t('applications.contacts.new_name'), class: 'fieldset-legend' %>
+      <%= form.text_field :name, maxlength: Contact::NAME_MAX_LENGTH, autocomplete: 'off', class: 'input w-52' %>
+    </fieldset>
+    <%= form.submit t('applications.contacts.add'), class: 'btn mb-1' %>
+  <% end %>
+<% end %>

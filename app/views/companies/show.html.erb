@@ -45,6 +45,25 @@
 
   <div>
     <div class="mb-2 flex items-center justify-between">
+      <h2 class="text-lg font-semibold"><%= t('applications.index.title') %></h2>
+      <%= link_to t('applications.index.new'), new_application_path(company_id: @company.id), class: 'btn btn-ghost btn-sm' %>
+    </div>
+    <% if @applications.empty? %>
+      <p class="text-base-content/70"><%= t('.no_applications') %></p>
+    <% else %>
+      <ul class="divide-y divide-base-300 rounded-box border border-base-300">
+        <% @applications.each do |application| %>
+          <li class="flex items-center justify-between gap-2 p-3">
+            <%= link_to application.title, application, class: 'link link-hover break-words' %>
+            <%= status_badge(application.status) %>
+          </li>
+        <% end %>
+      </ul>
+    <% end %>
+  </div>
+
+  <div>
+    <div class="mb-2 flex items-center justify-between">
       <h2 class="text-lg font-semibold"><%= t('contacts.index.title') %></h2>
       <%= link_to t('contacts.index.new'), new_contact_path(company_id: @company.id), class: 'btn btn-ghost btn-sm' %>
     </div>

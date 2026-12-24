@@ -1,0 +1,41 @@
+<% content_for :title, t('.title') %>
+<% add_breadcrumb t('.title') %>
+
+<section class="mx-auto max-w-5xl">
+  <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+    <h1 class="text-2xl font-bold"><%= t('.title') %></h1>
+    <%= link_to new_application_path, class: 'btn btn-primary' do %>
+      <i class="fa-solid fa-plus" aria-hidden="true"></i> <%= t('.new') %>
+    <% end %>
+  </div>
+
+  <% if @pagy.count.zero? %>
+    <%= render 'shared/empty_state', icon: 'fa-briefcase', heading: t('.empty.heading'), body: t('.empty.body') %>
+  <% else %>
+    <div class="overflow-x-auto rounded-box border border-base-300">
+      <table class="table">
+        <thead>
+          <tr>
+            <th scope="col"><%= Application.human_attribute_name(:title) %></th>
+            <th scope="col"><%= Application.human_attribute_name(:company) %></th>
+            <th scope="col"><%= Application.human_attribute_name(:status) %></th>
+            <th scope="col"><%= Application.human_attribute_name(:applied_at) %></th>
+            <th scope="col"><%= Application.human_attribute_name(:last_activity_at) %></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @applications.each do |application| %>
+            <tr class="hover:bg-base-200">
+              <th scope="row"><%= link_to application.title, application, class: 'link link-hover break-words' %></th>
+              <td><%= link_to application.company.name, application.company, class: 'link link-hover' if application.company %></td>
+              <td><%= status_badge(application.status) %></td>
+              <td class="whitespace-nowrap"><%= l(application.applied_at) if application.applied_at %></td>
+              <td class="whitespace-nowrap"><%= l(application.last_activity_at.to_date) %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+    <%= render 'shared/pagination', pagy: @pagy %>
+  <% end %>
+</section>

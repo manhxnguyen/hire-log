@@ -10,6 +10,7 @@ class Company < ApplicationRecord
 
   # Associations
   has_many :contacts, dependent: :nullify
+  has_many :applications, dependent: :nullify
 
   # Enums
   enum :company_type, { direct: 'direct', staffing_agency: 'staffing_agency' }, validate: { allow_nil: true }
