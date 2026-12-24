@@ -20,6 +20,7 @@ class Application < ApplicationRecord
   # Associations
   belongs_to :company, optional: true
   has_many :application_contacts, dependent: :delete_all
+  has_many :interview_rounds, dependent: :delete_all # their interviewer links cascade in the database
 
   # Enums
   enum :status, %w[wishlist applied screening interviewing offer accepted rejected withdrawn ghosted].index_by(&:itself),

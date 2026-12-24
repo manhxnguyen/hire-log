@@ -1,0 +1,32 @@
+<%# locals: (application:, rounds:, contacts:, form_round: nil) %>
+<%# A Turbo Frame: adding, editing and deleting only refresh this section. `form_round` is the
+    round whose form is open: a new one below the list, an existing one in its place. %>
+<%= turbo_frame_tag 'interview_rounds', class: 'block' do %>
+  <h2 class="mb-2 text-lg font-semibold"><%= t('interview_rounds.title') %></h2>
+
+  <% if rounds.any? %>
+    <ol class="divide-y divide-base-300 rounded-box border border-base-300">
+      <% rounds.each do |round| %>
+        <li class="p-4" id="<%= dom_id(round) %>">
+          <% if round == form_round %>
+            <%= render 'interview_rounds/form', application:, round: form_round, contacts: %>
+          <% else %>
+            <%= render 'interview_rounds/round', application:, round: %>
+          <% end %>
+        </li>
+      <% end %>
+    </ol>
+  <% elsif form_round.nil? %>
+    <p class="text-base-content/70"><%= t('interview_rounds.empty') %></p>
+  <% end %>
+
+  <% if form_round&.new_record? %>
+    <div class="mt-3 rounded-box border border-base-300 p-4">
+      <%= render 'interview_rounds/form', application:, round: form_round, contacts: %>
+    </div>
+  <% else %>
+    <%= link_to new_application_interview_round_path(application), class: 'btn btn-sm mt-3' do %>
+      <i class="fa-solid fa-plus" aria-hidden="true"></i> <%= t('interview_rounds.add') %>
+    <% end %>
+  <% end %>
+<% end %>
