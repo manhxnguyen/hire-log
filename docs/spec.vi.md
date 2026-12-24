@@ -84,7 +84,7 @@
 2. Server chuẩn hoá URL (bỏ tham số tracking) và kiểm tra trùng **trong dữ liệu của user này**. Nếu trùng thì chuyển đến đơn cũ kèm cảnh báo, không tạo mới.
 3. Tạo `Application` với `source_url`, trạng thái `wishlist`, `extraction_status: pending`, rồi chuyển đến trang chi tiết đơn (hoặc chèn thêm thẻ vào danh sách/Kanban).
 4. `JobExtractionJob` chạy trên Solid Queue:
-   1. **ATS adapter** (không cần key): API JSON công khai của Greenhouse, Ashby, Lever.
+   1. **ATS adapter** (không cần key): API JSON công khai của Greenhouse, Lever và dữ liệu có sẵn trong trang job của Ashby.
    2. Nếu không phải các ATS trên: **tải HTML** (có chống SSRF) và đọc JSON-LD `JobPosting` nếu có.
    3. Nếu user có key và còn lượt trong ngày: gửi nội dung trang cho **Claude Haiku 5.5 với mọi link**, dùng tool use/structured output để chuẩn hoá các trường. Dữ liệu từ ATS/JSON-LD được gửi kèm làm gợi ý.
    4. Tìm hoặc tạo `Company` (theo tên đã chuẩn hoá hoặc domain website), rồi ghi dữ liệu. **Không** ghi đè những trường user đã tự sửa.

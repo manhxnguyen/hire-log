@@ -198,10 +198,11 @@ vi:
       extraction_error:
         blocked: Trang này không cho Hirelog đọc nội dung. Vui lòng tự điền thông tin.
         forbidden_address: Hirelog không thể mở địa chỉ này. Hãy kiểm tra lại link hoặc tự điền thông tin.
+        incomplete: Hirelog chỉ đọc được một phần thông tin. Vui lòng sửa đơn và điền phần còn lại.
         needs_javascript: Trang này gần như không có nội dung khi không chạy JavaScript nên Hirelog không đọc được. Vui lòng tự điền thông tin.
         not_found: Trang tuyển dụng này không còn tồn tại. Hãy kiểm tra lại link hoặc tự điền thông tin.
         too_large: Trang này quá lớn để đọc. Vui lòng tự điền thông tin.
-        unavailable: Hirelog mở được trang này nhưng chưa thể tự điền thông tin. Vui lòng sửa đơn và tự điền.
+        unavailable: Trang này không có thông tin tuyển dụng ở dạng Hirelog đọc được. Vui lòng sửa đơn và tự điền.
         unexpected: Có lỗi khi đọc trang tuyển dụng này. Hãy thử lại hoặc tự điền thông tin.
         unreachable: Trang này không phản hồi. Hãy thử lại sau hoặc tự điền thông tin.
         unsupported_type: Link này không phải trang web nên Hirelog không đọc được. Vui lòng tự điền thông tin.

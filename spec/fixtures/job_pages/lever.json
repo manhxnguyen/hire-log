@@ -1,0 +1,30 @@
+{
+  "id": "ad208490-4052-4f91-a57e-433f2d1e484b",
+  "text": "Customer Success Manager",
+  "categories": {
+    "commitment": "Regular Full Time (Salary)",
+    "department": "Customer Success",
+    "location": "Atlanta, Georgia",
+    "team": "Customer Success Team",
+    "allLocations": [
+      "Atlanta, Georgia"
+    ]
+  },
+  "salaryRange": {
+    "min": 85000,
+    "max": 175000,
+    "currency": "USD",
+    "interval": "per-year-salary"
+  },
+  "country": "US",
+  "workplaceType": "hybrid",
+  "hostedUrl": "https://jobs.lever.co/leverdemo/ad208490-4052-4f91-a57e-433f2d1e484b",
+  "description": "<div>Join a tight-knit team.</div>\n<div>&nbsp;</div>",
+  "lists": [
+    {
+      "text": "Skill Set:",
+      "content": "\n<li>3+ years of experience</li>\n<li>Ruby</li>"
+    }
+  ],
+  "additional": "<div>Apply today!</div>"
+}

@@ -177,7 +177,7 @@ Paste URL ─► Applications::CreateFromUrl
               └─ create Application(status: wishlist, extraction_status: pending)
                    └─► JobExtractionJob (queue: extraction, limits_concurrency per user = 2)
                          JobExtraction::Run
-                           1. Adapter by host: Greenhouse | Ashby | Lever  (public JSON, no key)
+                           1. Adapter by host: Greenhouse | Ashby | Lever  (public data, no key)
                            2. else SafeFetcher → HtmlToText → JsonLd parser
                            3. Unreadable? (401/403/429/451, bot wall, < ~500 chars text)
                                  → needs_review + reason "blocked / requires JavaScript"
@@ -212,16 +212,16 @@ Paste URL ─► Applications::CreateFromUrl
 **Tests:** WebMock-driven SSRF matrix (`127.0.0.1`, `localhost`, `10.0.0.1`, `192.168.x`, `169.254.169.254`, `[::1]`, DNS rebinding where the host resolves to a private IP, redirect to a private IP); size/timeout caps; HtmlToText strips scripts and event handlers; the unreadable reasons.
 
 ### PR `m3/03-ats-adapters` · L
-- `JobExtraction::Adapters::Base` interface: `match?(uri)`, `call(uri) → JobData` (a Struct of normalized fields + `confidence`).
+- `JobExtraction::Adapters::Base` interface: `match?(uri)`, `call(uri) → JobData` (a `Data` object of normalized fields).
 - **Greenhouse** (`boards.greenhouse.io`, `job-boards.greenhouse.io`): public Job Board API, job by id with content.
 - **Lever** (`jobs.lever.co`): public postings API by company and id.
-- **Ashby** (`jobs.ashbyhq.com`): public job board posting API (with compensation).
+- **Ashby** (`jobs.ashbyhq.com`): the job page's own JSON-LD and embedded workplace type. Their public API only returns the whole board, which can exceed the 2 MB limit.
 - **JsonLd**: parses `<script type="application/ld+json">` `JobPosting` (title, hiringOrganization, jobLocationType, employmentType, baseSalary, description).
 - ATS HTML descriptions → Markdown via `reverse_markdown`, then sanitized.
 - Enum mapping tables (e.g. `FULL_TIME` → `full_time`, `TELECOMMUTE` → `remote`).
-- ⚠️ Each endpoint's URL/shape must be **verified against the live public docs during this PR**. Responses are recorded with VCR fixtures.
+- ⚠️ Each endpoint's URL/shape must be **verified against the live public docs during this PR**. Real responses are trimmed into fixtures (`spec/fixtures/job_pages`).
 
-**Tests:** VCR fixtures per adapter (happy path, 404 job closed, malformed JSON), enum mapping, JSON-LD with an array and an `@graph`.
+**Tests:** fixtures per adapter (happy path, 404 job closed, malformed JSON), enum mapping, JSON-LD with an array and an `@graph`.
 
 ### PR `m3/04-llm-extractor` · L
 - `llm_usages` table (`user`, `application`, `model`, `input_tokens`, `output_tokens`, `success`, `error_code`, `created_at`; index `[user_id, created_at]`).
