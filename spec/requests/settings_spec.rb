@@ -12,11 +12,11 @@ RSpec.describe 'Settings' do
       expect(response).to redirect_to(new_session_path)
     end
 
-    it 'shows the three sections' do
+    it 'shows the sections' do
       get settings_path
 
       expect(response).to have_http_status(:ok)
-      expect(response.body).to include('Profile', 'Appearance', 'Claude API', 'No key yet.')
+      expect(response.body).to include('Profile', 'Appearance', 'Claude API', 'No key yet.', 'Your data and account')
     end
   end
 

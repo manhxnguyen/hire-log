@@ -43,4 +43,15 @@ RSpec.describe 'Settings' do
     expect(page).to have_text('Claude API key was rejected by Anthropic.')
     expect(find_field('Claude API key').value).to be_blank # the key is never sent back
   end
+
+  it 'shows errors on the screen, also for a form further down the page', :js do
+    stub_anthropic_key_check(status: 401)
+
+    visit settings_path
+    fill_in 'Claude API key', with: key
+    within(:xpath, '//form[contains(@action, "/settings/ai")]') { click_on 'Save' }
+
+    expect(page).to have_text('Claude API key was rejected by Anthropic.')
+    expect(page.evaluate_script('scrollY')).to eq(0)
+  end
 end

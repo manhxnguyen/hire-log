@@ -3,7 +3,7 @@
     refreshes itself when a file is ready. %>
 <div class="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2" id="exports">
   <div class="flex gap-2">
-    <% Export.formats.each_key do |format| %>
+    <% Export::LIST_FORMATS.each do |format| %>
       <%= button_to exports_path, params: { **filter.to_params, export: { format: } }, class: 'btn btn-sm', form: { id: "export_#{format}" } do %>
         <i class="fa-solid fa-file-<%= format %>" aria-hidden="true"></i> <%= t('exports.create', type: enum_label(Export, :format, format)) %>
       <% end %>
@@ -11,22 +11,6 @@
   </div>
 
   <ul class="flex flex-wrap items-center gap-2 text-sm" role="status">
-    <% recent_exports.each do |export| %>
-      <li class="flex items-center gap-1 rounded-field border border-base-300 pl-3" id="<%= dom_id(export) %>">
-        <% if export.done? %>
-          <%= link_to t('exports.download', type: enum_label(Export, :format, export.format), count: export.row_count), download_export_path(export),
-                      class: 'link link-primary', data: { turbo: false } %>
-        <% elsif export.failed? %>
-          <span class="text-error"><%= t('exports.failed', type: enum_label(Export, :format, export.format)) %></span>
-        <% else %>
-          <span class="loading loading-spinner loading-xs" aria-hidden="true"></span>
-          <span><%= t('exports.preparing', type: enum_label(Export, :format, export.format)) %></span>
-        <% end %>
-        <time datetime="<%= export.created_at.iso8601 %>" class="text-base-content/70"><%= export.created_at.in_time_zone.strftime('%H:%M') %></time>
-        <%= button_to export_path(export), method: :delete, class: 'btn btn-ghost btn-sm btn-square', aria: { label: t('exports.remove') } do %>
-          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
-        <% end %>
-      </li>
-    <% end %>
+    <%= render partial: 'exports/export', collection: recent_exports(Export.not_format_full) %>
   </ul>
 </div>

@@ -71,6 +71,9 @@ en:
               invalid: does not look like a Claude API key (it starts with sk-ant-)
               rejected: was rejected by Anthropic. Check that it is correct and active.
               unverifiable: could not be checked because Anthropic did not respond. Please try again.
+            base:
+              wrong_email: That is not your email address. Your account was not deleted.
+              wrong_password: That is not your password. Your account was not deleted.
     models:
       application: Application
       application_contact: Contact
@@ -301,6 +304,7 @@ en:
     export:
       format:
         csv: CSV
+        full: ZIP
         pdf: PDF
     interview_round:
       interview_type:
@@ -444,6 +448,16 @@ en:
       title: Sign in
     rate_limited: Too many sign-in attempts. Please try again in a few minutes.
   settings:
+    account:
+      confirm: Delete your account and all its data? This can't be undone.
+      delete: Delete account
+      email: Type your email address (%{email}) to confirm
+      hint: This deletes your applications, interviews, companies, contacts and settings for good. Export your data first if you want to keep it.
+      password: Your password
+      submit: Delete my account
+    accounts:
+      destroy:
+        deleted: Your account is closed. Its data is being deleted.
     ai:
       intro: Hirelog uses your own Claude API key to read job pages. Usage is billed to your Anthropic account.
       key_hint: Create a key at console.anthropic.com. It is checked with Anthropic, stored encrypted and never shown again.
@@ -461,6 +475,10 @@ en:
     appearance:
       locale_auto: Automatic (browser language)
       title: Appearance
+    data:
+      export: Export all my data
+      export_hint: A ZIP file with everything you have saved, as JSON, and your applications as a spreadsheet. Your password and API key are left out. The file is deleted after 24 hours.
+      title: Your data and account
     profile:
       time_zone_hint: Used for dates and for resetting the daily limit.
       title: Profile

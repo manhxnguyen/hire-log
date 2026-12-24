@@ -48,7 +48,14 @@ RSpec.describe ExportJob do
     expect(reloaded).to be_done
   end
 
-  it 'is dropped when the export was deleted meanwhile' do
+  it 'leaves no file behind when the export is deleted while it is made' do
+    allow(Exports::Csv).to receive(:call) { Export.find(export.id).remove! && 'text' }
+
+    expect { described_class.perform_now(export) }.not_to change(ActiveStorage::Blob, :count)
+    expect(ActiveStorage::Attachment.count).to eq(0)
+  end
+
+  it 'is dropped when the export was deleted before it started' do
     described_class.perform_later(export)
     export.destroy!
 

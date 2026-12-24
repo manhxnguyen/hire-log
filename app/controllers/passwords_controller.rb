@@ -25,7 +25,7 @@ class PasswordsController < ApplicationController
     if params[:password].blank?
       @user.errors.add(:password, :blank)
       render :edit, status: :unprocessable_content
-    elsif @user.update(params.permit(:password, :password_confirmation))
+    elsif @user.update(password_set: true, **params.permit(:password, :password_confirmation))
       Session.where(user: @user).destroy_all
       redirect_to new_session_path, notice: t('.updated')
     else

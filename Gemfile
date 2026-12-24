@@ -36,10 +36,11 @@ gem 'commonmarker', '~> 3.1'
 # Job descriptions from job boards: HTML → Markdown
 gem 'reverse_markdown', '~> 3.1'
 
-# Exports: CSV and PDF of the filtered list
+# Exports: CSV and PDF of the filtered list, ZIP of everything
 gem 'csv', '~> 3.3'
 gem 'prawn', '~> 2.5'
 gem 'prawn-table', '~> 0.2.2'
+gem 'rubyzip', '~> 3.7', require: 'zip' # full data export
 
 # Full-text search in PostgreSQL (Search::Applications)
 gem 'pg_search', '~> 2.4'

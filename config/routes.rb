@@ -41,6 +41,7 @@ Rails.application.routes.draw do
     resource :appearance, only: :update
     resource :ai, only: :update, controller: 'ai'
     resource :api_key, only: :destroy
+    resource :account, only: :destroy
   end
 
   # UI language switcher (en / vi).

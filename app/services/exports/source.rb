@@ -10,6 +10,8 @@ module Exports
       @filter = Applications::Filter.from_params(@user, ActionController::Parameters.new(export.filters))
     end
 
+    attr_reader :user
+
     def count = ids.size
 
     # Loads a few at a time, so a long list does not fill the memory.

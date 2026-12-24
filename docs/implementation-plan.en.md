@@ -310,8 +310,8 @@ Paste URL ─► Applications::CreateFromUrl
 **Tests:** analytics numbers on a known fixture set (incl. division by zero → "—"), cache invalidation, empty state.
 
 ### PR `m6/03-account-data` · M
-- **Export all my data:** `Exports::FullData` → zip (rubyzip) with one JSON file per table + `applications.csv`; uses the same Export/ExportJob flow.
-- **Delete account:** confirmation (password, or typing the email for OAuth-only users) → `Accounts::Destroy` signs out and enqueues `AccountDestroyJob`, which deletes in dependency order with `delete_all` in batches, purges attachments, and removes `llm_usages`, identities and sessions. Idempotent.
+- **Export all my data:** `Exports::FullData` → zip (rubyzip) with one JSON file per table + `applications.csv`; uses the same Export/ExportJob flow (`format: full`). The password and the API key are left out, and so are the exports themselves.
+- **Delete account:** confirmation (password, or typing the email for OAuth-only users) → `Accounts::Destroy` closes the account at once (new random email and password, no API key, sessions or identities, so nobody can sign in and the email is free again) and enqueues `AccountDestroyJob`, which deletes in dependency order with `delete_all` in batches, purges attachments, and removes `llm_usages`, identities and sessions. Idempotent.
 
 **Tests:** zip contents; the deletion removes every user-owned row (a spec that counts every table) and leaves other users untouched; a re-run is safe.
 
