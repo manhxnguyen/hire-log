@@ -1,0 +1,61 @@
+<%# locals: (application:, round:, contacts:) %>
+<%= render 'shared/form_errors', record: round %>
+
+<%= form_with model: [ application, round ], class: 'flex flex-col gap-2' do |form| %>
+  <div class="grid gap-x-4 sm:grid-cols-4">
+    <fieldset class="fieldset">
+      <%= form.label :position, class: 'fieldset-legend' %>
+      <%= form.number_field :position, in: InterviewRound::POSITIONS, class: 'input w-full' %>
+    </fieldset>
+    <fieldset class="fieldset sm:col-span-3">
+      <%= form.label :name, class: 'fieldset-legend' %>
+      <%= form.text_field :name, autofocus: true, autocomplete: 'off', maxlength: InterviewRound::NAME_MAX_LENGTH, class: 'input w-full' %>
+    </fieldset>
+  </div>
+
+  <div class="grid gap-x-4 sm:grid-cols-3">
+    <fieldset class="fieldset">
+      <%= form.label :scheduled_at, class: 'fieldset-legend' %>
+      <%= form.datetime_local_field :scheduled_at, include_seconds: false, class: 'input w-full' %>
+      <p class="label whitespace-normal"><%= t('interview_rounds.time_zone_hint', zone: Time.zone.name) %></p>
+    </fieldset>
+    <fieldset class="fieldset">
+      <%= form.label :interview_type, class: 'fieldset-legend' %>
+      <%= form.select :interview_type, enum_options(InterviewRound, :interview_type), { include_blank: t('shared.not_set') }, class: 'select w-full' %>
+    </fieldset>
+    <fieldset class="fieldset">
+      <%= form.label :outcome, class: 'fieldset-legend' %>
+      <%= form.select :outcome, enum_options(InterviewRound, :outcome), {}, class: 'select w-full' %>
+    </fieldset>
+  </div>
+
+  <fieldset class="fieldset">
+    <legend class="fieldset-legend"><%= InterviewRound.human_attribute_name(:interviewers) %></legend>
+    <%= form.hidden_field :interviewer_ids, multiple: true, value: '', id: nil %>
+    <% if contacts.any? %>
+      <div class="flex max-h-40 flex-col gap-2 overflow-y-auto rounded-field border border-base-300 p-3">
+        <%# Ticked people first, so they are visible without scrolling. %>
+        <% contacts.partition { it.id.in?(round.picked_interviewer_ids) }.flatten.each do |contact| %>
+          <label class="label whitespace-normal text-base-content">
+            <%= check_box_tag 'interview_round[interviewer_ids][]', contact.id, contact.id.in?(round.picked_interviewer_ids),
+                              id: "interviewer_#{contact.id}", class: 'checkbox checkbox-sm' %>
+            <span class="min-w-0 break-words"><%= contact.name %></span>
+          </label>
+        <% end %>
+      </div>
+    <% end %>
+    <%= form.label :new_interviewer, class: 'label' %>
+    <%= form.text_field :new_interviewer, autocomplete: 'off', maxlength: Contact::NAME_MAX_LENGTH, class: 'input w-full sm:w-80' %>
+  </fieldset>
+
+  <fieldset class="fieldset">
+    <%= form.label :notes, class: 'fieldset-legend' %>
+    <%= form.textarea :notes, rows: 5, maxlength: InterviewRound::NOTES_MAX_LENGTH, class: 'textarea w-full' %>
+    <p class="label"><%= t('shared.markdown_hint') %></p>
+  </fieldset>
+
+  <div class="flex justify-end gap-2">
+    <%= link_to t('shared.actions.cancel'), application_path(application), class: 'btn btn-ghost' %>
+    <%= form.submit t('shared.actions.save'), class: 'btn btn-primary' %>
+  </div>
+<% end %>

@@ -50,10 +50,7 @@
   <%= render 'applications/contacts', application: @application, application_contacts: @application_contacts,
                                       contacts: @contacts, errors: @link_errors %>
 
-  <div>
-    <h2 class="mb-2 text-lg font-semibold"><%= t('applications.show.rounds') %></h2>
-    <p class="text-base-content/70"><%= t('applications.show.no_rounds') %></p>
-  </div>
+  <%= render 'interview_rounds/list', application: @application, rounds: @interview_rounds, contacts: @contacts, form_round: @round %>
 
   <div>
     <h2 class="mb-2 text-lg font-semibold"><%= Application.human_attribute_name(:notes) %></h2>

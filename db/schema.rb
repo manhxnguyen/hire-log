@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_24_050300) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_24_052232) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -99,6 +99,29 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_24_050300) do
     t.index ["user_id", "provider"], name: "index_identities_on_user_id_and_provider", unique: true
   end
 
+  create_table "interview_round_contacts", force: :cascade do |t|
+    t.bigint "interview_round_id", null: false
+    t.bigint "contact_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["contact_id"], name: "index_interview_round_contacts_on_contact_id"
+    t.index ["interview_round_id", "contact_id"], name: "idx_on_interview_round_id_contact_id_732a198dce", unique: true
+  end
+
+  create_table "interview_rounds", force: :cascade do |t|
+    t.bigint "application_id", null: false
+    t.integer "position", limit: 2, null: false
+    t.string "name"
+    t.datetime "scheduled_at"
+    t.string "interview_type"
+    t.string "outcome", default: "pending", null: false
+    t.text "notes"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["application_id", "position"], name: "index_interview_rounds_on_application_id_and_position"
+    t.index ["scheduled_at"], name: "index_interview_rounds_on_scheduled_at"
+  end
+
   create_table "sessions", force: :cascade do |t|
     t.bigint "user_id", null: false
     t.string "ip_address"
@@ -141,6 +164,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_24_050300) do
   add_foreign_key "contacts", "companies", on_delete: :nullify
   add_foreign_key "contacts", "users"
   add_foreign_key "identities", "users"
+  add_foreign_key "interview_round_contacts", "contacts", on_delete: :cascade
+  add_foreign_key "interview_round_contacts", "interview_rounds", on_delete: :cascade
+  add_foreign_key "interview_rounds", "applications", on_delete: :cascade
   add_foreign_key "sessions", "users"
   add_foreign_key "status_changes", "applications", on_delete: :cascade
 end

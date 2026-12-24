@@ -7,6 +7,7 @@ class Contact < ApplicationRecord
   # Associations
   belongs_to :company, optional: true
   has_many :application_contacts, dependent: :delete_all
+  has_many :interview_round_contacts, dependent: :delete_all
 
   # Enums
   enum :role, { hr: 'hr', recruiter: 'recruiter', referrer: 'referrer', interviewer: 'interviewer', other: 'other' },

@@ -43,6 +43,15 @@ en:
         name: Name
         notes: Notes
         role: Role
+      interview_round:
+        interview_type: Type
+        interviewers: Interviewers
+        name: Name
+        new_interviewer: Or a new interviewer
+        notes: Notes and feedback
+        outcome: Outcome
+        position: Round
+        scheduled_at: Date and time
       user:
         anthropic_api_key: Claude API key
         email_address: Email
@@ -66,6 +75,7 @@ en:
       application_contact: Contact
       company: Company
       contact: Contact
+      interview_round: Interview round
       status_change: Status change
       user: User
   applications:
@@ -107,11 +117,9 @@ en:
     new:
       title: New application
     show:
-      delete_confirm: Delete this application and its history?
+      delete_confirm: Delete this application with its interview rounds and history?
       history: Status history
       no_description: No job description.
-      no_rounds: No interview rounds yet.
-      rounds: Interview rounds
     update:
       updated: Application saved.
   companies:
@@ -221,11 +229,34 @@ en:
         other: Other
         recruiter: Recruiter
         referrer: Referrer
+    interview_round:
+      interview_type:
+        behavioral: Behavioral
+        culture_fit: Culture fit
+        hiring_manager: Hiring manager
+        other: Other
+        phone_screen: Phone screen
+        system_design: System design
+        technical: Technical
+      outcome:
+        failed: Failed
+        passed: Passed
+        pending: Pending
   errors:
     messages:
       below_minimum: must not be lower than the minimum
       invalid_currency: must be a 3-letter code such as USD
       invalid_url: is not a valid web address
+  interview_rounds:
+    add: Add round
+    delete: Delete %{name}
+    delete_confirm: Delete this interview round?
+    edit: Edit %{name}
+    empty: No interview rounds yet.
+    not_scheduled: Not scheduled
+    number: Round %{number}
+    time_zone_hint: In your time zone (%{zone}).
+    title: Interview rounds
   layouts:
     breadcrumbs:
       label: Breadcrumb

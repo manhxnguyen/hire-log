@@ -43,6 +43,15 @@ vi:
         name: Tên
         notes: Ghi chú
         role: Vai trò
+      interview_round:
+        interview_type: Loại
+        interviewers: Người phỏng vấn
+        name: Tên
+        new_interviewer: Hoặc người phỏng vấn mới
+        notes: Ghi chú và nhận xét
+        outcome: Kết quả
+        position: Vòng
+        scheduled_at: Ngày giờ
       user:
         anthropic_api_key: Claude API key
         email_address: Email
@@ -66,6 +75,7 @@ vi:
       application_contact: Liên hệ
       company: Công ty
       contact: Liên hệ
+      interview_round: Vòng phỏng vấn
       status_change: Thay đổi trạng thái
       user: Người dùng
   applications:
@@ -107,11 +117,9 @@ vi:
     new:
       title: Thêm đơn ứng tuyển
     show:
-      delete_confirm: Xoá đơn ứng tuyển này cùng lịch sử của nó?
+      delete_confirm: Xoá đơn ứng tuyển này cùng các vòng phỏng vấn và lịch sử của nó?
       history: Lịch sử trạng thái
       no_description: Chưa có mô tả công việc.
-      no_rounds: Chưa có vòng phỏng vấn nào.
-      rounds: Vòng phỏng vấn
     update:
       updated: Đã lưu đơn ứng tuyển.
   companies:
@@ -221,11 +229,34 @@ vi:
         other: Khác
         recruiter: Nhà tuyển dụng
         referrer: Người giới thiệu
+    interview_round:
+      interview_type:
+        behavioral: Hành vi
+        culture_fit: Phù hợp văn hoá
+        hiring_manager: Quản lý tuyển dụng
+        other: Khác
+        phone_screen: Sơ vấn qua điện thoại
+        system_design: Thiết kế hệ thống
+        technical: Kỹ thuật
+      outcome:
+        failed: Trượt
+        passed: Đạt
+        pending: Chờ kết quả
   errors:
     messages:
       below_minimum: không được thấp hơn mức tối thiểu
       invalid_currency: phải là mã 3 chữ cái, ví dụ USD
       invalid_url: không phải địa chỉ web hợp lệ
+  interview_rounds:
+    add: Thêm vòng
+    delete: Xoá %{name}
+    delete_confirm: Xoá vòng phỏng vấn này?
+    edit: Sửa %{name}
+    empty: Chưa có vòng phỏng vấn nào.
+    not_scheduled: Chưa có lịch
+    number: Vòng %{number}
+    time_zone_hint: Theo múi giờ của bạn (%{zone}).
+    title: Vòng phỏng vấn
   layouts:
     breadcrumbs:
       label: Đường dẫn trang
