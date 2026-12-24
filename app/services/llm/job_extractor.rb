@@ -90,7 +90,8 @@ module Llm
     def user_message
       # The page must not be able to close its own tag.
       text = @text.first(MAX_TEXT_LENGTH).gsub(%r{</?\s*(job_posting|known_fields)[^>]*>?}i, '')
-      parts = [ %(<job_posting source_url="#{ERB::Util.html_escape(@application.source_url)}">\n#{text}\n</job_posting>) ]
+      url = %( source_url="#{ERB::Util.html_escape(@application.source_url)}") if @application.source_url
+      parts = [ "<job_posting#{url}>\n#{text}\n</job_posting>" ]
       parts << "<known_fields>#{known_fields.to_json}</known_fields>" if known_fields.present? # to_json escapes < and >
       parts.join("\n\n")
     end

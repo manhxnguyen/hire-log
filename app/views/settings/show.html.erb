@@ -87,6 +87,8 @@
         <% end %>
       </div>
 
+      <%= render 'settings/usage', user: @user, usage: Llm::UsageSummary.new(@user) %>
+
       <%= form_with model: @user, url: settings_ai_path, method: :patch, class: 'flex flex-col gap-2' do |form| %>
         <fieldset class="fieldset">
           <%= form.label :anthropic_api_key, (@user.anthropic_api_key? ? t('settings.ai.replace_key') : nil), class: 'fieldset-legend' %>

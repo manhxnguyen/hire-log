@@ -14,6 +14,7 @@ Rails.application.routes.draw do
   post 'applications/import', to: 'application_imports#create', as: :application_imports
   resources :applications do
     resource :extraction, only: :create, controller: 'application_extractions'
+    resource :pasted_description, only: :create, controller: 'application_pasted_descriptions'
     resources :contacts, only: %i[create destroy], controller: 'application_contacts'
     resources :interview_rounds, except: %i[index show]
   end

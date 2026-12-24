@@ -88,6 +88,9 @@ en:
       placeholder: Paste a job URL
       submit: Save job
     rate_limited: Too many requests at once. Please try again in a minute.
+  application_pasted_descriptions:
+    create:
+      created: Job description saved.
   applications:
     contacts:
       add: Add
@@ -103,7 +106,7 @@ en:
     edit:
       title: Edit %{name}
     extraction:
-      in_progress: Reading the job page. This page updates by itself.
+      in_progress: Reading the job details. This page updates by itself.
       retry: Retry
     filter:
       any_company: Any company
@@ -129,6 +132,12 @@ en:
       title: Applications
     new:
       title: New application
+    paste_description:
+      hint: Copy the job description from the job page and paste it here. Claude reads the other details from it.
+      no_key: 'Without a Claude API key, only the text is saved. You can add a key here:'
+      replaces: It replaces the current description.
+      submit: Save description
+      title: Paste job description
     show:
       delete_confirm: Delete this application with its interview rounds and history?
       history: Status history
@@ -200,12 +209,12 @@ en:
         ai_failed: Something went wrong while asking Claude about this job. Retry later, or fill in the details yourself.
         ai_no_answer: Claude could not read the details of this job. Retry, or fill in the details yourself.
         ai_unavailable: Claude did not respond. Retry later, or fill in the details yourself.
-        blocked: This site does not let Hirelog read the page. Please fill in the details yourself.
+        blocked: This site does not let Hirelog read the page. Please paste the job description below.
         daily_limit: You reached your daily limit for reading jobs with Claude. Retry tomorrow, raise the limit in Settings, or fill in the details yourself.
         forbidden_address: This address can't be opened from Hirelog. Please check the URL or fill in the details yourself.
         incomplete: Hirelog could only read some of the details. Please edit the application and fill in the rest.
         invalid_api_key: Anthropic rejected your Claude API key. Replace it in Settings and retry, or fill in the details yourself.
-        needs_javascript: This page has almost no text without JavaScript, so Hirelog can't read it. Please fill in the details yourself.
+        needs_javascript: This page has almost no text without JavaScript, so Hirelog can't read it. Please paste the job description below.
         no_api_key: Hirelog needs a Claude API key to read this page. Add one in Settings and retry, or fill in the details yourself.
         not_found: This job page no longer exists. Please check the URL or fill in the details yourself.
         suspicious: This page contains instructions aimed at AI tools, so the details may be wrong. Please check them and correct what is needed.
@@ -284,6 +293,7 @@ en:
         pending: Pending
   errors:
     messages:
+      being_read: is being read right now. Please try again in a moment.
       below_minimum: must not be lower than the minimum
       duplicate_url: is already saved in another of your applications
       invalid_currency: must be a 3-letter code such as USD
@@ -405,6 +415,13 @@ en:
     save: Save
     saved: Settings saved.
     title: Settings
+    usage:
+      date: Date
+      input_tokens: Input tokens
+      last_days: Last %{count} days
+      output_tokens: Output tokens
+      requests: Requests
+      today: 'Used today:'
   shared:
     actions:
       cancel: Cancel

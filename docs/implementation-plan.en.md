@@ -245,9 +245,9 @@ Paste URL ─► Applications::CreateFromUrl
 **Tests:** WebMock-stubbed Messages API responses (valid, invalid enum, refusal, max_tokens, 401, 429 → retry, 529), quota race (two jobs, limit 1 → one call), prompt-injection fixture page (output still schema-valid, or `needs_review`), and a spec that the key never appears in logs or LlmUsage.
 
 ### PR `m3/05-paste-jd-and-review` · M
-- "Paste job description" panel (Turbo Frame) on every application, opened directly from the "needs review" badge or flash (spec §3.2 steps 6–7).
-- Pasted text: ≤ 100 KB, stripped to plain text, `rate_limit`. If a key and quota are available → `Llm::JobExtractor` with the text as input; else it is saved as the Markdown description.
-- "Retry extraction" action (respects quota and idempotency: skips if `done` unless forced by the user).
+- "Paste job description" panel on every application, already open when the job could not be read (spec §3.2 steps 6–7).
+- Pasted text: ≤ 100 KB, cleaned to plain text, `rate_limit`. The text is always saved as the description first and never replaced. If a key and quota are available → `Llm::JobExtractor` reads the other fields from it (`applications.description_pasted`).
+- "Retry extraction" action (respects quota and idempotency: skips if `done`; after a paste it reads the pasted text again).
 - Settings page shows "LLM usage today: X / limit" and the last 7 days.
 
 **Tests:** system spec for the LinkedIn-like flow (blocked page → notice → paste JD → fields filled); limit reached → message and no call; XSS in pasted text.

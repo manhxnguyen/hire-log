@@ -163,6 +163,22 @@ RSpec.describe 'Settings' do
       expect(response.body).to include('Anthropic no longer accepts this key')
     end
 
+    it 'shows the usage of the last 7 days, by day of the user' do
+      user.update!(time_zone: 'Asia/Tokyo', llm_daily_limit: 20) # midnight is 15:00 UTC
+      now = Time.utc(2026, 12, 24, 16, 0)
+      { now => 1000, now - 30.minutes => 500, now - 2.hours => 70, now - 6.days => 8, now - 7.days => 9 }.each do |created_at, input_tokens|
+        create(:llm_usage, user:, created_at:, input_tokens:, output_tokens: 1)
+      end
+      create(:llm_usage, user:, created_at: now, success: false, input_tokens: 0)
+      create(:llm_usage, created_at: now)
+
+      travel_to(now) { get settings_path }
+
+      usage = Nokogiri::HTML5(response.body).at_css('#llm_usage')
+      expect(usage.at_css('strong').text).to eq('2 / 20')
+      expect(usage.css('tbody tr').map { |row| row.css('td').map(&:text) }).to eq([ %w[2 1,500 2], %w[1 70 1], %w[1 8 1] ])
+    end
+
     it 'rate limits key checks' do
       10.times { patch settings_ai_path, params: { user: { anthropic_api_key: 'bad' } } }
 

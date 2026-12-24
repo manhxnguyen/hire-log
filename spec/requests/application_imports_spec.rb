@@ -24,7 +24,7 @@ RSpec.describe 'Pasting a job URL' do
 
     expect(response).to redirect_to(Application.last)
     follow_redirect!
-    expect(response.body).to include('Job saved.', 'Job at jobs.lever.co', 'Waiting', 'Reading the job page.')
+    expect(response.body).to include('Job saved.', 'Job at jobs.lever.co', 'Waiting', 'Reading the job details.')
     expect(response.body).not_to include('Retry')
 
     get applications_path
