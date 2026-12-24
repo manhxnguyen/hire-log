@@ -55,4 +55,17 @@ RSpec.describe JobExtraction::Fill do
 
     expect(saved).to have_attributes(location_type: nil, title: nil, description: 'Rails', extraction_error: 'incomplete')
   end
+
+  it 'reports a problem only when the main details are missing, or may be wrong' do
+    results = [ 'daily_limit', 'ai_billing', 'suspicious' ].flat_map do |problem|
+      [ data, data.with(description: nil) ].map do |read|
+        Application.where(id: application.id).update_all(title: nil, company_id: nil, description: nil)
+        described_class.call(Application.find(application.id), read, problem:)
+        [ saved.extraction_status, saved.extraction_error ]
+      end
+    end
+
+    expect(results).to eq([ [ 'done', nil ], %w[needs_review daily_limit], [ 'done', nil ], %w[failed ai_billing],
+                            %w[needs_review suspicious], %w[needs_review suspicious] ])
+  end
 end

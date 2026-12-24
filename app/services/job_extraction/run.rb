@@ -1,8 +1,9 @@
 module JobExtraction
   # Reads the job behind an application's URL (spec §3.2): from the job board's own data when we
-  # know the board, otherwise from the JSON-LD in the page. Fills in the application, or records
-  # why that was not possible. The LLM for all other pages comes next (M3/04).
-  # Raises SafeFetcher::TemporaryError when it is worth trying again later.
+  # know the board, otherwise from the page. Claude fills in what these leave open, when the user
+  # has a key and is within their daily limit. Fills in the application, or records why that was
+  # not possible.
+  # Raises SafeFetcher::TemporaryError or Llm::TemporaryError when it is worth trying again later.
   class Run
     ADAPTERS = [ Adapters::Greenhouse, Adapters::Lever, Adapters::Ashby ].freeze
 
@@ -15,9 +16,10 @@ module JobExtraction
     end
 
     def call
-      data = read_board || read_page
-      Fill.call(@application, data)
-      log("filled status=#{@application.extraction_status}")
+      read_board || read_page
+      problem = ask_claude if @data.nil? || @data.gaps?
+      Fill.call(@application, @data || JobData.build(source: source), problem:)
+      log("status=#{@application.extraction_status} reason=#{@application.extraction_error}")
     rescue SafeFetcher::TemporaryError
       raise
     rescue SafeFetcher::Error => error
@@ -29,7 +31,9 @@ module JobExtraction
 
     def read_board
       @adapter = ADAPTERS.find { it.match?(@uri) }
-      @adapter&.call(@uri)
+      @data = @adapter&.call(@uri)
+      @text = @data&.description
+      @data
     rescue SafeFetcher::TemporaryError
       raise
     rescue SafeFetcher::Error => error
@@ -38,20 +42,42 @@ module JobExtraction
 
     def read_page
       response = SafeFetcher.call(@url, types: SafeFetcher::HTML)
-      data = JsonLd.call(response.body) if response.success?
-      return data.with(source: source(data)) if data
+      @data = JsonLd.call(response.body) if response.success?
+      @text = HtmlToText.call(response.body)
+      check_readable(response) unless @data
+      return unless @data
 
-      reason = UnreadableDetector.call(url: @url, response:, text: HtmlToText.call(response.body))
-      raise SafeFetcher::TemporaryError if response.server_error? && !response.headers.key?('cf-mitigated')
-
-      raise SafeFetcher::Error, reason || 'unavailable'
+      @data = @data.with(source:)
+      # Without JavaScript, the page itself may be nearly empty.
+      @text = @data.description if @data.description.to_s.length > @text.length
     end
 
-    def source(data)
+    def check_readable(response)
+      reason = UnreadableDetector.call(url: @url, response:, text: @text)
+      raise SafeFetcher::TemporaryError if response.server_error? && !response.headers.key?('cf-mitigated')
+      raise SafeFetcher::Error, reason if reason
+    end
+
+    # Adds what Claude finds to @data. Returns the reason when the user should know about a problem.
+    def ask_claude
+      return if @text.blank?
+
+      answer = Llm::JobExtractor.call(application: @application, text: @text, known: @data)
+      @data = @data ? @data.fill_gaps(answer) : answer.with(source:)
+      'suspicious' if Llm::InjectionDetector.call(@text)
+    rescue Llm::TemporaryError => error
+      raise unless @data&.complete? # otherwise good enough without Claude
+
+      error.reason
+    rescue Llm::Error => error
+      error.reason
+    end
+
+    def source
       host = Company.domain_from(@url)
       return 'linkedin' if ".#{host}".end_with?('.linkedin.com')
 
-      company = Company.domain_from(data.company_website)
+      company = Company.domain_from(@data&.company_website)
       'company_site' if company && ".#{host}".end_with?(".#{company}")
     end
 

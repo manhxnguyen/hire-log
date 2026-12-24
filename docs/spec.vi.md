@@ -86,7 +86,7 @@
 4. `JobExtractionJob` chạy trên Solid Queue:
    1. **ATS adapter** (không cần key): API JSON công khai của Greenhouse, Lever và dữ liệu có sẵn trong trang job của Ashby.
    2. Nếu không phải các ATS trên: **tải HTML** (có chống SSRF) và đọc JSON-LD `JobPosting` nếu có.
-   3. Nếu user có key và còn lượt trong ngày: gửi nội dung trang cho **Claude Haiku 5.5 với mọi link**, dùng tool use/structured output để chuẩn hoá các trường. Dữ liệu từ ATS/JSON-LD được gửi kèm làm gợi ý.
+   3. Nếu user có key và còn lượt trong ngày: gửi nội dung trang cho **Claude Haiku 5.5** khi ATS/JSON-LD còn thiếu trường nào đó, dùng tool use/structured output để chuẩn hoá các trường. Dữ liệu từ ATS/JSON-LD được gửi kèm làm gợi ý.
    4. Tìm hoặc tạo `Company` (theo tên đã chuẩn hoá hoặc domain website), rồi ghi dữ liệu. **Không** ghi đè những trường user đã tự sửa.
 5. Trang tự cập nhật qua Turbo Stream broadcast. Badge hiện **Đang xử lý → Xong**, **Cần xem lại** (lấy được một phần) hoặc **Thất bại** (kèm lý do và nút "Thử lại").
 6. **LinkedIn (v1: dán tay):** server lấy được gì thì lưu nấy (thường là tiêu đề và công ty) và đánh dấu đơn "Cần xem lại". User copy nội dung JD từ LinkedIn rồi dán vào ô **"Dán mô tả công việc"**. Nếu user có key và còn lượt, đoạn text này được đưa qua cùng bộ trích xuất LLM để điền nốt các trường. Nếu không, đoạn text chỉ được lưu làm mô tả. Ô "Dán JD" này dùng được cho mọi đơn, không chỉ LinkedIn.
@@ -172,12 +172,12 @@ Mọi bảng thuộc về user đều có `user_id` (khoá ngoại, có index). 
 ### 5.2 LLM (Claude)
 
 - **Key:** của từng user, lưu bằng Active Record Encryption, không ghi log (filter_parameters), hiện dạng che. Khi lưu key, app gọi thử một lần với chi phí thấp để kiểm tra.
-- **Model:** `claude-haiku-5-5`, structured output qua tool use. Nội dung đầu vào được cắt cho vừa ngân sách token.
+- **Model:** `claude-haiku-5-5`, structured output (JSON Schema). Nội dung đầu vào được cắt cho vừa ngân sách token.
 - **Ngôn ngữ đầu ra:** luôn là tiếng Anh, bất kể user chọn giao diện ngôn ngữ nào. Không dịch nội dung JD.
 - **Đầu vào:** nội dung trang tải về, hoặc đoạn JD user dán tay (dùng chung bộ trích xuất).
-- **Giới hạn:** số `LlmUsage` hôm nay ≥ `llm_daily_limit` thì bỏ qua LLM, chỉ dùng ATS/JSON-LD, và đánh dấu đơn `needs_review` với lý do "Đã hết lượt hôm nay".
+- **Giới hạn:** số `LlmUsage` hôm nay ≥ `llm_daily_limit` thì bỏ qua LLM, chỉ dùng ATS/JSON-LD. Nếu vẫn thiếu tiêu đề, công ty hoặc mô tả thì đơn chuyển `needs_review` với lý do "Đã hết lượt hôm nay". Lần gọi lỗi không tốn phí thì không tính lượt.
 - **Chưa có key:** xử lý giống trên. Greenhouse, Ashby và Lever vẫn lấy được dữ liệu.
-- **Lỗi:** key sai thì chuyển `failed` và nhắc user sửa trong Settings. Lỗi 429/5xx thì retry.
+- **Lỗi:** key sai thì chuyển `failed` và nhắc user sửa trong Settings. Lỗi 429/5xx thì retry. Các lỗi này không ảnh hưởng đến đơn đã có đủ tiêu đề, công ty và mô tả.
 - **Chống prompt injection:** nội dung trang chỉ được coi là dữ liệu. Kết quả của LLM được kiểm tra theo schema và enum trước khi lưu.
 
 ---

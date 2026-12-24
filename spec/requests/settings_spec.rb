@@ -155,6 +155,14 @@ RSpec.describe 'Settings' do
       expect(response.body).to include('Verified January 01, 2026 09:00')
     end
 
+    it 'says when the saved key stopped working' do
+      user.update!(anthropic_api_key: key, api_key_validated_at: nil)
+
+      get settings_path
+
+      expect(response.body).to include('Anthropic no longer accepts this key')
+    end
+
     it 'rate limits key checks' do
       10.times { patch settings_ai_path, params: { user: { anthropic_api_key: 'bad' } } }
 

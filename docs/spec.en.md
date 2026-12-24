@@ -86,7 +86,7 @@
 4. `JobExtractionJob` runs (Solid Queue):
    1. **ATS adapter** (no key needed): public JSON APIs of Greenhouse and Lever, and the data inside Ashby job pages.
    2. Otherwise, **fetch the HTML** (SSRF-safe) and read the JSON-LD `JobPosting` if present.
-   3. If the user has a key and quota left, send the page content to **Claude Haiku 5.5 for every link**, using tool use/structured output, to produce normalized fields. ATS/JSON-LD data is passed as hints.
+   3. If the user has a key and quota left, send the page content to **Claude Haiku 5.5** whenever ATS/JSON-LD leave a field open, using tool use/structured output, to produce normalized fields. ATS/JSON-LD data is passed as hints.
    4. Find or create the `Company` (normalized name or website domain), and write the fields. Do **not** overwrite fields the user already edited.
 5. The page updates live via a Turbo Stream broadcast. The badge shows **Processing → Done**, **Needs review** (partial) or **Failed** (with a reason and a "Retry" button).
 6. **LinkedIn (v1: manual paste):** whatever the server can fetch (usually title/company) is saved, and the application is marked "Needs review". The user copies the JD text from LinkedIn and pastes it into a **"Paste job description"** box. If the user has a key and quota left, the pasted text goes through the same LLM extractor to fill the remaining fields. Otherwise it is just saved as the description. This "paste JD text" box is available for any application, not only LinkedIn.
@@ -172,12 +172,12 @@ All user-owned tables carry `user_id` (FK, indexed). Every query is scoped throu
 ### 5.2 LLM (Claude)
 
 - **Key:** per user, stored with Active Record Encryption, never logged (filter_parameters), shown masked. It is validated with a cheap call when saved.
-- **Model:** `claude-haiku-5-5`, structured output via tool use. Input is truncated to a safe token budget.
+- **Model:** `claude-haiku-5-5`, structured output (JSON Schema). Input is truncated to a safe token budget.
 - **Output language:** always English, whatever the user's UI locale. No translation of JD content.
 - **Inputs:** fetched page content, or JD text pasted manually by the user (same extractor).
-- **Quota:** `LlmUsage` count for today ≥ `llm_daily_limit` means the LLM is skipped. The job falls back to ATS/JSON-LD only and marks the application `needs_review` with "Daily limit reached".
+- **Quota:** `LlmUsage` count for today ≥ `llm_daily_limit` means the LLM is skipped. The job falls back to ATS/JSON-LD only. If title, company or description is still missing, the application becomes `needs_review` with "Daily limit reached". Requests that failed at no cost don't count.
 - **No key:** same fallback. Greenhouse, Ashby and Lever still work.
-- **Errors:** invalid key leads to `failed` and a prompt to fix it in Settings. 429/5xx lead to retries.
+- **Errors:** invalid key leads to `failed` and a prompt to fix it in Settings. 429/5xx lead to retries. None of this holds up a job whose title, company and description are already known.
 - **Prompt-injection safety:** page content is treated as data. The LLM output is validated against a schema and enums before saving.
 
 ---

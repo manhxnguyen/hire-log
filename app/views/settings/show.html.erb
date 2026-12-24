@@ -74,6 +74,10 @@
                 <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
                 <%= t('settings.ai.verified_at', time: l(@user.api_key_validated_at, format: :long)) %>
               </p>
+            <% else %>
+              <p class="text-sm text-error">
+                <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> <%= t('settings.ai.rejected') %>
+              </p>
             <% end %>
           </div>
           <%= button_to t('settings.ai.remove'), settings_api_key_path, method: :delete, class: 'btn btn-outline btn-error btn-sm',

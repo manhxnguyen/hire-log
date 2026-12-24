@@ -196,13 +196,21 @@ en:
         contract_to_hire: Contract to hire
         full_time: Full-time
       extraction_error:
+        ai_billing: Your Anthropic account has no credit left. Add credit in the Claude Console and retry, or fill in the details yourself.
+        ai_failed: Something went wrong while asking Claude about this job. Retry later, or fill in the details yourself.
+        ai_no_answer: Claude could not read the details of this job. Retry, or fill in the details yourself.
+        ai_unavailable: Claude did not respond. Retry later, or fill in the details yourself.
         blocked: This site does not let Hirelog read the page. Please fill in the details yourself.
+        daily_limit: You reached your daily limit for reading jobs with Claude. Retry tomorrow, raise the limit in Settings, or fill in the details yourself.
         forbidden_address: This address can't be opened from Hirelog. Please check the URL or fill in the details yourself.
         incomplete: Hirelog could only read some of the details. Please edit the application and fill in the rest.
+        invalid_api_key: Anthropic rejected your Claude API key. Replace it in Settings and retry, or fill in the details yourself.
         needs_javascript: This page has almost no text without JavaScript, so Hirelog can't read it. Please fill in the details yourself.
+        no_api_key: Hirelog needs a Claude API key to read this page. Add one in Settings and retry, or fill in the details yourself.
         not_found: This job page no longer exists. Please check the URL or fill in the details yourself.
+        suspicious: This page contains instructions aimed at AI tools, so the details may be wrong. Please check them and correct what is needed.
         too_large: This page is too large to read. Please fill in the details yourself.
-        unavailable: This page has no job details in a format Hirelog can read yet. Please edit the application and fill them in.
+        unavailable: Hirelog found no single job on this page. Please check the URL or fill in the details yourself.
         unexpected: Something went wrong while reading this job page. Retry, or fill in the details yourself.
         unreachable: This site did not respond. Retry later, or fill in the details yourself.
         unsupported_type: This link is not a web page, so Hirelog can't read it. Please fill in the details yourself.
@@ -378,6 +386,7 @@ en:
       key_hint: Create a key at console.anthropic.com. It is checked with Anthropic, stored encrypted and never shown again.
       limit_hint: How many job pages Claude may read per day (0–%{max}). The count resets at midnight in your time zone.
       no_key: No key yet. Without a key, Hirelog only reads jobs from supported job boards.
+      rejected: Anthropic no longer accepts this key. Please replace it.
       remove: Remove key
       remove_confirm: Remove your Claude API key?
       replace_key: Replace key
