@@ -322,6 +322,9 @@ GEM
     pg (1.7.1-arm64-darwin)
     pg (1.7.1-x86_64-linux)
     pg (1.7.1-x86_64-linux-musl)
+    pg_search (2.4.0)
+      activerecord (>= 8.0)
+      activesupport (>= 8.0)
     pp (0.6.4)
       prettyprint
     prettyprint (0.2.1)
@@ -568,6 +571,7 @@ DEPENDENCIES
   omniauth-rails_csrf_protection (~> 2.0)
   pagy (~> 43.8)
   pg (~> 1.1)
+  pg_search (~> 2.4)
   propshaft
   puma (>= 5.0)
   rails (~> 8.1.4, >= 8.1.4.1)
@@ -707,6 +711,7 @@ CHECKSUMS
   pg (1.7.1-arm64-darwin) sha256=5b50373b222910a1020da446e1536c6628824b6588644dcc29e070cb245d5502
   pg (1.7.1-x86_64-linux) sha256=38fb454ea0858eb76585c93807bfc4c7660d8edca7f098cdb422368511ba5c2f
   pg (1.7.1-x86_64-linux-musl) sha256=989fede0ee7968e1254533c7e72aead89bdf82b7e8bc0d2e437b75d82b24b968
+  pg_search (2.4.0) sha256=8b0b518aad9d0dcb507f7de35c0145d495c0dbe3c6e0babeeb3b226b5981ccaf
   pp (0.6.4) sha256=dfcb0fce700c41456265922884f9fe195d7fbb0674a3578e6c0f69588e82b570
   prettyprint (0.2.1) sha256=d555d57ea6d7cf001d4774b693546a6bd88bec1e778ddffb5c60b68ceec4b7d4
   prism (2.3.0) sha256=1a12f07cfc8627ae13036759d3b02347752badaadd596a2e98b88d12f38d3ad3

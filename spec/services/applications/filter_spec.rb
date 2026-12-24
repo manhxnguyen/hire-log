@@ -179,4 +179,26 @@ RSpec.describe Applications::Filter do
       expect(filter(range: 'all')).to be_active
     end
   end
+
+  describe 'with a search' do
+    it 'looks at all dates, best match first, and combines with the other filters' do
+      add('Notes only', notes: 'Rails')
+      add('Rails old', applied_at: 1.year.ago, status: 'offer')
+
+      expect(titles(q: 'rails')).to eq([ 'Rails old', 'Notes only' ])
+      expect(titles(q: 'rails', range: '30d')).to eq([ 'Notes only' ])
+      expect(titles(q: 'rails', status: %w[offer])).to eq([ 'Rails old' ])
+      expect(titles(q: 'rails', sort: 'title')).to eq([ 'Notes only', 'Rails old' ])
+    end
+
+    it 'puts only what differs from its own defaults in the URL' do
+      expect(filter(q: ' rails ', range: 'all', sort: 'relevance').to_params).to eq(q: 'rails')
+      expect(filter(q: 'rails', range: '30d').to_params).to eq(q: 'rails', range: '30d')
+      expect(filter(q: 'rails')).to be_active
+    end
+
+    it 'is ignored when blank or malformed' do
+      [ '', '  ', [ 'rails' ], { a: 'rails' } ].each { |q| expect(filter(q:, sort: 'relevance').to_params).to be_empty }
+    end
+  end
 end

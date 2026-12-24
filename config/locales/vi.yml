@@ -117,11 +117,13 @@ vi:
       any_location_type: Mọi nơi làm việc
       any_source: Mọi nguồn
       apply: Áp dụng
+      clear_search: Bỏ tìm kiếm
       date_basis: Tính theo
       from: Từ ngày
       needs_import: Cần nhập tay
       range: Khoảng thời gian
       reset: Xoá bộ lọc
+      results_for: Kết quả cho “%{query}”
       to: Đến ngày
     form:
       company_hint: Chọn công ty đã có hoặc gõ tên mới để thêm.
@@ -334,6 +336,9 @@ vi:
       vi: Tiếng Việt
     navbar:
       open_menu: Mở menu
+    search:
+      label: Tìm đơn ứng tuyển
+      placeholder: Tìm đơn ứng tuyển
     sidebar:
       close: Đóng menu
       label: Điều hướng chính

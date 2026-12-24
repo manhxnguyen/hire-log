@@ -277,10 +277,10 @@ Paste URL ─► Applications::CreateFromUrl
 
 ### PR `m5/01-search` · M
 - Migration: `applications.searchable tsvector` + GIN index.
-- Concern `Searchable` keeps it updated with one SQL `UPDATE … SET searchable = setweight(to_tsvector('english', title), 'A') || setweight(to_tsvector('english', company name), 'A') || setweight(to_tsvector('english', description), 'B') || setweight(to_tsvector('english', notes), 'C')`, run `after_commit` on Application and, for Company renames, as a bulk update of that company's applications (background job).
+- Concern `Searchable` keeps it updated with one SQL `UPDATE … SET searchable = setweight(to_tsvector('english', title), 'A') || setweight(to_tsvector('english', company name), 'A') || setweight(to_tsvector('english', description), 'B') || setweight(to_tsvector('english', notes), 'C')`, run in the same transaction as the change on Application and, when a Company is renamed or deleted, as a bulk update of its applications (background job). Title and company are also stored unstemmed; `/`, `<` and `>` count as spaces.
 - `Search::Applications` interface (`call(user:, query:, scope:)`) with the `Search::PgBackend` implementation (`pg_search_scope` with `tsvector_column`, `prefix: true`, ranked). It can be swapped for Elasticsearch later without changing controllers.
-- Navbar search box → index with `q` param, combined with `Applications::Filter`; highlights via `ts_headline` (escaped).
-- Backfill rake task for existing rows.
+- Search box in the sidebar (on every page; the navbar has no room next to the job URL form) → index with `q` param, combined with `Applications::Filter`; a search covers all dates by default. Excerpts with highlights via `ts_headline` (escaped).
+- The migration fills the column for existing rows.
 
 **Tests:** ranking (title > description), prefix match, filters + search combined, SQL/tsquery special characters (`'`, `&`, `|`, `!`, `:*`) are safe, and other users' data is never returned.
 

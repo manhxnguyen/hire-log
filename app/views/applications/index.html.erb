@@ -34,6 +34,7 @@
                 <th scope="row">
                   <%= link_to application_title(application), application, class: 'link link-hover break-words' %>
                   <%= extraction_badge(application.extraction_status) if application.extraction_status && !application.extraction_done? %>
+                  <%= search_excerpt(@excerpts[application.id]) %>
                 </th>
                 <td><%= link_to application.company.name, application.company, class: 'link link-hover' if application.company %></td>
                 <td><%= status_badge(application.status) %></td>

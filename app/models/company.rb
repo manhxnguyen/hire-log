@@ -8,6 +8,12 @@ class Company < ApplicationRecord
   # Legal-form words ignored when matching names: "Acme, Inc." and "ACME" are the same company.
   NAME_SUFFIXES = %w[inc incorporated llc ltd limited corp corporation co company plc gmbh ag sa srl bv pte pty jsc].freeze
 
+  # Applications can be found by the name of their company. Before the associations: deleting a
+  # company takes its applications off it first.
+  before_destroy -> { @application_ids = applications.ids }
+  after_destroy_commit -> { ReindexApplicationsJob.perform_later(@application_ids) if @application_ids.any? }
+  after_update_commit -> { ReindexApplicationsJob.perform_later(applications.ids) }, if: :saved_change_to_name?
+
   # Associations
   has_many :contacts, dependent: :nullify
   has_many :applications, dependent: :nullify

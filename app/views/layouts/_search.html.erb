@@ -1,0 +1,9 @@
+<%# Search in all applications, on every page. Pages that filter by a search show it here. %>
+<%= form_with url: applications_path, method: :get, id: 'search', class: 'join w-full px-3 pb-3', role: 'search' do |form| %>
+  <%= form.search_field :q, value: @filter&.q, id: 'search_q', required: true, autocomplete: 'off', maxlength: Search::Applications::QUERY_MAX_LENGTH,
+                            placeholder: t('layouts.search.placeholder'), aria: { label: t('layouts.search.label') },
+                            class: 'input input-sm join-item min-w-0 flex-1' %>
+  <button type="submit" class="btn btn-sm join-item" aria-label="<%= t('shared.search.submit') %>">
+    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+  </button>
+<% end %>

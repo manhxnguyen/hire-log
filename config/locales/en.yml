@@ -117,11 +117,13 @@ en:
       any_location_type: Any workplace
       any_source: Any source
       apply: Apply
+      clear_search: Clear search
       date_basis: Date used
       from: From
       needs_import: Needs manual import
       range: Date range
       reset: Clear filters
+      results_for: Results for “%{query}”
       to: To
     form:
       company_hint: Pick one of your companies or type a new name to add it.
@@ -334,6 +336,9 @@ en:
       vi: Tiếng Việt
     navbar:
       open_menu: Open menu
+    search:
+      label: Search applications
+      placeholder: Search applications
     sidebar:
       close: Close menu
       label: Main navigation

@@ -7,6 +7,7 @@ class ApplicationsController < ApplicationController
   def index
     @filter = Applications::Filter.from_params(Current.user, params)
     @pagy, @applications = pagy(@filter.results.preload(:company))
+    @excerpts = @filter.excerpts(@applications)
     @no_applications = @pagy.count.zero? && Current.user.applications.none?
   end
 

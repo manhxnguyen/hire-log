@@ -3,8 +3,15 @@
     `extra`: other params of the page to keep. %>
 <%= form_with url:, method: :get, id: 'application_filter', autocomplete: 'off',
               class: 'mb-4 flex flex-col gap-3', data: { controller: 'auto-submit', action: 'change->auto-submit#submit formdata->auto-submit#dropBlanks' } do |form| %>
-  <% filter.to_params.slice(:sort, :direction).merge(extra).each do |name, value| %>
+  <% filter.to_params.slice(:q, :sort, :direction).merge(extra).each do |name, value| %>
     <%= form.hidden_field name, value: %>
+  <% end %>
+
+  <% if filter.q %>
+    <p class="flex flex-wrap items-center gap-2" id="search_summary">
+      <span class="min-w-0 break-words"><%= t('applications.filter.results_for', query: filter.q) %></span>
+      <%= link_to t('applications.filter.clear_search'), "#{url}?#{filter.to_params.except(:q).merge(extra).to_query}".chomp('?'), class: 'btn btn-ghost btn-sm' %>
+    </p>
   <% end %>
 
   <div class="flex flex-wrap gap-2" role="group" aria-label="<%= Application.human_attribute_name(:status) %>">

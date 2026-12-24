@@ -4,6 +4,7 @@ class Application < ApplicationRecord
   include TracksStatusHistory
   include TracksExtraction
   include BroadcastsApplicationRefreshes
+  include Searchable
 
   TITLE_MAX_LENGTH = 300
   DESCRIPTION_MAX_LENGTH = 100_000
