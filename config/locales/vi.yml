@@ -317,8 +317,10 @@ vi:
   kanban:
     closed: Đã đóng
     hide: Ẩn đơn đã đóng
+    how_closed: Đơn này kết thúc thế nào?
     load_more: Tải thêm
     move: Chuyển
+    move_failed: Không chuyển được thẻ. Hãy kiểm tra kết nối rồi thử lại.
     show: Hiện đơn đã đóng
     status_of: Trạng thái của %{title}
   layouts:

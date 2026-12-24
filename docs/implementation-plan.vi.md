@@ -264,9 +264,9 @@ Dán URL ─► Applications::CreateFromUrl
 - Một query lấy các thẻ đầu tiên của mọi cột (window function); `preload(:company)`; đếm bằng một `GROUP BY`.
 
 ### PR `m4/02-kanban-dnd` · M
-- Pin SortableJS 1.15.7 qua importmap; Stimulus `kanban_controller` bọc SortableJS (group = cả board; khi thả → `fetch` PATCH `/applications/:id/status` kèm CSRF token).
-- Thả vào **Closed** thì mở modal nhỏ (Turbo Frame) để chọn `rejected / withdrawn / ghosted`; bấm huỷ thì thẻ quay về chỗ cũ.
-- Server: `Applications::ChangeStatus` (kiểm tra trạng thái đích là trạng thái hợp lệ, ghi StatusChange qua concern) → trả về Turbo Stream (thẻ và số lượng mỗi cột đã cập nhật). Lỗi → thẻ quay về chỗ cũ + flash.
+- Pin SortableJS 1.15.7 qua importmap; Stimulus `kanban_controller` bọc SortableJS (group = cả board; khi thả → submit chính form trạng thái của thẻ, PATCH `/applications/:id/status`). SortableJS chỉ được tải ở trang Kanban.
+- Thả vào **Closed** thì mở một `<dialog>` nhỏ để chọn `rejected / withdrawn / ghosted`; bấm huỷ thì thẻ quay về chỗ cũ.
+- Server: endpoint của M4/01 (kiểm tra trạng thái, ghi StatusChange qua concern) redirect về bảng và bảng tự cập nhật bằng morphing (thẻ và số lượng). Lỗi → thẻ quay về chỗ cũ + thông báo.
 - Broadcast refresh để các tab khác đang mở cũng cập nhật.
 
 **Test:** request spec cho endpoint đổi trạng thái (hợp lệ, trạng thái sai, IDOR); system spec với Cuprite: kéo thẻ từ Applied sang Interviewing, kéo vào Closed → chọn Rejected; kiểm tra lịch sử được ghi.
