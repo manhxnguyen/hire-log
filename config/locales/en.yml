@@ -82,6 +82,18 @@ en:
       destroyed: Application deleted.
     edit:
       title: Edit %{name}
+    filter:
+      any_company: Any company
+      any_employment_type: Any employment type
+      any_location_type: Any workplace
+      any_source: Any source
+      apply: Apply
+      date_basis: Date used
+      from: From
+      needs_import: Needs manual import
+      range: Date range
+      reset: Clear filters
+      to: To
     form:
       company_hint: Pick one of your companies or type a new name to add it.
     index:
@@ -89,6 +101,8 @@ en:
         body: Add a job you like or have applied to, and track it from here.
         heading: No applications yet
       new: New application
+      no_results: No applications match these filters.
+      show_all: Show all applications
       title: Applications
     new:
       title: New application
@@ -186,6 +200,16 @@ en:
       role:
         hr: HR
         referrer: Referrer
+    applications/filter:
+      date_basis:
+        activity: by last activity
+        applied: by applied date
+      range:
+        30d: Last 30 days
+        7d: Last 7 days
+        90d: Last 90 days
+        all: All time
+        custom: Custom dates
     company:
       company_type:
         direct: Direct employer

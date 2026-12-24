@@ -22,11 +22,54 @@ RSpec.describe 'Applications' do
       expect(response.body).not_to include('Their job')
     end
 
-    it 'paginates by 25' do
-      26.times { create(:application, user:) }
+    it 'paginates by 25, keeping the filters in the links' do
+      26.times { create(:application, user:, status: 'offer') }
 
-      get applications_path
+      get applications_path, params: { status: %w[offer], sort: 'title' }
       expect(response.body).to include('1–25 of 26')
+
+      next_page = Nokogiri::HTML5(response.body).at_css('a[rel=next]')['href']
+      expect(Rack::Utils.parse_nested_query(URI(next_page).query)).to eq('status' => %w[offer], 'sort' => 'title', 'page' => '2')
+    end
+
+    it 'reverses the active column and keeps the filters in the sort links' do
+      create(:application, user:, status: 'offer')
+
+      get applications_path, params: { status: %w[offer], sort: 'title' }
+
+      header = Nokogiri::HTML5(response.body).at_css('th[aria-sort]')
+      expect(header['aria-sort']).to eq('ascending')
+      expect(Rack::Utils.parse_nested_query(URI(header.at_css('a')['href']).query))
+        .to eq('status' => %w[offer], 'sort' => 'title', 'direction' => 'desc')
+    end
+
+    it 'tells an empty account from filters that match nothing' do
+      get applications_path
+      expect(response.body).to include('No applications yet')
+
+      create(:application, user:, applied_at: 1.year.ago)
+      get applications_path
+      expect(response.body).to include('No applications match these filters.', 'Show all applications')
+    end
+
+    it 'offers the manual import filter only when something needs it' do
+      create(:application, user:)
+      get applications_path
+      expect(response.body).not_to include('Needs manual import')
+
+      create(:application, user:, extraction_status: 'needs_review')
+      get applications_path
+      expect(response.body).to include('Needs manual import')
+    end
+
+    it 'ignores hostile filter params' do
+      create(:application, user:, title: 'Still here')
+
+      get applications_path, params: { sort: "title'; DROP TABLE applications--", range: '<script>alert(1)</script>', status: { a: 1 } }
+
+      expect(response).to have_http_status(:ok)
+      expect(response.body).to include('Still here')
+      expect(response.body).not_to include('<script>alert(1)')
     end
   end
 

@@ -5,7 +5,10 @@ class ApplicationsController < ApplicationController
   before_action :set_application, only: %i[show edit update destroy]
 
   def index
-    @pagy, @applications = pagy(Current.user.applications.includes(:company).recent_activity)
+    @filter = Applications::Filter.from_params(Current.user, params)
+    @pagy, @applications = pagy(@filter.results.preload(:company))
+    @no_applications = @pagy.count.zero? && Current.user.applications.none?
+    @needs_import = @filter.extraction.present? || Current.user.applications.extraction_needs_review.exists?
   end
 
   def show
