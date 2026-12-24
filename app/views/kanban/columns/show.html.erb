@@ -1,0 +1,5 @@
+<% content_for :title, t('navigation.kanban') %>
+<% add_breadcrumb t('navigation.kanban'), kanban_path(@filter.to_params) %>
+<%= turbo_frame_tag "column_#{@column.key}_page_#{@page}", target: '_top', refresh: 'morph', class: 'flex flex-col gap-3' do %>
+  <%= render 'kanban/cards', column: @column, filter: @filter %>
+<% end %>

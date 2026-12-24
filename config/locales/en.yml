@@ -91,6 +91,9 @@ en:
   application_pasted_descriptions:
     create:
       created: Job description saved.
+  application_statuses:
+    update:
+      moved: Moved “%{title}” to %{status}.
   applications:
     contacts:
       add: Add
@@ -122,6 +125,9 @@ en:
       to: To
     form:
       company_hint: Pick one of your companies or type a new name to add it.
+    header:
+      table: Table
+      view: View
     index:
       empty:
         body: Add a job you like or have applied to, and track it from here.
@@ -308,6 +314,13 @@ en:
     number: Round %{number}
     time_zone_hint: In your time zone (%{zone}).
     title: Interview rounds
+  kanban:
+    closed: Closed
+    hide: Hide closed
+    load_more: Load more
+    move: Move
+    show: Show closed
+    status_of: Status of %{title}
   layouts:
     breadcrumbs:
       label: Breadcrumb
@@ -335,6 +348,7 @@ en:
     companies: Companies
     contacts: Contacts
     dashboard: Dashboard
+    kanban: Kanban
     settings: Settings
   omniauth_callbacks:
     create:

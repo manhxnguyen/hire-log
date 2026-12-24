@@ -258,10 +258,10 @@ Dán URL ─► Applications::CreateFromUrl
 
 ### PR `m4/01-kanban-board` · M
 - `KanbanController#show` dùng lại `Applications::Filter` (áp dụng mặc định 30 ngày, theo quyết định đã chốt).
-- Các cột: `wishlist, applied, screening, interviewing, offer, accepted` + **Closed** (`rejected, withdrawn, ghosted`, thu gọn kèm số lượng và nút mở rộng).
+- Các cột: `wishlist, applied, screening, interviewing, offer, accepted` + **Closed** (`rejected, withdrawn, ghosted`, thu gọn kèm số lượng và nút mở rộng, trạng thái mở lưu trong URL).
 - Thẻ: tiêu đề, công ty, hình thức làm việc, hoạt động gần nhất, badge trích xuất. Mỗi cột tải tối đa 50 thẻ, có "Tải thêm" qua Turbo Frame.
-- Mỗi thẻ có `<select>` đổi trạng thái (phương án dự phòng cho bàn phím/accessibility, spec R8), gửi PATCH.
-- Một query gộp; `includes(:company)`; đếm bằng một `GROUP BY`.
+- Mỗi thẻ có `<select>` đổi trạng thái (phương án dự phòng cho bàn phím/accessibility, spec R8), gửi PATCH tới `/applications/:id/status`.
+- Một query lấy các thẻ đầu tiên của mọi cột (window function); `preload(:company)`; đếm bằng một `GROUP BY`.
 
 ### PR `m4/02-kanban-dnd` · M
 - Pin SortableJS 1.15.7 qua importmap; Stimulus `kanban_controller` bọc SortableJS (group = cả board; khi thả → `fetch` PATCH `/applications/:id/status` kèm CSRF token).

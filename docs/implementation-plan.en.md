@@ -258,10 +258,10 @@ Paste URL ─► Applications::CreateFromUrl
 
 ### PR `m4/01-kanban-board` · M
 - `KanbanController#show` reuses `Applications::Filter` (the 30-day default applies, spec decision).
-- Columns: `wishlist, applied, screening, interviewing, offer, accepted` + **Closed** (`rejected, withdrawn, ghosted`, collapsed with counts and an "expand" toggle).
+- Columns: `wishlist, applied, screening, interviewing, offer, accepted` + **Closed** (`rejected, withdrawn, ghosted`, collapsed with counts and an "expand" toggle kept in the URL).
 - Cards: title, company, location type, last activity, extraction badge. Each column loads up to 50 cards, with "Load more" via a Turbo Frame.
-- A per-card status `<select>` (keyboard/a11y fallback, spec R8) submits a PATCH.
-- Single grouped query; `includes(:company)`; counts with one `GROUP BY`.
+- A per-card status `<select>` (keyboard/a11y fallback, spec R8) submits a PATCH to `/applications/:id/status`.
+- One query for the first cards of all columns (window function); `preload(:company)`; counts with one `GROUP BY`.
 
 ### PR `m4/02-kanban-dnd` · M
 - Pin SortableJS 1.15.7 in importmap; a `kanban_controller` Stimulus wraps it (group = board; on drop → `fetch` PATCH `/applications/:id/status` with CSRF token).

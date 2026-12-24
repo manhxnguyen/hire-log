@@ -1,0 +1,4 @@
+<%# locals: () %>
+<%= render 'shared/empty_state', icon: 'fa-briefcase', heading: t('applications.index.empty.heading'), body: t('applications.index.empty.body') do %>
+  <%= render 'application_imports/form', id: 'empty_import', css: 'mt-2 w-full max-w-xl' %>
+<% end %>

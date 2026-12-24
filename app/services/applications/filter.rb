@@ -1,6 +1,6 @@
 module Applications
   # The filters and sort order of the applications list, read from URL params (spec §3.3).
-  # Shared by the table and, later, the Kanban board and exports.
+  # Shared by the table, the Kanban board and, later, exports.
   #
   # Every param is checked against an allowlist: unknown or malformed values fall back to the
   # default instead of raising, and nothing from the URL ever becomes SQL text.
@@ -41,7 +41,15 @@ module Applications
     end
 
     def results
-      sorted(filtered(@user.applications))
+      sorted(matching)
+    end
+
+    # The same applications, in no particular order.
+    def matching = filtered(@user.applications)
+
+    # Is there anything to find with the "needs manual import" filter?
+    def needs_import?
+      extraction.present? || @user.applications.extraction_needs_review.exists?
     end
 
     # [name, id] pairs for the company select.

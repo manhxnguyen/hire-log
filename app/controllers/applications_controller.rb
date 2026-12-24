@@ -8,7 +8,6 @@ class ApplicationsController < ApplicationController
     @filter = Applications::Filter.from_params(Current.user, params)
     @pagy, @applications = pagy(@filter.results.preload(:company))
     @no_applications = @pagy.count.zero? && Current.user.applications.none?
-    @needs_import = @filter.extraction.present? || Current.user.applications.extraction_needs_review.exists?
   end
 
   def show

@@ -1,0 +1,15 @@
+<%# locals: (column:, filter:) %>
+<%# One page of cards, then a Turbo Frame that the next page replaces. The frame reloads when the
+    board refreshes itself, so cards that were loaded stay. Everything else in it leaves the frame. %>
+<% if column.applications.any? %>
+  <ul class="flex flex-col gap-3">
+    <%= render partial: 'kanban/card', collection: column.applications, as: :application %>
+  </ul>
+<% end %>
+<% if column.next_page %>
+  <% frame = "column_#{column.key}_page_#{column.next_page}" %>
+  <%= turbo_frame_tag frame, target: '_top', refresh: 'morph', class: 'flex flex-col gap-3' do %>
+    <%= link_to t('kanban.load_more'), kanban_column_path(column.key, **filter.to_params, page: column.next_page),
+                class: 'btn btn-sm', data: { turbo_frame: frame } %>
+  <% end %>
+<% end %>
