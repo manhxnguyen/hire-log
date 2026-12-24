@@ -1,8 +1,9 @@
-<%# locals: (filter:, needs_import:) %>
-<%# A GET form: the filters live in the URL, so a list can be bookmarked or shared. %>
-<%= form_with url: applications_path, method: :get, id: 'application_filter', autocomplete: 'off',
+<%# locals: (filter:, url:, extra: {}) %>
+<%# A GET form: the filters live in the URL, so a list can be bookmarked or shared.
+    `extra`: other params of the page to keep. %>
+<%= form_with url:, method: :get, id: 'application_filter', autocomplete: 'off',
               class: 'mb-4 flex flex-col gap-3', data: { controller: 'auto-submit', action: 'change->auto-submit#submit formdata->auto-submit#dropBlanks' } do |form| %>
-  <% filter.to_params.slice(:sort, :direction).each do |name, value| %>
+  <% filter.to_params.slice(:sort, :direction).merge(extra).each do |name, value| %>
     <%= form.hidden_field name, value: %>
   <% end %>
 
@@ -10,7 +11,7 @@
     <% enum_options(Application, :status).each do |label, value| %>
       <%= check_box_tag 'status[]', value, filter.status.include?(value), id: "filter_status_#{value}", class: 'btn btn-sm', aria: { label: } %>
     <% end %>
-    <% if needs_import %>
+    <% if filter.needs_import? %>
       <%= check_box_tag 'extraction', 'needs_review', filter.extraction == 'needs_review', id: 'filter_extraction',
                         class: 'btn btn-sm btn-warning btn-outline', aria: { label: t('applications.filter.needs_import') } %>
     <% end %>
@@ -35,7 +36,7 @@
 
     <noscript><button type="submit" class="btn btn-sm"><%= t('applications.filter.apply') %></button></noscript>
     <% if filter.active? %>
-      <%= link_to t('applications.filter.reset'), applications_path, class: 'btn btn-ghost btn-sm' %>
+      <%= link_to t('applications.filter.reset'), "#{url}?#{extra.to_query}".chomp('?'), class: 'btn btn-ghost btn-sm' %>
     <% end %>
   </div>
 <% end %>

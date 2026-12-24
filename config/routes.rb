@@ -14,9 +14,15 @@ Rails.application.routes.draw do
   post 'applications/import', to: 'application_imports#create', as: :application_imports
   resources :applications do
     resource :extraction, only: :create, controller: 'application_extractions'
+    resource :status, only: :update, controller: 'application_statuses'
     resource :pasted_description, only: :create, controller: 'application_pasted_descriptions'
     resources :contacts, only: %i[create destroy], controller: 'application_contacts'
     resources :interview_rounds, except: %i[index show]
+  end
+
+  # The applications as a Kanban board; `columns` loads more cards of one column.
+  resource :kanban, only: :show, controller: 'kanban' do
+    resources :columns, only: :show, controller: 'kanban/columns'
   end
 
   # Companies and contacts, private to each user (spec A9).

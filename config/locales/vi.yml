@@ -91,6 +91,9 @@ vi:
   application_pasted_descriptions:
     create:
       created: Đã lưu mô tả công việc.
+  application_statuses:
+    update:
+      moved: Đã chuyển “%{title}” sang %{status}.
   applications:
     contacts:
       add: Thêm
@@ -122,6 +125,9 @@ vi:
       to: Đến ngày
     form:
       company_hint: Chọn công ty đã có hoặc gõ tên mới để thêm.
+    header:
+      table: Bảng
+      view: Kiểu xem
     index:
       empty:
         body: Thêm công việc bạn thích hoặc đã ứng tuyển để theo dõi tại đây.
@@ -308,6 +314,13 @@ vi:
     number: Vòng %{number}
     time_zone_hint: Theo múi giờ của bạn (%{zone}).
     title: Vòng phỏng vấn
+  kanban:
+    closed: Đã đóng
+    hide: Ẩn đơn đã đóng
+    load_more: Tải thêm
+    move: Chuyển
+    show: Hiện đơn đã đóng
+    status_of: Trạng thái của %{title}
   layouts:
     breadcrumbs:
       label: Đường dẫn trang
@@ -335,6 +348,7 @@ vi:
     companies: Công ty
     contacts: Liên hệ
     dashboard: Tổng quan
+    kanban: Kanban
     settings: Cài đặt
   omniauth_callbacks:
     create:

@@ -1,0 +1,18 @@
+<%# locals: (application:) %>
+<li class="flex flex-col gap-2 rounded-box border border-base-300 bg-base-100 p-3" id="<%= dom_id(application, :card) %>">
+  <%= link_to application_title(application), application, class: 'link link-hover font-medium break-words' %>
+  <% if application.company %>
+    <%= link_to application.company.name, application.company, class: 'link link-hover text-sm break-words' %>
+  <% end %>
+  <div class="flex flex-wrap items-center gap-2 text-sm text-base-content/70">
+    <%= tag.span(enum_label(Application, :location_type, application.location_type), class: 'badge badge-outline badge-sm') if application.location_type %>
+    <%= extraction_badge(application.extraction_status) if application.extraction_status && !application.extraction_done? %>
+    <time datetime="<%= application.last_activity_at.iso8601 %>" title="<%= Application.human_attribute_name(:last_activity_at) %>"><%= l(application.last_activity_at.to_date) %></time>
+  </div>
+  <%= form_with model: application, url: application_status_path(application), method: :patch, id: dom_id(application, :status_form), autocomplete: 'off',
+                data: { controller: 'auto-submit', action: 'change->auto-submit#submit' } do |form| %>
+    <%= form.select :status, enum_options(Application, :status), {}, id: dom_id(application, :status), class: 'select select-sm w-full',
+                    aria: { label: t('kanban.status_of', title: application_title(application)) } %>
+    <noscript><button type="submit" class="btn btn-sm mt-2"><%= t('kanban.move') %></button></noscript>
+  <% end %>
+</li>

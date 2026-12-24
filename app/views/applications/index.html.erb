@@ -7,25 +7,15 @@
 <%= turbo_stream_from(*Application.list_stream(Current.user.id)) %>
 
 <section class="mx-auto max-w-5xl">
-  <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
-    <h1 class="text-2xl font-bold"><%= t('.title') %></h1>
-    <%= link_to new_application_path, class: 'btn btn-primary' do %>
-      <i class="fa-solid fa-plus" aria-hidden="true"></i> <%= t('.new') %>
-    <% end %>
-  </div>
+  <%= render 'applications/header', filter: @filter %>
 
   <% if @no_applications %>
-    <%= render 'shared/empty_state', icon: 'fa-briefcase', heading: t('.empty.heading'), body: t('.empty.body') do %>
-      <%= render 'application_imports/form', id: 'empty_import', css: 'mt-2 w-full max-w-xl' %>
-    <% end %>
+    <%= render 'applications/none' %>
   <% else %>
-    <%= render 'applications/filter', filter: @filter, needs_import: @needs_import %>
+    <%= render 'applications/filter', filter: @filter, url: applications_path %>
 
     <% if @applications.empty? %>
-      <div class="flex flex-wrap items-center gap-3 text-base-content/70">
-        <p><%= t('.no_results') %></p>
-        <%= link_to t('.show_all'), applications_path(range: 'all'), class: 'btn btn-sm' %>
-      </div>
+      <%= render 'applications/no_results', show_all: applications_path(range: 'all') %>
     <% else %>
       <div class="overflow-x-auto rounded-box border border-base-300">
         <table class="table">

@@ -6,6 +6,7 @@ module NavigationHelper
     [
       NavItem.new(label: t('navigation.dashboard'), icon: 'fa-gauge-high', path: root_path),
       NavItem.new(label: t('navigation.applications'), icon: 'fa-briefcase', path: applications_path),
+      NavItem.new(label: t('navigation.kanban'), icon: 'fa-table-columns', path: kanban_path),
       NavItem.new(label: t('navigation.companies'), icon: 'fa-building', path: companies_path),
       NavItem.new(label: t('navigation.contacts'), icon: 'fa-address-book', path: contacts_path),
       NavItem.new(label: t('navigation.settings'), icon: 'fa-gear', path: settings_path)

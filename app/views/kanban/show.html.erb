@@ -1,0 +1,48 @@
+<% content_for :title, t('navigation.kanban') %>
+<% add_breadcrumb t('navigation.kanban') %>
+<%# The form changes before Turbo caches the page, so Back must reload it to match the URL. %>
+<% content_for :head, tag.meta(name: 'turbo-cache-control', content: 'no-cache') %>
+
+<%= turbo_refreshes_with method: :morph, scroll: :preserve %>
+<%= turbo_stream_from(*Application.list_stream(Current.user.id)) %>
+
+<% closed = { closed: ('open' if @board.closed_open?) }.compact %>
+<section>
+  <%= render 'applications/header', filter: @filter %>
+
+  <% if @no_applications %>
+    <%= render 'applications/none' %>
+  <% else %>
+    <%= render 'applications/filter', filter: @filter, url: kanban_path, extra: closed %>
+
+    <% if @board.empty? %>
+      <%= render 'applications/no_results', show_all: kanban_path(range: 'all') %>
+    <% end %>
+
+    <div class="flex items-start gap-3 overflow-x-auto pb-4" id="board" tabindex="0" role="region" aria-label="<%= t('navigation.kanban') %>">
+      <% @board.columns.each do |column| %>
+        <section class="flex w-72 shrink-0 flex-col gap-3 rounded-box bg-base-200 p-3" id="column_<%= column.key %>" aria-labelledby="column_<%= column.key %>_title">
+          <h2 class="flex items-center justify-between gap-2 font-semibold" id="column_<%= column.key %>_title">
+            <%= column.key == 'closed' ? t('kanban.closed') : enum_label(Application, :status, column.key) %>
+            <span class="badge badge-ghost"><%= column.count %></span>
+          </h2>
+
+          <% if column.key == 'closed' %>
+            <% if @board.closed_open? %>
+              <%= link_to t('kanban.hide'), kanban_path(@filter.to_params), class: 'btn btn-sm', id: 'toggle_closed' %>
+            <% else %>
+              <ul class="flex flex-wrap gap-2">
+                <% column.counts.each do |status, count| %>
+                  <li class="badge badge-ghost"><%= enum_label(Application, :status, status) %>: <%= count %></li>
+                <% end %>
+              </ul>
+              <%= link_to t('kanban.show'), kanban_path(@filter.to_params.merge(closed: 'open')), class: 'btn btn-sm', id: 'toggle_closed' if column.count.positive? %>
+            <% end %>
+          <% end %>
+
+          <%= render 'kanban/cards', column:, filter: @filter %>
+        </section>
+      <% end %>
+    </div>
+  <% end %>
+</section>
