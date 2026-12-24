@@ -1,6 +1,5 @@
 # Picks the UI language for each request (spec §5):
-# session choice → browser Accept-Language → default (:en).
-# The user's saved locale takes precedence once Settings exist (M1/05).
+# signed-in user's saved locale → session choice → browser Accept-Language → default (:en).
 module Localization
   extend ActiveSupport::Concern
 
@@ -15,7 +14,11 @@ module Localization
   end
 
   def current_locale
-    locale_from_session || locale_from_accept_language || I18n.default_locale
+    locale_from_user || locale_from_session || locale_from_accept_language || I18n.default_locale
+  end
+
+  def locale_from_user
+    self.class.available_locale(Current.user.locale) if authenticated?
   end
 
   def locale_from_session

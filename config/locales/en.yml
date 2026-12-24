@@ -3,9 +3,23 @@ en:
   activerecord:
     attributes:
       user:
+        anthropic_api_key: Claude API key
         email_address: Email
+        llm_daily_limit: Daily extraction limit
+        locale: Language
+        name: Name
         password: Password
         password_confirmation: Password confirmation
+        theme: Theme
+        time_zone: Time zone
+    errors:
+      models:
+        user:
+          attributes:
+            anthropic_api_key:
+              invalid: does not look like a Claude API key (it starts with sk-ant-)
+              rejected: was rejected by Anthropic. Check that it is correct and active.
+              unverifiable: could not be checked because Anthropic did not respond. Please try again.
     models:
       user: User
   dashboard:
@@ -38,6 +52,7 @@ en:
       sign_out: Sign out
   navigation:
     dashboard: Dashboard
+    settings: Settings
   omniauth_callbacks:
     create:
       not_linked: We could not sign you in with Google. Make sure your Google email is verified, or sign in with your password.
@@ -92,6 +107,30 @@ en:
       submit: Sign in
       title: Sign in
     rate_limited: Too many sign-in attempts. Please try again in a few minutes.
+  settings:
+    ai:
+      intro: Hirelog uses your own Claude API key to read job pages. Usage is billed to your Anthropic account.
+      key_hint: Create a key at console.anthropic.com. It is checked with Anthropic, stored encrypted and never shown again.
+      limit_hint: How many job pages Claude may read per day (0–%{max}). The count resets at midnight in your time zone.
+      no_key: No key yet. Without a key, Hirelog only reads jobs from supported job boards.
+      remove: Remove key
+      remove_confirm: Remove your Claude API key?
+      replace_key: Replace key
+      title: Claude API
+      verified_at: Verified %{time}
+    api_keys:
+      destroy:
+        removed: Your Claude API key was removed.
+    appearance:
+      locale_auto: Automatic (browser language)
+      title: Appearance
+    profile:
+      time_zone_hint: Used for dates and for resetting the daily limit.
+      title: Profile
+    rate_limited: Too many attempts. Please try again in a few minutes.
+    save: Save
+    saved: Settings saved.
+    title: Settings
   shared:
     form_errors:
       heading:

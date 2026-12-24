@@ -1,4 +1,5 @@
-<div class="dropdown dropdown-end" data-controller="theme">
+<div class="dropdown dropdown-end" data-controller="theme"
+     <%= tag.attributes(data: { theme_url_value: (settings_appearance_path if authenticated?) }) %>>
   <div tabindex="0" role="button" class="btn btn-ghost btn-sm btn-square" aria-label="<%= t('layouts.theme_switcher.label') %>">
     <i class="fa-solid fa-circle-half-stroke text-lg" aria-hidden="true"></i>
   </div>

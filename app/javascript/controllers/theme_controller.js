@@ -4,10 +4,11 @@ const THEMES = ["light", "dark", "system"]
 const STORAGE_KEY = "theme"
 
 // Light / dark / system theme switcher. "system" removes [data-theme] so DaisyUI
-// follows prefers-color-scheme. The choice is kept in localStorage (saved on the
-// user record from M1/05); the inline script in the layout applies it before paint.
+// follows prefers-color-scheme. The choice is kept in localStorage; for a signed-in user
+// (urlValue present) it is also saved on the account so it follows them to other devices.
 export default class extends Controller {
   static targets = ["option"]
+  static values = { url: String }
 
   connect() {
     this.apply(this.current)
@@ -19,6 +20,7 @@ export default class extends Controller {
 
     try { localStorage.setItem(STORAGE_KEY, theme) } catch (_) {}
     this.apply(theme)
+    this.save(theme)
 
     // DaisyUI dropdowns stay open while focused; blur to close the menu after a choice.
     document.activeElement?.blur()
@@ -32,6 +34,21 @@ export default class extends Controller {
     this.optionTargets.forEach((option) => {
       option.setAttribute("aria-pressed", String(option.dataset.themeThemeParam === theme))
     })
+  }
+
+  save(theme) {
+    if (!this.urlValue) return
+
+    document.documentElement.dataset.userTheme = theme
+    fetch(this.urlValue, {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json",
+        "X-CSRF-Token": document.querySelector("meta[name='csrf-token']")?.content || ""
+      },
+      body: JSON.stringify({ user: { theme } })
+    }).catch(() => {}) // the theme still applies locally; it syncs again on the next choice
   }
 
   get current() {

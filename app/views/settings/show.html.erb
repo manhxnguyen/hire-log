@@ -1,0 +1,108 @@
+<% content_for :title, t('settings.title') %>
+<% add_breadcrumb t('settings.title') %>
+
+<section class="mx-auto flex max-w-3xl flex-col gap-6">
+  <h1 class="text-2xl font-bold"><%= t('settings.title') %></h1>
+
+  <%= render 'shared/form_errors', record: @user %>
+
+  <%# Profile %>
+  <div class="card border border-base-300 bg-base-100">
+    <div class="card-body">
+      <h2 class="card-title"><i class="fa-solid fa-user" aria-hidden="true"></i><%= t('settings.profile.title') %></h2>
+
+      <%= form_with model: @user, url: settings_profile_path, method: :patch, class: 'flex flex-col gap-2' do |form| %>
+        <fieldset class="fieldset">
+          <legend class="fieldset-legend"><%= User.human_attribute_name(:email_address) %></legend>
+          <p class="text-base-content/70"><%= @user.email_address %></p>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <%= form.label :name, class: 'fieldset-legend' %>
+          <%= form.text_field :name, maxlength: User::NAME_MAX_LENGTH, autocomplete: 'name', class: 'input w-full' %>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <%= form.label :time_zone, class: 'fieldset-legend' %>
+          <%= form.select :time_zone, time_zone_options(@user.time_zone), {}, class: 'select w-full' %>
+          <p class="label whitespace-normal"><%= t('settings.profile.time_zone_hint') %></p>
+        </fieldset>
+
+        <div class="card-actions justify-end">
+          <%= form.submit t('settings.save'), class: 'btn btn-primary' %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <%# Appearance %>
+  <div class="card border border-base-300 bg-base-100">
+    <div class="card-body">
+      <h2 class="card-title"><i class="fa-solid fa-palette" aria-hidden="true"></i><%= t('settings.appearance.title') %></h2>
+
+      <%= form_with model: @user, url: settings_appearance_path, method: :patch, class: 'flex flex-col gap-2',
+                    data: { turbo: false } do |form| %>
+        <fieldset class="fieldset">
+          <%= form.label :locale, class: 'fieldset-legend' %>
+          <%= form.select :locale, locale_options, {}, class: 'select w-full' %>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <%= form.label :theme, class: 'fieldset-legend' %>
+          <%= form.select :theme, theme_options, {}, class: 'select w-full' %>
+        </fieldset>
+
+        <div class="card-actions justify-end">
+          <%= form.submit t('settings.save'), class: 'btn btn-primary' %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <%# Claude API %>
+  <div class="card border border-base-300 bg-base-100">
+    <div class="card-body">
+      <h2 class="card-title"><i class="fa-solid fa-key" aria-hidden="true"></i><%= t('settings.ai.title') %></h2>
+      <p class="text-sm text-base-content/70"><%= t('settings.ai.intro') %></p>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 rounded-box bg-base-200 p-3" id="api_key_status">
+        <% if @user.anthropic_api_key? %>
+          <div>
+            <code class="font-mono"><%= @user.anthropic_api_key_hint %></code>
+            <% if @user.api_key_validated_at %>
+              <p class="text-sm text-success">
+                <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                <%= t('settings.ai.verified_at', time: l(@user.api_key_validated_at, format: :long)) %>
+              </p>
+            <% end %>
+          </div>
+          <%= button_to t('settings.ai.remove'), settings_api_key_path, method: :delete, class: 'btn btn-outline btn-error btn-sm',
+                                                 form: { data: { turbo_confirm: t('settings.ai.remove_confirm') } } %>
+        <% else %>
+          <p class="text-sm"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> <%= t('settings.ai.no_key') %></p>
+        <% end %>
+      </div>
+
+      <%= form_with model: @user, url: settings_ai_path, method: :patch, class: 'flex flex-col gap-2' do |form| %>
+        <fieldset class="fieldset">
+          <%= form.label :anthropic_api_key, (@user.anthropic_api_key? ? t('settings.ai.replace_key') : nil), class: 'fieldset-legend' %>
+          <%# Write-only: the saved key is never sent back to the browser. %>
+          <%= form.password_field :anthropic_api_key, value: nil, autocomplete: 'off', spellcheck: false,
+                                  placeholder: 'sk-ant-…', maxlength: 256, class: 'input w-full font-mono' %>
+          <p class="label whitespace-normal"><%= t('settings.ai.key_hint') %></p>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <%= form.label :llm_daily_limit, class: 'fieldset-legend' %>
+          <%= form.number_field :llm_daily_limit, in: User::LLM_DAILY_LIMIT_RANGE, step: 1, required: true,
+                                class: 'input w-40' %>
+          <p class="label whitespace-normal"><%= t('settings.ai.limit_hint', max: User::LLM_DAILY_LIMIT_RANGE.max) %></p>
+        </fieldset>
+
+        <div class="card-actions justify-end">
+          <%= form.submit t('settings.save'), class: 'btn btn-primary' %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</section>

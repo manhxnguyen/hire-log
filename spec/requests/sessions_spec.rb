@@ -48,7 +48,7 @@ RSpec.describe 'Sessions' do
       sign_in user
       follow_redirect!
 
-      expect(response.body).to include('<html lang="vi">')
+      expect(response.body).to include('<html lang="vi"')
     end
 
     it 'rate limits sign-in attempts' do
