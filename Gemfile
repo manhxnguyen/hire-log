@@ -36,6 +36,9 @@ gem 'commonmarker', '~> 3.1'
 # Job descriptions from job boards: HTML → Markdown
 gem 'reverse_markdown', '~> 3.1'
 
+# Full-text search in PostgreSQL (Search::Applications)
+gem 'pg_search', '~> 2.4'
+
 # Fetches job pages without letting a URL reach private networks (SafeFetcher)
 gem 'ssrf_filter', '~> 1.6'
 

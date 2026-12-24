@@ -22,6 +22,43 @@ RSpec.describe 'Applications' do
       expect(response.body).not_to include('Their job')
     end
 
+    it 'searches from every page and shows where the words were found' do
+      create(:application, user:, title: 'Old one', applied_at: 1.year.ago, description: 'We use <b>Rails</b> & <script>alert(1)</script> Hotwire')
+      create(:application, user:, title: 'Other')
+      get companies_path(q: 'acme')
+      form = Nokogiri::HTML5(response.body).at_css('form#search')
+      expect(form['action']).to eq(applications_path)
+      expect(form.at_css('input[name=q]')['value']).to be_nil
+
+      get applications_path(q: 'hotwire')
+      html = Nokogiri::HTML5(response.body)
+      expect(html.at_css('#search_q')['value']).to eq('hotwire')
+      expect(html.css('tbody tr').size).to eq(1)
+      expect(html.at_css('tbody mark').text).to eq('Hotwire')
+      expect(html.at_css('tbody p').text).to include('Rails')
+      expect(html.css('tbody script, tbody b')).to be_empty
+    end
+
+    it 'keeps the search while filtering, sorting and switching to the board, until it is cleared' do
+      create(:application, user:, title: 'Rails', status: 'offer')
+
+      get applications_path(q: 'rails', status: %w[offer])
+      html = Nokogiri::HTML5(response.body)
+      expect(html.at_css('#application_filter input[name=q]')['value']).to eq('rails')
+      expect(html.at_css('th a')['href']).to include('q=rails')
+      expect(html.at_css('#search_summary a')['href']).to eq(applications_path(status: %w[offer]))
+
+      get html.at_css("nav.join a[href^='/kanban']")['href']
+      expect(Nokogiri::HTML5(response.body).css('#column_offer li').size).to eq(1)
+      get kanban_path(q: 'nothing')
+      expect(response.body).to include('No applications match these filters.')
+    end
+
+    it 'escapes the search text' do
+      get applications_path(q: '"><script>alert(1)</script>')
+      expect(response.body).not_to include('<script>alert(1)')
+    end
+
     it 'paginates by 25, keeping the filters in the links' do
       26.times { create(:application, user:, status: 'offer') }
 

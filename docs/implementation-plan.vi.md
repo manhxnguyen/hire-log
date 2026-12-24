@@ -277,10 +277,10 @@ Dán URL ─► Applications::CreateFromUrl
 
 ### PR `m5/01-search` · M
 - Migration: `applications.searchable tsvector` + index GIN.
-- Concern `Searchable` cập nhật cột này bằng một câu SQL `UPDATE … SET searchable = setweight(to_tsvector('english', title), 'A') || setweight(to_tsvector('english', tên công ty), 'A') || setweight(to_tsvector('english', description), 'B') || setweight(to_tsvector('english', notes), 'C')`, chạy `after_commit` trên Application; khi đổi tên Company thì cập nhật hàng loạt các đơn của công ty đó (background job).
+- Concern `Searchable` cập nhật cột này bằng một câu SQL `UPDATE … SET searchable = setweight(to_tsvector('english', title), 'A') || setweight(to_tsvector('english', tên công ty), 'A') || setweight(to_tsvector('english', description), 'B') || setweight(to_tsvector('english', notes), 'C')`, chạy trong cùng transaction với thay đổi trên Application; khi đổi tên hoặc xoá Company thì cập nhật hàng loạt các đơn của công ty đó (background job). Tiêu đề và công ty được lưu thêm bản không stemming; `/`, `<` và `>` được coi là khoảng trắng.
 - Interface `Search::Applications` (`call(user:, query:, scope:)`) với implementation `Search::PgBackend` (`pg_search_scope` với `tsvector_column`, `prefix: true`, có xếp hạng). Sau này có thể thay bằng Elasticsearch mà không sửa controller.
-- Ô tìm kiếm trên navbar → trang danh sách với tham số `q`, kết hợp với `Applications::Filter`; highlight bằng `ts_headline` (có escape).
-- Rake task backfill cho dữ liệu có sẵn.
+- Ô tìm kiếm ở sidebar (có trên mọi trang; navbar không đủ chỗ cạnh ô dán link job) → trang danh sách với tham số `q`, kết hợp với `Applications::Filter`; mặc định tìm trong mọi khoảng thời gian. Đoạn trích có highlight bằng `ts_headline` (có escape).
+- Migration tự điền cột này cho dữ liệu có sẵn.
 
 **Test:** xếp hạng (title > description), khớp theo tiền tố, kết hợp lọc + tìm kiếm, ký tự đặc biệt của SQL/tsquery (`'`, `&`, `|`, `!`, `:*`) được xử lý an toàn, và không bao giờ trả về dữ liệu của user khác.
 

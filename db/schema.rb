@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_24_063248) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_24_071254) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -52,7 +52,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_24_063248) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.boolean "description_pasted", default: false, null: false
+    t.tsvector "searchable"
     t.index ["company_id"], name: "index_applications_on_company_id"
+    t.index ["searchable"], name: "index_applications_on_searchable", using: :gin
     t.index ["user_id", "applied_at"], name: "index_applications_on_user_id_and_applied_at"
     t.index ["user_id", "last_activity_at"], name: "index_applications_on_user_id_and_last_activity_at"
     t.index ["user_id", "normalized_url"], name: "index_applications_on_user_id_and_normalized_url", unique: true, where: "(normalized_url IS NOT NULL)"

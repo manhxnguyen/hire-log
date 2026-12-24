@@ -40,6 +40,14 @@ module ApplicationsHelper
     end
   end
 
+  # "… 5 years of <mark>Rails</mark> …" from Search::Applications.excerpts; nil without an excerpt.
+  def search_excerpt(parts)
+    return unless parts
+
+    text = parts.map { |part, found| found ? tag.mark(part) : part }
+    tag.p(safe_join([ '…', *text, '…' ]), class: 'max-w-prose text-sm font-normal break-words text-base-content/70')
+  end
+
   # [label, value] pairs for one of the filter's own selects (:range, :date_basis).
   def filter_options(attribute, values)
     values.map { [ enum_label(Applications::Filter, attribute, it), it ] }
