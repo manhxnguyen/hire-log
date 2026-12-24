@@ -1,0 +1,18 @@
+<%# For users without applications (spec §3.1). %>
+<% content_for :title, t('dashboard.show.title') %>
+<% add_breadcrumb t('dashboard.show.title') %>
+<%= turbo_refreshes_with method: :morph, scroll: :preserve %>
+<%= turbo_stream_from(*Application.list_stream(Current.user.id)) %>
+
+<section class="mx-auto max-w-3xl">
+  <h1 class="mb-6 text-2xl font-bold"><%= t('dashboard.show.title') %></h1>
+
+  <%= render 'shared/empty_state', icon: 'fa-link', heading: t('dashboard.show.import.heading'), body: t('dashboard.show.import.body') do %>
+    <%= render 'application_imports/form', id: 'dashboard_import', css: 'mt-2 w-full max-w-xl' %>
+    <% unless Current.user.anthropic_api_key? %>
+      <p class="mt-2 text-sm text-base-content/70" id="api_key_hint">
+        <%= t('dashboard.show.api_key_hint') %> <%= link_to t('settings.title'), settings_path, class: 'link' %>
+      </p>
+    <% end %>
+  <% end %>
+</section>

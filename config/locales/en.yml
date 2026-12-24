@@ -203,10 +203,21 @@ en:
       updated: Contact saved.
   dashboard:
     show:
+      api_key_hint: 'Many job boards work right away. With a Claude API key, Hirelog can also read other job pages. You can add one here:'
+      by_status: Applications by status
       import:
         body: Paste the link of a job posting and Hirelog saves it as a new application.
         heading: Add a job from its link
+      no_upcoming: No interviews in the next %{count} days.
+      offers: Offers
+      offers_hint: Applications that ever got an offer
+      success_rate: Interview success rate
+      success_rate_hint:
+        one: "%{succeeded} of 1 application with interviews got an offer"
+        other: "%{succeeded} of %{count} applications with interviews got an offer"
+        zero: No interviews yet
       title: Dashboard
+      upcoming: Upcoming interviews
   enums:
     application:
       employment_type:

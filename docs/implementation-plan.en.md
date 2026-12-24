@@ -300,10 +300,11 @@ Paste URL ─► Applications::CreateFromUrl
 ### PR `m6/02-dashboard` · M
 - `Analytics::Dashboard.call(user:, filter:)`:
   - Count by status (one `GROUP BY`).
-  - **Interview success rate** = applications that ever reached `offer` or `accepted` (via `status_changes`) ÷ applications with ≥ 1 interview round.
+  - **Interview success rate** = among applications with ≥ 1 interview round, the share that ever reached `offer` or `accepted` (via `status_changes`). Offers without a recorded round do not count here, so it never passes 100%.
   - Total offers.
-  - Upcoming interviews (next 14 days, in the user's time zone).
-- Cards with DaisyUI `stat`, cached by `[user, applications.maximum(:updated_at), interview_rounds.maximum(:updated_at)]`.
+  - Upcoming interviews (next 14 days, in the user's time zone; only rounds without a result, of applications that are not closed; the period does not apply).
+  - The filter is the date range and date basis, **all time by default**: offers often come later than the 30 days of the list. Each status links to the same applications in the list.
+- Cards with DaisyUI `stat`, with the numbers cached by user, number of applications, `applications.maximum(:updated_at)` (saving a round touches its application), day, time zone and filter. Upcoming interviews are not cached.
 - Empty state for new users: a big "Paste a job URL" box + the API key hint (spec §3.1).
 
 **Tests:** analytics numbers on a known fixture set (incl. division by zero → "—"), cache invalidation, empty state.

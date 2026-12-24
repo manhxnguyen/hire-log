@@ -25,14 +25,7 @@
   </div>
 
   <div class="flex flex-wrap items-center gap-2">
-    <%= form.select :range, options_for_select(filter_options(:range, Applications::Filter::RANGES), filter.range), {},
-                    id: 'filter_range', class: 'select select-sm w-auto', aria: { label: t('applications.filter.range') } %>
-    <% if filter.custom_range? %>
-      <%= form.date_field :from, value: filter.from, id: 'filter_from', class: 'input input-sm w-auto', aria: { label: t('applications.filter.from') } %>
-      <%= form.date_field :to, value: filter.to, id: 'filter_to', class: 'input input-sm w-auto', aria: { label: t('applications.filter.to') } %>
-    <% end %>
-    <%= form.select :date_basis, options_for_select(filter_options(:date_basis, Applications::Filter::DATE_BASES), filter.date_basis), {},
-                    id: 'filter_date_basis', class: 'select select-sm w-auto', aria: { label: t('applications.filter.date_basis') } %>
+    <%= render 'applications/period_fields', form:, filter: %>
     <%= form.select :company_id, options_for_select(filter.companies, filter.company_id.to_i), { include_blank: t('applications.filter.any_company') },
                     id: 'filter_company_id', class: 'select select-sm w-auto max-w-52', aria: { label: Application.human_attribute_name(:company) } %>
     <% { location_type: t('applications.filter.any_location_type'), employment_type: t('applications.filter.any_employment_type'),

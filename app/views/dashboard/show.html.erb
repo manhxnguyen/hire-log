@@ -1,10 +1,60 @@
 <% content_for :title, t('.title') %>
 <% add_breadcrumb t('.title') %>
+<%= turbo_refreshes_with method: :morph, scroll: :preserve %>
+<%= turbo_stream_from(*Application.list_stream(Current.user.id)) %>
+<% numbers = @dashboard.numbers %>
 
-<section class="mx-auto max-w-3xl">
-  <h1 class="mb-6 text-2xl font-bold"><%= t('.title') %></h1>
+<section class="mx-auto flex max-w-5xl flex-col gap-6">
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <h1 class="text-2xl font-bold"><%= t('.title') %></h1>
+    <%= render 'dashboard/period', filter: @filter %>
+  </div>
+  <%= render 'application_imports/form', id: 'dashboard_import', css: 'w-full md:hidden' %>
 
-  <%= render 'shared/empty_state', icon: 'fa-link', heading: t('.import.heading'), body: t('.import.body') do %>
-    <%= render 'application_imports/form', id: 'dashboard_import', css: 'mt-2 w-full max-w-xl' %>
-  <% end %>
+  <dl class="stats stats-vertical w-full border border-base-300 sm:stats-horizontal" id="numbers">
+    <%= render 'dashboard/stat', id: 'total', label: t('navigation.applications'), value: numbers.total %>
+    <%= render 'dashboard/stat', id: 'success_rate', label: t('.success_rate'), value: (numbers.success_rate ? "#{numbers.success_rate}%" : '—'),
+               hint: t('.success_rate_hint', count: numbers.interviewed, succeeded: numbers.succeeded) %>
+    <%= render 'dashboard/stat', id: 'offers', label: t('.offers'), value: numbers.offers, hint: t('.offers_hint') %>
+  </dl>
+
+  <div class="grid items-start gap-6 lg:grid-cols-2">
+    <section class="rounded-box border border-base-300 p-4" id="by_status">
+      <h2 class="mb-3 text-lg font-semibold"><%= t('.by_status') %></h2>
+      <ul class="flex flex-col">
+        <% enum_options(Application, :status).each do |label, status| %>
+          <% count = numbers.counts.fetch(status, 0) %>
+          <li>
+            <%= link_to applications_path(@filter.to_params(status: [ status ])), class: 'flex items-center gap-3 rounded-field px-2 py-1.5 hover:bg-base-200' do %>
+              <span class="w-32 flex-none text-sm"><%= label %></span>
+              <progress class="progress progress-primary min-w-0 flex-1" value="<%= count %>" max="<%= [ numbers.counts.values.max.to_i, 1 ].max %>" aria-hidden="true"></progress>
+              <span class="w-12 flex-none text-right font-semibold tabular-nums"><%= count %></span>
+            <% end %>
+          </li>
+        <% end %>
+      </ul>
+    </section>
+
+    <section class="rounded-box border border-base-300 p-4" id="upcoming">
+      <h2 class="mb-3 text-lg font-semibold"><%= t('.upcoming') %></h2>
+      <% if @dashboard.upcoming.empty? %>
+        <p class="text-base-content/70"><%= t('.no_upcoming', count: Analytics::Dashboard::UPCOMING_DAYS) %></p>
+      <% else %>
+        <ul class="flex flex-col divide-y divide-base-300">
+          <% @dashboard.upcoming.each do |round| %>
+            <li class="py-3 break-words first:pt-0 last:pb-0">
+              <time datetime="<%= round.scheduled_at.iso8601 %>" class="text-sm text-base-content/70"><%= l(round.scheduled_at, format: :long) %></time>
+              <p class="font-semibold"><%= link_to application_title(round.application), round.application, class: 'link link-hover' %></p>
+              <p class="text-sm">
+                <%= [ round.application.company&.name, round_title(round), enum_label(InterviewRound, :interview_type, round.interview_type) ].compact.join(' · ') %>
+              </p>
+              <% if round.interviewers.any? %>
+                <p class="text-sm text-base-content/70"><%= InterviewRound.human_attribute_name(:interviewers) %>: <%= round.interviewers.map(&:name).join(', ') %></p>
+              <% end %>
+            </li>
+          <% end %>
+        </ul>
+      <% end %>
+    </section>
+  </div>
 </section>

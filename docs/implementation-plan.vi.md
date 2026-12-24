@@ -300,10 +300,11 @@ Dán URL ─► Applications::CreateFromUrl
 ### PR `m6/02-dashboard` · M
 - `Analytics::Dashboard.call(user:, filter:)`:
   - Số đơn theo trạng thái (một `GROUP BY`).
-  - **Tỷ lệ thành công phỏng vấn** = số đơn từng đạt `offer` hoặc `accepted` (qua `status_changes`) ÷ số đơn có ≥ 1 vòng phỏng vấn.
+  - **Tỷ lệ thành công phỏng vấn** = trong các đơn có ≥ 1 vòng phỏng vấn, tỷ lệ đơn từng đạt `offer` hoặc `accepted` (qua `status_changes`). Offer mà không ghi vòng phỏng vấn nào thì không tính ở đây, nên không bao giờ vượt 100%.
   - Tổng số offer.
-  - Các buổi phỏng vấn sắp tới (14 ngày tới, theo múi giờ của user).
-- Các thẻ dùng DaisyUI `stat`, cache theo `[user, applications.maximum(:updated_at), interview_rounds.maximum(:updated_at)]`.
+  - Các buổi phỏng vấn sắp tới (14 ngày tới, theo múi giờ của user; chỉ gồm vòng chưa có kết quả của các đơn chưa đóng; không phụ thuộc khoảng thời gian đang chọn).
+  - Bộ lọc là khoảng thời gian và loại ngày, **mặc định là tất cả**: offer thường đến muộn hơn 30 ngày của danh sách. Mỗi trạng thái dẫn tới đúng các đơn đó trong danh sách.
+- Các thẻ dùng DaisyUI `stat`, các con số được cache theo user, số đơn, `applications.maximum(:updated_at)` (lưu vòng phỏng vấn cũng cập nhật đơn), ngày, múi giờ và bộ lọc. Phỏng vấn sắp tới không cache.
 - Trạng thái trống cho user mới: ô lớn "Dán link job" + gợi ý thêm API key (spec mục 3.1).
 
 **Test:** các con số thống kê trên bộ dữ liệu mẫu đã biết trước (gồm trường hợp chia cho 0 → "—"), cache được làm mới đúng lúc, trạng thái trống.

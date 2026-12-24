@@ -137,9 +137,9 @@ Mọi bảng thuộc về user đều có `user_id` (khoá ngoại, có index). 
 **Trạng thái:** `wishlist, applied, screening, interviewing, offer, accepted, rejected, withdrawn, ghosted` (Rails enum lưu bằng cột string, dễ thêm sau này).
 
 **Định nghĩa các chỉ số**
-- Số đơn theo trạng thái: đếm theo trạng thái hiện tại, trong phạm vi bộ lọc.
-- **Tỷ lệ thành công phỏng vấn** = số đơn từng đạt `offer` ÷ số đơn có ít nhất 1 vòng phỏng vấn.
-- Tổng số offer = số đơn từng đạt `offer` (tính từ StatusChange).
+- Số đơn theo trạng thái: đếm theo trạng thái hiện tại, trong phạm vi bộ lọc (trên dashboard: khoảng thời gian, mặc định là tất cả).
+- **Tỷ lệ thành công phỏng vấn** = trong các đơn có ít nhất 1 vòng phỏng vấn, tỷ lệ đơn từng đạt `offer` hoặc `accepted`.
+- Tổng số offer = số đơn từng đạt `offer` hoặc `accepted` (tính từ StatusChange).
 - Chỉ số thời gian phản hồi (đã sẵn sàng cho v1.1): thời gian từ `applied` đến trạng thái kế tiếp, tính từ StatusChange.
 
 ---

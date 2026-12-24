@@ -1,0 +1,10 @@
+<%# locals: (form:, filter:) %>
+<%# Date range, and which date it is about. Also on the dashboard. %>
+<%= form.select :range, options_for_select(filter_options(:range, Applications::Filter::RANGES), filter.range), {},
+                id: 'filter_range', class: 'select select-sm w-auto', aria: { label: t('applications.filter.range') } %>
+<% if filter.custom_range? %>
+  <%= form.date_field :from, value: filter.from, id: 'filter_from', class: 'input input-sm w-auto', aria: { label: t('applications.filter.from') } %>
+  <%= form.date_field :to, value: filter.to, id: 'filter_to', class: 'input input-sm w-auto', aria: { label: t('applications.filter.to') } %>
+<% end %>
+<%= form.select :date_basis, options_for_select(filter_options(:date_basis, Applications::Filter::DATE_BASES), filter.date_basis), {},
+                id: 'filter_date_basis', class: 'select select-sm w-auto', aria: { label: t('applications.filter.date_basis') } %>

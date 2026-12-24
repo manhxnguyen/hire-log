@@ -203,10 +203,20 @@ vi:
       updated: Đã lưu liên hệ.
   dashboard:
     show:
+      api_key_hint: 'Nhiều trang tuyển dụng dùng được ngay. Khi có Claude API key, Hirelog đọc được cả các trang khác. Thêm key tại đây:'
+      by_status: Số đơn theo trạng thái
       import:
         body: Dán link tin tuyển dụng, Hirelog sẽ lưu thành một đơn ứng tuyển mới.
         heading: Thêm công việc từ link
+      no_upcoming: Không có buổi phỏng vấn nào trong %{count} ngày tới.
+      offers: Offer
+      offers_hint: Số đơn từng nhận được offer
+      success_rate: Tỷ lệ phỏng vấn thành công
+      success_rate_hint:
+        other: "%{succeeded}/%{count} đơn có phỏng vấn nhận được offer"
+        zero: Chưa có buổi phỏng vấn nào
       title: Tổng quan
+      upcoming: Phỏng vấn sắp tới
   enums:
     application:
       employment_type:
