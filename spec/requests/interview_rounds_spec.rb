@@ -178,4 +178,12 @@ RSpec.describe 'Interview rounds' do
     it_behaves_like('a page that escapes user content') { let(:path) { application_path(application) } }
     it_behaves_like('a page that escapes user content') { let(:path) { edit_application_interview_round_path(application, record) } }
   end
+
+  it 'shows the form again when the name of a new interviewer is too long' do
+    sign_in user
+    post application_interview_rounds_path(application), params: { interview_round: { position: 1, new_interviewer: 'x' * 201 } }
+
+    expect(response).to have_http_status(:unprocessable_content)
+    expect(InterviewRound.count).to eq(0)
+  end
 end

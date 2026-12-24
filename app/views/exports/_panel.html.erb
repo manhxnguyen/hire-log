@@ -10,7 +10,9 @@
     <% end %>
   </div>
 
-  <ul class="flex flex-wrap items-center gap-2 text-sm" role="status">
-    <%= render partial: 'exports/export', collection: recent_exports(Export.not_format_full) %>
-  </ul>
+  <div role="status">
+    <ul class="flex flex-wrap items-center gap-2 text-sm">
+      <%= render partial: 'exports/export', collection: recent_exports(Export.not_format_full) %>
+    </ul>
+  </div>
 </div>

@@ -28,7 +28,7 @@
 | Dashboard | Số đơn theo trạng thái, tỷ lệ thành công phỏng vấn, tổng số offer, các buổi phỏng vấn sắp tới |
 | LLM | Mỗi user tự nhập Claude API key (được mã hoá), tự đặt giới hạn mỗi ngày, có nhật ký sử dụng |
 | Giao diện | Tiếng Anh + tiếng Việt (user tự chọn), sáng/tối, DaisyUI + Tailwind + Font Awesome |
-| Vận hành | Chạy local; Mission Control – Jobs; CI bằng GitHub Actions |
+| Vận hành | Chạy local; CI bằng GitHub Actions (Mission Control – Jobs làm cùng lúc deploy) |
 
 ### 1.2 Ngoài phạm vi v1 (ứng viên cho v2)
 
@@ -214,7 +214,7 @@ Mọi bảng thuộc về user đều có `user_id` (khoá ngoại, có index). 
 
 ## 7. Theo dõi khi chạy (v1)
 
-- Mission Control – Jobs tại `/jobs` (có giới hạn truy cập; chỉ dùng ở dev cho đến khi deploy).
+- Mission Control – Jobs tại `/jobs` (có giới hạn truy cập): làm cùng lúc deploy. Ở dev, job chạy ngay trong web server, không qua Solid Queue, nên trang này không có gì để hiện.
 - Bảng `LlmUsage`: số token và thành công/thất bại của từng user, hiện trong Settings.
 - Log có cấu trúc của Rails; lỗi trích xuất được ghi kèm adapter và lý do.
 - Error tracking/APM (ví dụ Sentry) để đến khi deploy.

@@ -320,9 +320,9 @@ Dán URL ─► Applications::CreateFromUrl
 ## 9. Milestone 7 — Hoàn thiện v1 (bản chạy local)
 
 ### PR `m7/01-hardening` · M
-- Script seed: một user demo với khoảng 1.000 đơn (tương đương lượng dữ liệu trong `company_list.csv`), kèm các vòng phỏng vấn và contact, để kiểm tra hiệu năng.
+- Script seed (`bin/rails demo:create`, không chạy ở production): một user demo với khoảng 1.000 đơn (tương đương lượng dữ liệu trong `company_list.csv`), kèm các vòng phỏng vấn và contact, để kiểm tra hiệu năng.
 - Rà soát hiệu năng: mọi trang chính < 2 giây với 1.000 dòng, ghi số query vào PR template, bổ sung index còn thiếu.
-- Rà soát bảo mật: chạy toàn bộ checklist mục 6.1, Brakeman sạch, xem lại CSP; chạy danh sách thử XSS/SSRF bằng tay.
+- Rà soát bảo mật: một spec đi qua mọi route (phải đăng nhập, dữ liệu của user khác trả về 404); chạy toàn bộ checklist mục 6.1, Brakeman sạch, xem lại CSP; chạy danh sách thử XSS/SSRF bằng tay.
 - Rà soát accessibility: dùng Kanban chỉ bằng bàn phím qua dropdown, trạng thái focus, độ tương phản ở cả hai theme.
 - Rà soát đa ngôn ngữ: `i18n-tasks` sạch, xem lại câu chữ tiếng Việt.
 - `README.md`: hướng dẫn cài đặt với PostgreSQL 19 trên Docker, credentials, cấu hình Google OAuth, `bin/dev`, `bin/ci`.

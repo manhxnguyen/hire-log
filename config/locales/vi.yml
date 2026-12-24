@@ -145,8 +145,8 @@ vi:
     new:
       title: Thêm đơn ứng tuyển
     paste_description:
-      hint: Copy mô tả công việc từ trang tuyển dụng rồi dán vào đây. Claude sẽ đọc các thông tin còn lại từ đó.
-      no_key: 'Khi chưa có Claude API key, Hirelog chỉ lưu đoạn text. Bạn có thể thêm key tại đây:'
+      hint: Sao chép mô tả công việc từ trang tuyển dụng rồi dán vào đây. Claude sẽ đọc các thông tin còn lại từ đó.
+      no_key: 'Khi chưa có Claude API key, Hirelog chỉ lưu nội dung bạn dán. Bạn có thể thêm key tại đây:'
       replaces: Nội dung này sẽ thay thế mô tả hiện tại.
       submit: Lưu mô tả
       title: Dán mô tả công việc
@@ -227,7 +227,7 @@ vi:
         contract_to_hire: Hợp đồng rồi tuyển chính thức
         full_time: Toàn thời gian
       extraction_error:
-        ai_billing: Tài khoản Anthropic của bạn đã hết credit. Hãy nạp thêm trong Claude Console rồi thử lại, hoặc tự điền thông tin.
+        ai_billing: Tài khoản Anthropic của bạn đã hết số dư. Hãy nạp thêm trong Claude Console rồi thử lại, hoặc tự điền thông tin.
         ai_failed: Có lỗi khi nhờ Claude đọc công việc này. Hãy thử lại sau hoặc tự điền thông tin.
         ai_no_answer: Claude không đọc được thông tin của công việc này. Hãy thử lại hoặc tự điền thông tin.
         ai_unavailable: Claude không phản hồi. Hãy thử lại sau hoặc tự điền thông tin.
@@ -266,7 +266,7 @@ vi:
         other: Khác
         referral: Được giới thiệu
       status:
-        accepted: Đã nhận offer
+        accepted: Đã nhận việc
         applied: Đã ứng tuyển
         ghosted: Không phản hồi
         interviewing: Phỏng vấn
@@ -309,13 +309,13 @@ vi:
       interview_type:
         behavioral: Hành vi
         culture_fit: Phù hợp văn hoá
-        hiring_manager: Quản lý tuyển dụng
+        hiring_manager: Gặp quản lý trực tiếp
         other: Khác
         phone_screen: Sơ vấn qua điện thoại
         system_design: Thiết kế hệ thống
         technical: Kỹ thuật
       outcome:
-        failed: Trượt
+        failed: Không đạt
         passed: Đạt
         pending: Chờ kết quả
   errors:
@@ -368,13 +368,13 @@ vi:
       label: Đổi ngôn ngữ
       vi: Tiếng Việt
     navbar:
-      open_menu: Mở menu
+      menu: Menu
     search:
       label: Tìm đơn ứng tuyển
       placeholder: Tìm đơn ứng tuyển
     sidebar:
-      close: Đóng menu
       label: Điều hướng chính
+    skip_to_content: Đến nội dung chính
     theme_switcher:
       dark: Tối
       label: Đổi giao diện
@@ -442,7 +442,7 @@ vi:
       sign_up: Tạo tài khoản
       submit: Đăng nhập
       title: Đăng nhập
-    rate_limited: Bạn đã đăng nhập sai quá nhiều lần. Vui lòng thử lại sau vài phút.
+    rate_limited: Bạn đã thử đăng nhập quá nhiều lần. Vui lòng thử lại sau vài phút.
   settings:
     account:
       confirm: Xoá tài khoản và toàn bộ dữ liệu? Không thể hoàn tác.
@@ -457,7 +457,7 @@ vi:
     ai:
       intro: Hirelog dùng Claude API key của chính bạn để đọc trang tuyển dụng. Chi phí tính vào tài khoản Anthropic của bạn.
       key_hint: Tạo key tại console.anthropic.com. Key được kiểm tra với Anthropic, lưu mã hoá và không bao giờ hiển thị lại.
-      limit_hint: Số trang tuyển dụng Claude được đọc mỗi ngày (0–%{max}). Bộ đếm reset lúc nửa đêm theo múi giờ của bạn.
+      limit_hint: Số trang tuyển dụng Claude được đọc mỗi ngày (0–%{max}). Bộ đếm về 0 lúc nửa đêm theo múi giờ của bạn.
       no_key: Chưa có key. Khi chưa có key, Hirelog chỉ đọc được job từ các trang tuyển dụng được hỗ trợ.
       rejected: Anthropic không còn chấp nhận key này. Vui lòng thay key khác.
       remove: Xoá key
@@ -476,7 +476,7 @@ vi:
       export_hint: File ZIP gồm mọi thứ bạn đã lưu ở dạng JSON, kèm bảng tính các đơn ứng tuyển. Không có mật khẩu và API key. File bị xoá sau 24 giờ.
       title: Dữ liệu và tài khoản
     profile:
-      time_zone_hint: Dùng để hiển thị ngày giờ và reset giới hạn mỗi ngày.
+      time_zone_hint: Dùng để hiển thị ngày giờ và tính lại giới hạn mỗi ngày.
       title: Hồ sơ
     rate_limited: Thử quá nhiều lần. Vui lòng thử lại sau vài phút.
     save: Lưu

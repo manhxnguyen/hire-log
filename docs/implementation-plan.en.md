@@ -320,9 +320,9 @@ Paste URL ─► Applications::CreateFromUrl
 ## 9. Milestone 7 — v1 hardening (local release)
 
 ### PR `m7/01-hardening` · M
-- Seed script: a demo user with about 1,000 applications (similar volume to `company_list.csv`), rounds and contacts, for performance checks.
+- Seed script (`bin/rails demo:create`, never in production): a demo user with about 1,000 applications (similar volume to `company_list.csv`), rounds and contacts, for performance checks.
 - Performance pass: every main page < 2 s with 1,000 rows, query counts recorded in the PR template, missing indexes added.
-- Security pass: run the whole §6.1 checklist, Brakeman clean, re-review CSP; run a manual XSS/SSRF probe list.
+- Security pass: a spec that walks through every route (sign-in required, 404 for other users' records); run the whole §6.1 checklist, Brakeman clean, re-review CSP; run a manual XSS/SSRF probe list.
 - Accessibility pass: keyboard-only Kanban via the dropdown, focus states, contrast in both themes.
 - i18n pass: `i18n-tasks` clean, review the Vietnamese wording.
 - `README.md`: setup with Docker PostgreSQL 19, credentials, Google OAuth setup, `bin/dev`, `bin/ci`.

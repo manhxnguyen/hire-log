@@ -5,20 +5,22 @@
   </head>
 
   <body class="min-h-screen bg-base-100 text-base-content">
+    <a href="#main" class="btn btn-primary fixed top-2 left-2 z-50 not-focus:sr-only"><%= t('layouts.skip_to_content') %></a>
+
     <div class="drawer lg:drawer-open">
-      <input id="app-drawer" type="checkbox" class="drawer-toggle" aria-hidden="true">
+      <input id="app-drawer" type="checkbox" class="drawer-toggle" aria-label="<%= t('layouts.navbar.menu') %>">
 
       <div class="drawer-content flex min-h-screen flex-col">
         <%= render 'layouts/navbar' %>
         <%= render 'layouts/flash' %>
 
-        <main id="main" class="flex-1 p-4 lg:p-8">
+        <main id="main" tabindex="-1" class="flex-1 p-4 outline-none lg:p-8">
           <%= yield %>
         </main>
       </div>
 
       <div class="drawer-side z-40">
-        <label for="app-drawer" class="drawer-overlay" aria-label="<%= t('layouts.sidebar.close') %>"></label>
+        <label for="app-drawer" class="drawer-overlay" aria-hidden="true"></label>
         <%= render 'layouts/sidebar' %>
       </div>
     </div>

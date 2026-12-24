@@ -48,7 +48,7 @@ class InterviewRound < ApplicationRecord
 
   # Instance methods
   def picked_interviewer_ids
-    @picked_interviewer_ids ||= interview_round_contacts.pluck(:contact_id)
+    @picked_interviewer_ids ||= InterviewRoundContact.where(interview_round_id: id).pluck(:contact_id)
   end
 
   private
