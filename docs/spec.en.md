@@ -108,7 +108,7 @@ From an application, the user adds rounds (name/number, date-time, type, intervi
 A global search box queries title, company name, JD and notes (pg_search, ranked) and combines with the filters.
 
 ### 3.6 Export
-"Export CSV" or "Export PDF" exports **exactly the current filtered list** (default last 30 days; "All" exports everything). The PDF is a table of applications, each followed by its interview rounds. **Every export runs as a background job**: the UI shows "Preparing…" and a Turbo Stream replaces it with a download link when ready.
+"Export CSV" or "Export PDF" exports **exactly the current filtered list** (default last 30 days; "All" exports everything). The PDF is a table of applications, each followed by its interview rounds. **Every export runs as a background job**: the UI shows "Preparing…", which turns into a download link when ready. Files are deleted after 24 hours. The CSV leaves out the job description, which is too long for a spreadsheet cell.
 
 ### 3.7 Settings
 Language (EN/VI), theme (light/dark/system), Claude API key (masked, e.g. `sk-ant-…abcd`), daily LLM limit (default 50), usage today, **Export all my data** (JSON/CSV zip), **Delete account**.

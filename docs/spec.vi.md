@@ -108,7 +108,7 @@ Từ trang chi tiết đơn, user thêm các vòng: tên hoặc số thứ tự,
 Ô tìm kiếm chung tìm trên tiêu đề, tên công ty, JD và ghi chú (pg_search, có xếp hạng) và kết hợp được với bộ lọc.
 
 ### 3.6 Export
-"Export CSV" hoặc "Export PDF" xuất **đúng danh sách đang lọc** (mặc định 30 ngày; chọn "Tất cả" thì xuất hết). PDF là bảng các đơn, dưới mỗi đơn là các vòng phỏng vấn. **Mọi export đều chạy bằng background job**: UI hiện "Đang chuẩn bị…", khi xong thì Turbo Stream thay bằng link tải.
+"Export CSV" hoặc "Export PDF" xuất **đúng danh sách đang lọc** (mặc định 30 ngày; chọn "Tất cả" thì xuất hết). PDF là bảng các đơn, dưới mỗi đơn là các vòng phỏng vấn. **Mọi export đều chạy bằng background job**: UI hiện "Đang chuẩn bị…", khi xong thì thành link tải. File bị xoá sau 24 giờ. CSV không có mô tả công việc vì quá dài cho một ô bảng tính.
 
 ### 3.7 Settings
 Ngôn ngữ (EN/VI), giao diện (sáng/tối/theo hệ thống), Claude API key (hiện dạng che, ví dụ `sk-ant-…abcd`), giới hạn LLM mỗi ngày (mặc định 50), số lượt đã dùng hôm nay, **Export toàn bộ dữ liệu** (file zip JSON/CSV), **Xoá tài khoản**.

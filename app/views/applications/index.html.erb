@@ -13,6 +13,7 @@
     <%= render 'applications/none' %>
   <% else %>
     <%= render 'applications/filter', filter: @filter, url: applications_path %>
+    <%= render 'exports/panel', filter: @filter %>
 
     <% if @applications.empty? %>
       <%= render 'applications/no_results', show_all: applications_path(range: 'all') %>

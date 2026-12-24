@@ -25,6 +25,11 @@ Rails.application.routes.draw do
     resources :columns, only: :show, controller: 'kanban/columns'
   end
 
+  # CSV and PDF files of the filtered list.
+  resources :exports, only: %i[create destroy] do
+    get :download, on: :member
+  end
+
   # Companies and contacts, private to each user (spec A9).
   resources :companies
   resources :contacts
