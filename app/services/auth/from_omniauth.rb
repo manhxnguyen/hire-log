@@ -6,10 +6,12 @@ module Auth
   # Returns nil when the provider did not give a verified email, or when the matching user is
   # already linked to a different Google account.
   class FromOmniauth
-    def self.call(auth) = new(auth).call
+    # defaults: preferences (time_zone, locale) applied only when a new user is created.
+    def self.call(auth, defaults: {}) = new(auth, defaults:).call
 
-    def initialize(auth)
+    def initialize(auth, defaults: {})
       @auth = auth
+      @defaults = defaults
     end
 
     def call
@@ -39,7 +41,8 @@ module Auth
 
     def create_user!
       password = SecureRandom.base58(32)
-      User.create!(email_address: email, password:, password_confirmation: password, password_set: false)
+      User.create!(email_address: email, password:, password_confirmation: password, password_set: false,
+                   **@defaults.slice(:time_zone, :locale).compact)
     end
 
     def existing_identity

@@ -31,6 +31,20 @@ RSpec.describe 'Registrations' do
       expect(User.last.email_address).to eq('new.user@example.com')
     end
 
+    it 'stores the browser time zone and the language chosen before signing up' do
+      patch locale_path, params: { locale: 'vi' }
+
+      post registration_path, params: valid_params.merge(time_zone: 'Asia/Ho_Chi_Minh')
+
+      expect(User.last).to have_attributes(time_zone: 'Asia/Ho_Chi_Minh', locale: 'vi')
+    end
+
+    it 'ignores an invalid time zone instead of blocking the sign-up' do
+      expect { post registration_path, params: valid_params.merge(time_zone: '<script>') }.to change(User, :count).by(1)
+
+      expect(User.last.time_zone).to eq('Etc/UTC')
+    end
+
     it 'sets an HttpOnly, SameSite=Lax session cookie' do
       post registration_path, params: valid_params
 

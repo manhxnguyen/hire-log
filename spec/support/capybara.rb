@@ -4,7 +4,7 @@ Capybara.register_driver(:cuprite) do |app|
   Capybara::Cuprite::Driver.new(
     app,
     window_size: [ 1400, 900 ],
-    process_timeout: 15,
+    process_timeout: ENV['CI'] ? 30 : 15, # cold Chrome start is slow on CI runners
     timeout: 10,
     headless: ENV['HEADLESS'] != 'false',
     browser_options: ENV['CI'] ? { 'no-sandbox' => nil } : {}

@@ -1,6 +1,15 @@
 RSpec.describe User do
   describe 'associations' do
-    it { should have_many(:sessions).dependent(:destroy) }
+    it { should have_many(:sessions).dependent(:delete_all) }
+    it { should have_many(:identities).dependent(:delete_all) }
+
+    it 'deletes its sessions and identities with the user' do
+      user = create(:user)
+      user.sessions.create!
+      create(:identity, user:)
+
+      expect { user.destroy! }.to change(Session, :count).by(-1).and change(Identity, :count).by(-1)
+    end
   end
 
   describe 'validations' do
@@ -80,6 +89,80 @@ RSpec.describe User do
 
       expect { described_class.find_by_password_reset_token!(token) }
         .to raise_error(ActiveSupport::MessageVerifier::InvalidSignature)
+    end
+  end
+
+  describe 'settings validations' do
+    subject { build(:user) }
+
+    it { should validate_length_of(:name).is_at_most(User::NAME_MAX_LENGTH) }
+    it { should validate_inclusion_of(:theme).in_array(%w[system light dark]) }
+    it { should validate_inclusion_of(:locale).in_array(%w[en vi]).allow_nil }
+
+    it 'accepts a daily limit from 0 to 1000 only, as an integer' do
+      expect(build(:user, llm_daily_limit: 0)).to be_valid
+      expect(build(:user, llm_daily_limit: 1000)).to be_valid
+      [ -1, 1001, 2.5, 'abc' ].each do |limit|
+        expect(build(:user, llm_daily_limit: limit)).not_to be_valid, "expected #{limit.inspect} to be invalid"
+      end
+    end
+
+    it 'accepts IANA and Rails time zone names, stored as IANA' do
+      expect(build(:user, time_zone: 'Asia/Ho_Chi_Minh')).to have_attributes(time_zone: 'Asia/Ho_Chi_Minh', valid?: true)
+      expect(build(:user, time_zone: 'Hanoi')).to have_attributes(time_zone: 'Asia/Bangkok', valid?: true)
+    end
+
+    it 'rejects unknown or oversized time zones' do
+      [ 'Mars/Olympus', '../../etc/passwd', "#{'A' * 70}/B", '' ].each do |zone|
+        expect(build(:user, time_zone: zone)).not_to be_valid, "expected #{zone.inspect} to be invalid"
+      end
+    end
+
+    it 'only accepts keys that look like Claude API keys' do
+      expect(build(:user, anthropic_api_key: 'sk-ant-api03-abcdefghijklmnopqrstuvwxyz_-0123')).to be_valid
+      [ 'sk-proj-abcdefghijklmnopqrstuvwxyz', 'sk-ant-short', "sk-ant-#{'a' * 30}\nX-Evil: 1", "sk-ant-#{'a' * 30}<script>" ].each do |key|
+        expect(build(:user, anthropic_api_key: key)).not_to be_valid, "expected #{key.inspect} to be invalid"
+      end
+    end
+
+    it 'treats a blank key as no key' do
+      expect(build(:user, anthropic_api_key: '   ').anthropic_api_key).to be_nil
+    end
+  end
+
+  describe 'Claude API key storage' do
+    let(:key) { 'sk-ant-api03-secretvalue0123456789abcdWXYZ' }
+    let(:user) { create(:user, anthropic_api_key: key) }
+
+    it 'stores the key encrypted at rest' do
+      raw = described_class.connection.select_value(
+        described_class.where(id: user.id).select(:anthropic_api_key).to_sql
+      )
+
+      expect(raw).to be_present
+      expect(raw).not_to include(key)
+      expect(user.reload.anthropic_api_key).to eq(key)
+    end
+
+    it 'masks the saved key for display' do
+      expect(user.anthropic_api_key_hint).to eq('sk-ant-…WXYZ')
+    end
+
+    it 'keeps showing the saved key, not an unsaved replacement' do
+      user.anthropic_api_key = 'sk-ant-api03-replacement0123456789abcdQQQQ'
+
+      expect(user.anthropic_api_key_hint).to eq('sk-ant-…WXYZ')
+    end
+
+    it 'never shows the key when the user is inspected' do
+      expect(user.inspect).not_to include(key)
+    end
+  end
+
+  describe '#display_name' do
+    it 'uses the name, or the email when there is no name' do
+      expect(build(:user, name: '  Jane   Doe ').display_name).to eq('Jane Doe')
+      expect(build(:user, name: '', email_address: 'jane@example.com').display_name).to eq('jane@example.com')
     end
   end
 end

@@ -3,9 +3,23 @@ vi:
   activerecord:
     attributes:
       user:
+        anthropic_api_key: Claude API key
         email_address: Email
+        llm_daily_limit: Giới hạn trích xuất mỗi ngày
+        locale: Ngôn ngữ
+        name: Tên
         password: Mật khẩu
         password_confirmation: Xác nhận mật khẩu
+        theme: Giao diện
+        time_zone: Múi giờ
+    errors:
+      models:
+        user:
+          attributes:
+            anthropic_api_key:
+              invalid: không giống Claude API key (key bắt đầu bằng sk-ant-)
+              rejected: bị Anthropic từ chối. Hãy kiểm tra key đúng và còn hoạt động.
+              unverifiable: chưa kiểm tra được vì Anthropic không phản hồi. Vui lòng thử lại.
     models:
       user: Người dùng
   dashboard:
@@ -38,6 +52,7 @@ vi:
       sign_out: Đăng xuất
   navigation:
     dashboard: Tổng quan
+    settings: Cài đặt
   omniauth_callbacks:
     create:
       not_linked: Không thể đăng nhập bằng Google. Hãy kiểm tra email Google của bạn đã được xác minh, hoặc đăng nhập bằng mật khẩu.
@@ -91,6 +106,30 @@ vi:
       submit: Đăng nhập
       title: Đăng nhập
     rate_limited: Bạn đã đăng nhập sai quá nhiều lần. Vui lòng thử lại sau vài phút.
+  settings:
+    ai:
+      intro: Hirelog dùng Claude API key của chính bạn để đọc trang tuyển dụng. Chi phí tính vào tài khoản Anthropic của bạn.
+      key_hint: Tạo key tại console.anthropic.com. Key được kiểm tra với Anthropic, lưu mã hoá và không bao giờ hiển thị lại.
+      limit_hint: Số trang tuyển dụng Claude được đọc mỗi ngày (0–%{max}). Bộ đếm reset lúc nửa đêm theo múi giờ của bạn.
+      no_key: Chưa có key. Khi chưa có key, Hirelog chỉ đọc được job từ các trang tuyển dụng được hỗ trợ.
+      remove: Xoá key
+      remove_confirm: Xoá Claude API key của bạn?
+      replace_key: Thay key
+      title: Claude API
+      verified_at: Đã xác minh %{time}
+    api_keys:
+      destroy:
+        removed: Đã xoá Claude API key.
+    appearance:
+      locale_auto: Tự động (theo ngôn ngữ trình duyệt)
+      title: Giao diện
+    profile:
+      time_zone_hint: Dùng để hiển thị ngày giờ và reset giới hạn mỗi ngày.
+      title: Hồ sơ
+    rate_limited: Thử quá nhiều lần. Vui lòng thử lại sau vài phút.
+    save: Lưu
+    saved: Đã lưu cài đặt.
+    title: Cài đặt
   shared:
     form_errors:
       heading:
