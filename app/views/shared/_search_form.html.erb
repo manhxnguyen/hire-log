@@ -1,0 +1,8 @@
+<%# locals: (url:, placeholder:) %>
+<%= form_with url:, method: :get, class: 'join w-full sm:w-80', role: 'search' do |form| %>
+  <%= form.search_field :q, value: params[:q], placeholder:, maxlength: 100, aria: { label: placeholder },
+                            class: 'input join-item w-full' %>
+  <button type="submit" class="btn join-item" aria-label="<%= t('shared.search.submit') %>">
+    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+  </button>
+<% end %>

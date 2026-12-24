@@ -1,0 +1,8 @@
+<%# locals: (rating:) %>
+<% if rating %>
+  <span class="whitespace-nowrap text-warning" role="img" aria-label="<%= t('companies.rating.label', rating:) %>">
+    <% Company::RATINGS.each do |value| %>
+      <i class="<%= value <= rating ? 'fa-solid' : 'fa-regular' %> fa-star" aria-hidden="true"></i>
+    <% end %>
+  </span>
+<% end %>

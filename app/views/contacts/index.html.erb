@@ -1,0 +1,47 @@
+<% content_for :title, t('.title') %>
+<% add_breadcrumb t('.title') %>
+
+<section class="mx-auto max-w-5xl">
+  <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+    <h1 class="text-2xl font-bold"><%= t('.title') %></h1>
+    <%= link_to new_contact_path, class: 'btn btn-primary' do %>
+      <i class="fa-solid fa-plus" aria-hidden="true"></i> <%= t('.new') %>
+    <% end %>
+  </div>
+
+  <% if @pagy.count.zero? && params[:q].blank? %>
+    <%= render 'shared/empty_state', icon: 'fa-address-book', heading: t('.empty.heading'), body: t('.empty.body') %>
+  <% else %>
+    <%= render 'shared/search_form', url: contacts_path, placeholder: t('.search') %>
+
+    <% if @contacts.empty? %>
+      <p class="mt-6 text-base-content/70"><%= t('shared.search.no_results') %></p>
+    <% else %>
+      <div class="mt-4 overflow-x-auto rounded-box border border-base-300">
+        <table class="table">
+          <thead>
+            <tr>
+              <th scope="col"><%= Contact.human_attribute_name(:name) %></th>
+              <th scope="col"><%= Contact.human_attribute_name(:role) %></th>
+              <th scope="col"><%= Contact.human_attribute_name(:company) %></th>
+              <th scope="col"><%= Contact.human_attribute_name(:email) %></th>
+              <th scope="col"><%= Contact.human_attribute_name(:linkedin_url) %></th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @contacts.each do |contact| %>
+              <tr class="hover:bg-base-200">
+                <th scope="row"><%= link_to contact.name, contact, class: 'link link-hover break-words' %></th>
+                <td><span class="badge badge-ghost"><%= enum_label(Contact, :role, contact.role) %></span></td>
+                <td><%= link_to contact.company.name, contact.company, class: 'link link-hover' if contact.company %></td>
+                <td><%= mail_to contact.email, class: 'link link-hover' if contact.email %></td>
+                <td><%= render 'shared/external_link', url: contact.linkedin_url, label: 'LinkedIn' if contact.linkedin_url %></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+      <%= render 'shared/pagination', pagy: @pagy %>
+    <% end %>
+  <% end %>
+</section>

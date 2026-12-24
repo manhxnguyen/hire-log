@@ -1,0 +1,27 @@
+<%# locals: (pagy:) %>
+<% if pagy.last > 1 %>
+  <nav class="mt-4 flex items-center justify-between gap-2" aria-label="<%= t('shared.pagination.label') %>">
+    <p class="text-sm text-base-content/70">
+      <%= t('shared.pagination.info', from: pagy.from, to: pagy.to, count: pagy.count) %>
+    </p>
+    <div class="join">
+      <% if pagy.previous %>
+        <%= link_to pagy.page_url(:previous), class: 'join-item btn btn-sm', rel: 'prev', aria: { label: t('shared.pagination.previous') } do %>
+          <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+        <% end %>
+      <% else %>
+        <span class="join-item btn btn-sm btn-disabled" aria-hidden="true"><i class="fa-solid fa-chevron-left"></i></span>
+      <% end %>
+      <span class="join-item btn btn-sm pointer-events-none" aria-current="page">
+        <%= t('shared.pagination.page', page: pagy.page, pages: pagy.last) %>
+      </span>
+      <% if pagy.next %>
+        <%= link_to pagy.page_url(:next), class: 'join-item btn btn-sm', rel: 'next', aria: { label: t('shared.pagination.next') } do %>
+          <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+        <% end %>
+      <% else %>
+        <span class="join-item btn btn-sm btn-disabled" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      <% end %>
+    </div>
+  </nav>
+<% end %>

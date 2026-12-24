@@ -12,6 +12,8 @@ class User < ApplicationRecord
   # Associations (delete_all: no callbacks on these, and it works with strict loading)
   has_many :sessions, dependent: :delete_all
   has_many :identities, dependent: :delete_all
+  has_many :contacts, dependent: :delete_all # before companies: contacts point at companies
+  has_many :companies, dependent: :delete_all
 
   # Encryption (spec R5): the key is stored as ciphertext and filtered from logs.
   encrypts :anthropic_api_key

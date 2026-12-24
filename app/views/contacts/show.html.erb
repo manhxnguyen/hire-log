@@ -1,0 +1,45 @@
+<% content_for :title, @contact.name %>
+<% add_breadcrumb t('contacts.index.title'), contacts_path %>
+<% add_breadcrumb @contact.name %>
+
+<section class="mx-auto flex max-w-4xl flex-col gap-6">
+  <div class="flex flex-wrap items-start justify-between gap-3">
+    <div>
+      <h1 class="text-2xl font-bold break-words"><%= @contact.name %></h1>
+      <span class="badge badge-ghost"><%= enum_label(Contact, :role, @contact.role) %></span>
+    </div>
+    <div class="flex gap-2">
+      <%= link_to edit_contact_path(@contact), class: 'btn btn-outline btn-sm' do %>
+        <i class="fa-solid fa-pen" aria-hidden="true"></i> <%= t('shared.actions.edit') %>
+      <% end %>
+      <%= button_to contact_path(@contact), method: :delete, class: 'btn btn-outline btn-error btn-sm',
+                    form: { data: { turbo_confirm: t('.delete_confirm') } } do %>
+        <i class="fa-solid fa-trash" aria-hidden="true"></i> <%= t('shared.actions.delete') %>
+      <% end %>
+    </div>
+  </div>
+
+  <dl class="grid gap-4 rounded-box border border-base-300 p-4 sm:grid-cols-3">
+    <div>
+      <dt class="text-sm text-base-content/70"><%= Contact.human_attribute_name(:company) %></dt>
+      <dd><%= @company ? link_to(@company.name, @company, class: 'link link-hover') : '—' %></dd>
+    </div>
+    <div>
+      <dt class="text-sm text-base-content/70"><%= Contact.human_attribute_name(:email) %></dt>
+      <dd><%= @contact.email ? mail_to(@contact.email, class: 'link link-hover break-all') : '—' %></dd>
+    </div>
+    <div>
+      <dt class="text-sm text-base-content/70"><%= Contact.human_attribute_name(:linkedin_url) %></dt>
+      <dd><%= @contact.linkedin_url ? render('shared/external_link', url: @contact.linkedin_url) : '—' %></dd>
+    </div>
+  </dl>
+
+  <div>
+    <h2 class="mb-2 text-lg font-semibold"><%= Contact.human_attribute_name(:notes) %></h2>
+    <% if @contact.notes %>
+      <%= markdown(@contact.notes) %>
+    <% else %>
+      <p class="text-base-content/70"><%= t('shared.no_notes') %></p>
+    <% end %>
+  </div>
+</section>

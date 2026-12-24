@@ -1,0 +1,5 @@
+<%# locals: (url:, label: url) %>
+<%# url is validated as http(s) by SafeUrlValidator before it is saved. %>
+<%= link_to url, target: '_blank', rel: 'noopener noreferrer nofollow', class: 'link link-primary break-all' do %>
+  <%= label %> <i class="fa-solid fa-arrow-up-right-from-square text-xs" aria-hidden="true"></i>
+<% end %>

@@ -35,7 +35,7 @@
 | Tìm kiếm | pg_search 2.4.0 | |
 | LLM | anthropic 2.20.0 | |
 | Tải trang | ssrf_filter 1.6.0 (+ Net::HTTP), nokogiri 1.19.7 | |
-| Nội dung | commonmarker 3.0.1 (Markdown → HTML, tắt raw HTML), reverse_markdown (HTML của ATS → Markdown) | |
+| Nội dung | commonmarker 3.1.0 (Markdown → HTML, tắt raw HTML), reverse_markdown (HTML của ATS → Markdown) | |
 | Phân trang | pagy 43.x | |
 | Export | prawn 2.5.0, prawn-table 0.2.2, rubyzip 3.7.1, font Noto Sans TTF (Unicode/tiếng Việt) | |
 | Đa ngôn ngữ | rails-i18n (bản dịch mặc định tiếng Việt), i18n-tasks 1.2.1 | |

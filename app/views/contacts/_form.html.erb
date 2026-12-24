@@ -1,0 +1,40 @@
+<%# locals: (contact:, companies:) %>
+<%= render 'shared/form_errors', record: contact %>
+
+<%= form_with model: contact, class: 'flex flex-col gap-2' do |form| %>
+  <fieldset class="fieldset">
+    <%= form.label :name, class: 'fieldset-legend' %>
+    <%= form.text_field :name, required: true, autofocus: contact.new_record?, maxlength: Contact::NAME_MAX_LENGTH, class: 'input w-full' %>
+  </fieldset>
+
+  <div class="grid gap-x-4 sm:grid-cols-2">
+    <fieldset class="fieldset">
+      <%= form.label :role, class: 'fieldset-legend' %>
+      <%= form.select :role, enum_options(Contact, :role), {}, class: 'select w-full' %>
+    </fieldset>
+    <fieldset class="fieldset">
+      <%= form.label :company_id, class: 'fieldset-legend' %>
+      <%= form.collection_select :company_id, companies, :id, :name, { include_blank: t('contacts.form.no_company') }, class: 'select w-full' %>
+    </fieldset>
+    <fieldset class="fieldset">
+      <%= form.label :email, class: 'fieldset-legend' %>
+      <%= form.email_field :email, maxlength: User::EMAIL_MAX_LENGTH, class: 'input w-full' %>
+    </fieldset>
+    <fieldset class="fieldset">
+      <%= form.label :linkedin_url, class: 'fieldset-legend' %>
+      <%= form.text_field :linkedin_url, inputmode: 'url', placeholder: 'https://www.linkedin.com/in/…',
+                          maxlength: SafeUrlValidator::MAX_LENGTH, class: 'input w-full' %>
+    </fieldset>
+  </div>
+
+  <fieldset class="fieldset">
+    <%= form.label :notes, class: 'fieldset-legend' %>
+    <%= form.textarea :notes, rows: 6, maxlength: Contact::NOTES_MAX_LENGTH, class: 'textarea w-full' %>
+    <p class="label"><%= t('shared.markdown_hint') %></p>
+  </fieldset>
+
+  <div class="flex justify-end gap-2">
+    <%= link_to t('shared.actions.cancel'), (contact.persisted? ? contact_path(contact) : contacts_path), class: 'btn btn-ghost' %>
+    <%= form.submit t('shared.actions.save'), class: 'btn btn-primary' %>
+  </div>
+<% end %>

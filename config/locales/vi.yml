@@ -2,6 +2,21 @@
 vi:
   activerecord:
     attributes:
+      company:
+        company_type: Loại
+        location: Địa điểm
+        name: Tên
+        notes: Ghi chú
+        rating: Đánh giá
+        website: Website
+      contact:
+        company: Công ty
+        company_id: Công ty
+        email: Email
+        linkedin_url: LinkedIn
+        name: Tên
+        notes: Ghi chú
+        role: Vai trò
       user:
         anthropic_api_key: Claude API key
         email_address: Email
@@ -21,13 +36,75 @@ vi:
               rejected: bị Anthropic từ chối. Hãy kiểm tra key đúng và còn hoạt động.
               unverifiable: chưa kiểm tra được vì Anthropic không phản hồi. Vui lòng thử lại.
     models:
+      company: Công ty
+      contact: Liên hệ
       user: Người dùng
+  companies:
+    create:
+      created: Đã thêm công ty.
+    destroy:
+      destroyed: Đã xoá công ty.
+    edit:
+      title: Sửa %{name}
+    index:
+      empty:
+        body: Thêm những công ty bạn quan tâm, kèm đánh giá và ghi chú.
+        heading: Chưa có công ty nào
+      new: Thêm công ty
+      search: Tìm theo tên
+      title: Công ty
+    new:
+      title: Thêm công ty
+    rating:
+      label: "%{rating} trên 5"
+    show:
+      delete_confirm: Xoá công ty này? Các liên hệ vẫn được giữ lại.
+      no_contacts: Chưa có liên hệ nào ở công ty này.
+    update:
+      updated: Đã lưu công ty.
+  contacts:
+    create:
+      created: Đã thêm liên hệ.
+    destroy:
+      destroyed: Đã xoá liên hệ.
+    edit:
+      title: Sửa %{name}
+    form:
+      no_company: Không có công ty
+    index:
+      empty:
+        body: Lưu lại nhà tuyển dụng, người giới thiệu và người phỏng vấn bạn đã trao đổi.
+        heading: Chưa có liên hệ nào
+      new: Thêm liên hệ
+      search: Tìm theo tên hoặc email
+      title: Liên hệ
+    new:
+      title: Thêm liên hệ
+    show:
+      delete_confirm: Xoá liên hệ này?
+    update:
+      updated: Đã lưu liên hệ.
   dashboard:
     show:
       empty:
         body: Sắp tới bạn có thể dán link tin tuyển dụng vào đây, Hirelog sẽ lưu đơn ứng tuyển và tự điền thông tin cho bạn.
         heading: Chưa có đơn ứng tuyển nào
       title: Tổng quan
+  enums:
+    company:
+      company_type:
+        direct: Tuyển trực tiếp
+        staffing_agency: Công ty môi giới nhân sự
+    contact:
+      role:
+        hr: HR
+        interviewer: Người phỏng vấn
+        other: Khác
+        recruiter: Nhà tuyển dụng
+        referrer: Người giới thiệu
+  errors:
+    messages:
+      invalid_url: không phải địa chỉ web hợp lệ
   layouts:
     breadcrumbs:
       label: Đường dẫn trang
@@ -51,6 +128,8 @@ vi:
       label: Menu tài khoản
       sign_out: Đăng xuất
   navigation:
+    companies: Công ty
+    contacts: Liên hệ
     dashboard: Tổng quan
     settings: Cài đặt
   omniauth_callbacks:
@@ -131,9 +210,26 @@ vi:
     saved: Đã lưu cài đặt.
     title: Cài đặt
   shared:
+    actions:
+      cancel: Huỷ
+      delete: Xoá
+      edit: Sửa
+      save: Lưu
     form_errors:
       heading:
         other: 'Vui lòng sửa %{count} lỗi sau:'
     google_sign_in:
       continue: Tiếp tục với Google
       or: hoặc
+    markdown_hint: Hỗ trợ Markdown.
+    no_notes: Chưa có ghi chú.
+    not_set: Chưa chọn
+    pagination:
+      info: "%{from}–%{to} trên %{count}"
+      label: Phân trang
+      next: Trang sau
+      page: Trang %{page}/%{pages}
+      previous: Trang trước
+    search:
+      no_results: Không có kết quả phù hợp.
+      submit: Tìm
