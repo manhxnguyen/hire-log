@@ -87,7 +87,7 @@ RSpec.describe 'Pasting a job URL' do
     it 'offers a retry when the page could not be read, and queues it once' do
       application = imported('needs_review', extraction_error: 'unavailable')
       get application_path(application)
-      expect(response.body).to include('Needs manual import', 'fill in the details automatically yet', 'Retry')
+      expect(response.body).to include('Needs manual import', 'no job details in a format Hirelog can read yet', 'Retry')
 
       expect { 2.times { post application_extraction_path(application) } }.to have_enqueued_job(JobExtractionJob).once
       expect(response).to redirect_to(application)

@@ -37,6 +37,24 @@ RSpec.describe 'Pasting a job URL' do
     end
   end
 
+  it 'fills in the page by itself when the job could be read', :js do
+    user = create(:user)
+    application = create(:application, user:, title: nil, source_url: 'https://acme.com/jobs/1', extraction_status: 'pending')
+    sign_in user
+    visit application_path(application)
+    expect(page).to have_css('turbo-cable-stream-source[connected]', visible: :all)
+    posting = { '@type' => 'JobPosting', title: 'Rails Engineer', hiringOrganization: 'Acme', description: '<p>We use <b>Hotwire</b></p>' }
+    stub_page(application.source_url, body: %(<script type="application/ld+json">#{posting.to_json}</script>))
+
+    perform_enqueued_jobs do
+      JobExtractionJob.perform_later(Application.find(application.id))
+      expect(page).to have_css('h1', text: 'Rails Engineer')
+    end
+    expect(page).to have_link('Acme')
+    expect(page).to have_css('strong', text: 'Hotwire')
+    expect(page).to have_no_css('#extraction .badge')
+  end
+
   it 'refreshes the list, and leaves a URL being typed alone', :js do
     user = create(:user)
     application = create(:application, user:, title: nil, source_url: 'https://acme.com/jobs/1', extraction_status: 'pending')

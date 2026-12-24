@@ -177,7 +177,7 @@ Dán URL ─► Applications::CreateFromUrl
             └─ tạo Application(status: wishlist, extraction_status: pending)
                  └─► JobExtractionJob (queue: extraction, limits_concurrency theo user = 2)
                        JobExtraction::Run
-                         1. Adapter theo host: Greenhouse | Ashby | Lever  (JSON công khai, không cần key)
+                         1. Adapter theo host: Greenhouse | Ashby | Lever  (dữ liệu công khai, không cần key)
                          2. Nếu không: SafeFetcher → HtmlToText → parser JSON-LD
                          3. Không đọc được? (401/403/429/451, trang chống bot, < ~500 ký tự text)
                                → needs_review + lý do "bị chặn / cần JavaScript"
@@ -212,16 +212,16 @@ Dán URL ─► Applications::CreateFromUrl
 **Test:** ma trận SSRF bằng WebMock (`127.0.0.1`, `localhost`, `10.0.0.1`, `192.168.x`, `169.254.169.254`, `[::1]`, DNS rebinding khi host phân giải ra IP private, redirect về IP private); giới hạn kích thước/timeout; HtmlToText loại bỏ script và event handler; các mã lý do không đọc được.
 
 ### PR `m3/03-ats-adapters` · L
-- Interface `JobExtraction::Adapters::Base`: `match?(uri)`, `call(uri) → JobData` (Struct chứa các trường đã chuẩn hoá + `confidence`).
+- Interface `JobExtraction::Adapters::Base`: `match?(uri)`, `call(uri) → JobData` (object `Data` chứa các trường đã chuẩn hoá).
 - **Greenhouse** (`boards.greenhouse.io`, `job-boards.greenhouse.io`): Job Board API công khai, lấy job theo id kèm nội dung.
 - **Lever** (`jobs.lever.co`): API postings công khai theo công ty và id.
-- **Ashby** (`jobs.ashbyhq.com`): API job board công khai (kèm thông tin lương).
+- **Ashby** (`jobs.ashbyhq.com`): đọc JSON-LD và hình thức làm việc có sẵn trong trang job. API công khai của họ chỉ trả về toàn bộ job board, có thể vượt giới hạn 2 MB.
 - **JsonLd**: đọc `JobPosting` trong `<script type="application/ld+json">` (title, hiringOrganization, jobLocationType, employmentType, baseSalary, description).
 - Mô tả dạng HTML từ ATS → Markdown bằng `reverse_markdown`, sau đó sanitize.
 - Bảng map enum (ví dụ `FULL_TIME` → `full_time`, `TELECOMMUTE` → `remote`).
-- ⚠️ URL và cấu trúc dữ liệu của từng endpoint phải được **kiểm tra lại với tài liệu công khai mới nhất trong PR này**. Response được ghi lại bằng fixture VCR.
+- ⚠️ URL và cấu trúc dữ liệu của từng endpoint phải được **kiểm tra lại với tài liệu công khai mới nhất trong PR này**. Response thật được rút gọn thành fixture (`spec/fixtures/job_pages`).
 
-**Test:** fixture VCR cho từng adapter (happy path, job đã đóng trả 404, JSON lỗi), map enum, JSON-LD dạng mảng và dạng `@graph`.
+**Test:** fixture cho từng adapter (happy path, job đã đóng trả 404, JSON lỗi), map enum, JSON-LD dạng mảng và dạng `@graph`.
 
 ### PR `m3/04-llm-extractor` · L
 - Bảng `llm_usages` (`user`, `application`, `model`, `input_tokens`, `output_tokens`, `success`, `error_code`, `created_at`; index `[user_id, created_at]`).

@@ -84,7 +84,7 @@
 2. The server normalizes the URL (strip tracking params) and checks for a duplicate **for this user**. If one exists, it redirects to the existing application with a flash warning, and nothing is created.
 3. It creates an `Application` with `source_url`, status `wishlist`, and `extraction_status: pending`, then redirects to the application page (or prepends a card in the list/Kanban).
 4. `JobExtractionJob` runs (Solid Queue):
-   1. **ATS adapter** (no key needed): Greenhouse, Ashby or Lever public JSON APIs.
+   1. **ATS adapter** (no key needed): public JSON APIs of Greenhouse and Lever, and the data inside Ashby job pages.
    2. Otherwise, **fetch the HTML** (SSRF-safe) and read the JSON-LD `JobPosting` if present.
    3. If the user has a key and quota left, send the page content to **Claude Haiku 5.5 for every link**, using tool use/structured output, to produce normalized fields. ATS/JSON-LD data is passed as hints.
    4. Find or create the `Company` (normalized name or website domain), and write the fields. Do **not** overwrite fields the user already edited.

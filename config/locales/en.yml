@@ -198,10 +198,11 @@ en:
       extraction_error:
         blocked: This site does not let Hirelog read the page. Please fill in the details yourself.
         forbidden_address: This address can't be opened from Hirelog. Please check the URL or fill in the details yourself.
+        incomplete: Hirelog could only read some of the details. Please edit the application and fill in the rest.
         needs_javascript: This page has almost no text without JavaScript, so Hirelog can't read it. Please fill in the details yourself.
         not_found: This job page no longer exists. Please check the URL or fill in the details yourself.
         too_large: This page is too large to read. Please fill in the details yourself.
-        unavailable: Hirelog can open this page, but can't fill in the details automatically yet. Please edit the application and fill them in.
+        unavailable: This page has no job details in a format Hirelog can read yet. Please edit the application and fill them in.
         unexpected: Something went wrong while reading this job page. Retry, or fill in the details yourself.
         unreachable: This site did not respond. Retry later, or fill in the details yourself.
         unsupported_type: This link is not a web page, so Hirelog can't read it. Please fill in the details yourself.
