@@ -30,6 +30,12 @@ gem 'omniauth-rails_csrf_protection', '~> 2.0'
 # Claude API (official SDK); each user brings their own key
 gem 'anthropic', '~> 2.20'
 
+# Markdown notes (raw HTML disabled, then sanitized)
+gem 'commonmarker', '~> 3.1'
+
+# Pagination
+gem 'pagy', '~> 43.8'
+
 # Windows does not include zoneinfo files, so bundle the tzinfo-data gem
 gem 'tzinfo-data', platforms: %i[ windows jruby ]
 

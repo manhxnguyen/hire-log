@@ -10,9 +10,40 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_13_092134) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_24_044717) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "companies", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.string "name", null: false
+    t.string "normalized_name", null: false
+    t.string "website", limit: 2048
+    t.string "domain"
+    t.string "location"
+    t.string "company_type"
+    t.integer "rating", limit: 2
+    t.text "notes"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id", "domain"], name: "index_companies_on_user_id_and_domain"
+    t.index ["user_id", "normalized_name"], name: "index_companies_on_user_id_and_normalized_name", unique: true
+    t.check_constraint "rating >= 1 AND rating <= 5", name: "companies_rating_range"
+  end
+
+  create_table "contacts", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "company_id"
+    t.string "name", null: false
+    t.string "linkedin_url", limit: 2048
+    t.string "email"
+    t.string "role", default: "other", null: false
+    t.text "notes"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["company_id"], name: "index_contacts_on_company_id"
+    t.index ["user_id", "name"], name: "index_contacts_on_user_id_and_name"
+  end
 
   create_table "identities", force: :cascade do |t|
     t.bigint "user_id", null: false
@@ -49,6 +80,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_13_092134) do
     t.index ["email_address"], name: "index_users_on_email_address", unique: true
   end
 
+  add_foreign_key "companies", "users"
+  add_foreign_key "contacts", "companies", on_delete: :nullify
+  add_foreign_key "contacts", "users"
   add_foreign_key "identities", "users"
   add_foreign_key "sessions", "users"
 end

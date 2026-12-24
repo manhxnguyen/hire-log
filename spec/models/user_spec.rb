@@ -3,12 +3,15 @@ RSpec.describe User do
     it { should have_many(:sessions).dependent(:delete_all) }
     it { should have_many(:identities).dependent(:delete_all) }
 
-    it 'deletes its sessions and identities with the user' do
+    it 'deletes everything the user owns' do
       user = create(:user)
       user.sessions.create!
       create(:identity, user:)
+      create(:contact, :with_company, user:)
 
-      expect { user.destroy! }.to change(Session, :count).by(-1).and change(Identity, :count).by(-1)
+      user.destroy!
+
+      expect([ Session, Identity, Contact, Company ].map(&:count)).to all(eq(0))
     end
   end
 

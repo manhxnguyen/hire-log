@@ -2,6 +2,21 @@
 en:
   activerecord:
     attributes:
+      company:
+        company_type: Type
+        location: Location
+        name: Name
+        notes: Notes
+        rating: Rating
+        website: Website
+      contact:
+        company: Company
+        company_id: Company
+        email: Email
+        linkedin_url: LinkedIn
+        name: Name
+        notes: Notes
+        role: Role
       user:
         anthropic_api_key: Claude API key
         email_address: Email
@@ -21,13 +36,75 @@ en:
               rejected: was rejected by Anthropic. Check that it is correct and active.
               unverifiable: could not be checked because Anthropic did not respond. Please try again.
     models:
+      company: Company
+      contact: Contact
       user: User
+  companies:
+    create:
+      created: Company added.
+    destroy:
+      destroyed: Company deleted.
+    edit:
+      title: Edit %{name}
+    index:
+      empty:
+        body: Add the companies you are interested in, with a rating and your notes.
+        heading: No companies yet
+      new: New company
+      search: Search by name
+      title: Companies
+    new:
+      title: New company
+    rating:
+      label: "%{rating} out of 5"
+    show:
+      delete_confirm: Delete this company? Its contacts are kept.
+      no_contacts: No contacts at this company yet.
+    update:
+      updated: Company saved.
+  contacts:
+    create:
+      created: Contact added.
+    destroy:
+      destroyed: Contact deleted.
+    edit:
+      title: Edit %{name}
+    form:
+      no_company: No company
+    index:
+      empty:
+        body: Keep track of the recruiters, referrers and interviewers you talk to.
+        heading: No contacts yet
+      new: New contact
+      search: Search by name or email
+      title: Contacts
+    new:
+      title: New contact
+    show:
+      delete_confirm: Delete this contact?
+    update:
+      updated: Contact saved.
   dashboard:
     show:
       empty:
         body: Soon you will be able to paste a job URL here, and Hirelog will save the application and fill in the details for you.
         heading: No applications yet
       title: Dashboard
+  enums:
+    company:
+      company_type:
+        direct: Direct employer
+        staffing_agency: Staffing agency
+    contact:
+      role:
+        hr: HR
+        interviewer: Interviewer
+        other: Other
+        recruiter: Recruiter
+        referrer: Referrer
+  errors:
+    messages:
+      invalid_url: is not a valid web address
   layouts:
     breadcrumbs:
       label: Breadcrumb
@@ -51,6 +128,8 @@ en:
       label: Account menu
       sign_out: Sign out
   navigation:
+    companies: Companies
+    contacts: Contacts
     dashboard: Dashboard
     settings: Settings
   omniauth_callbacks:
@@ -132,6 +211,11 @@ en:
     saved: Settings saved.
     title: Settings
   shared:
+    actions:
+      cancel: Cancel
+      delete: Delete
+      edit: Edit
+      save: Save
     form_errors:
       heading:
         one: 'Please fix this error:'
@@ -139,3 +223,15 @@ en:
     google_sign_in:
       continue: Continue with Google
       or: or
+    markdown_hint: Markdown is supported.
+    no_notes: No notes.
+    not_set: Not set
+    pagination:
+      info: "%{from}–%{to} of %{count}"
+      label: Pagination
+      next: Next page
+      page: Page %{page} of %{pages}
+      previous: Previous page
+    search:
+      no_results: Nothing matches your search.
+      submit: Search

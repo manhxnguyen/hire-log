@@ -1,0 +1,41 @@
+<%# locals: (company:) %>
+<%= render 'shared/form_errors', record: company %>
+
+<%= form_with model: company, class: 'flex flex-col gap-2' do |form| %>
+  <fieldset class="fieldset">
+    <%= form.label :name, class: 'fieldset-legend' %>
+    <%= form.text_field :name, required: true, autofocus: company.new_record?, maxlength: Company::NAME_MAX_LENGTH, class: 'input w-full' %>
+  </fieldset>
+
+  <div class="grid gap-x-4 sm:grid-cols-2">
+    <fieldset class="fieldset">
+      <%= form.label :website, class: 'fieldset-legend' %>
+      <%= form.text_field :website, inputmode: 'url', placeholder: 'https://example.com',
+                          maxlength: SafeUrlValidator::MAX_LENGTH, class: 'input w-full' %>
+    </fieldset>
+    <fieldset class="fieldset">
+      <%= form.label :location, class: 'fieldset-legend' %>
+      <%= form.text_field :location, maxlength: Company::LOCATION_MAX_LENGTH, class: 'input w-full' %>
+    </fieldset>
+    <fieldset class="fieldset">
+      <%= form.label :company_type, class: 'fieldset-legend' %>
+      <%= form.select :company_type, enum_options(Company, :company_type), { include_blank: t('shared.not_set') }, class: 'select w-full' %>
+    </fieldset>
+    <fieldset class="fieldset">
+      <%= form.label :rating, class: 'fieldset-legend' %>
+      <%= form.select :rating, Company::RATINGS.map { [ t('companies.rating.label', rating: it), it ] },
+                      { include_blank: t('shared.not_set') }, class: 'select w-full' %>
+    </fieldset>
+  </div>
+
+  <fieldset class="fieldset">
+    <%= form.label :notes, class: 'fieldset-legend' %>
+    <%= form.textarea :notes, rows: 6, maxlength: Company::NOTES_MAX_LENGTH, class: 'textarea w-full' %>
+    <p class="label"><%= t('shared.markdown_hint') %></p>
+  </fieldset>
+
+  <div class="flex justify-end gap-2">
+    <%= link_to t('shared.actions.cancel'), (company.persisted? ? company_path(company) : companies_path), class: 'btn btn-ghost' %>
+    <%= form.submit t('shared.actions.save'), class: 'btn btn-primary' %>
+  </div>
+<% end %>

@@ -1,0 +1,47 @@
+<% content_for :title, t('.title') %>
+<% add_breadcrumb t('.title') %>
+
+<section class="mx-auto max-w-5xl">
+  <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+    <h1 class="text-2xl font-bold"><%= t('.title') %></h1>
+    <%= link_to new_company_path, class: 'btn btn-primary' do %>
+      <i class="fa-solid fa-plus" aria-hidden="true"></i> <%= t('.new') %>
+    <% end %>
+  </div>
+
+  <% if @pagy.count.zero? && params[:q].blank? %>
+    <%= render 'shared/empty_state', icon: 'fa-building', heading: t('.empty.heading'), body: t('.empty.body') %>
+  <% else %>
+    <%= render 'shared/search_form', url: companies_path, placeholder: t('.search') %>
+
+    <% if @companies.empty? %>
+      <p class="mt-6 text-base-content/70"><%= t('shared.search.no_results') %></p>
+    <% else %>
+      <div class="mt-4 overflow-x-auto rounded-box border border-base-300">
+        <table class="table">
+          <thead>
+            <tr>
+              <th scope="col"><%= Company.human_attribute_name(:name) %></th>
+              <th scope="col"><%= Company.human_attribute_name(:company_type) %></th>
+              <th scope="col"><%= Company.human_attribute_name(:location) %></th>
+              <th scope="col"><%= Company.human_attribute_name(:rating) %></th>
+              <th scope="col"><%= Company.human_attribute_name(:website) %></th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @companies.each do |company| %>
+              <tr class="hover:bg-base-200">
+                <th scope="row"><%= link_to company.name, company, class: 'link link-hover break-words' %></th>
+                <td><%= enum_label(Company, :company_type, company.company_type) %></td>
+                <td><%= company.location %></td>
+                <td><%= render 'companies/rating', rating: company.rating %></td>
+                <td><%= render 'shared/external_link', url: company.website, label: company.domain if company.website %></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+      <%= render 'shared/pagination', pagy: @pagy %>
+    <% end %>
+  <% end %>
+</section>

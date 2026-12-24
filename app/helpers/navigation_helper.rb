@@ -5,11 +5,15 @@ module NavigationHelper
   def nav_items
     [
       NavItem.new(label: t('navigation.dashboard'), icon: 'fa-gauge-high', path: root_path),
+      NavItem.new(label: t('navigation.companies'), icon: 'fa-building', path: companies_path),
+      NavItem.new(label: t('navigation.contacts'), icon: 'fa-address-book', path: contacts_path),
       NavItem.new(label: t('navigation.settings'), icon: 'fa-gear', path: settings_path)
     ]
   end
 
+  # Active on the item's page and everything below it (/companies/1/edit → Companies).
   def nav_link_classes(path)
-    current_page?(path) ? 'menu-active' : nil
+    active = path == root_path ? current_page?(path) : request.path == path || request.path.start_with?("#{path}/")
+    'menu-active' if active
   end
 end

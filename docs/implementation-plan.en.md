@@ -35,7 +35,7 @@
 | Search | pg_search 2.4.0 | |
 | LLM | anthropic 2.20.0 | |
 | HTTP fetch | ssrf_filter 1.6.0 (+ Net::HTTP), nokogiri 1.19.7 | |
-| Content | commonmarker 3.0.1 (Markdown → HTML, raw HTML off), reverse_markdown (ATS HTML → Markdown) | |
+| Content | commonmarker 3.1.0 (Markdown → HTML, raw HTML off), reverse_markdown (ATS HTML → Markdown) | |
 | Pagination | pagy 43.x | |
 | Export | prawn 2.5.0, prawn-table 0.2.2, rubyzip 3.7.1, Noto Sans TTF font (Unicode/Vietnamese) | |
 | i18n | rails-i18n (vi defaults), i18n-tasks 1.2.1 | |
