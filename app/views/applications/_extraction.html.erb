@@ -1,0 +1,22 @@
+<%# locals: (application:) %>
+<%# Progress of reading the job page, or why it did not work. Hidden once it is done. %>
+<% shown = application.extraction_status && !application.extraction_done? %>
+<div role="status" id="extraction" class="<%= 'hidden' unless shown %>">
+  <% if shown %>
+    <div class="flex flex-wrap items-center gap-3 rounded-box border border-base-300 p-4">
+      <%= extraction_badge(application.extraction_status) %>
+      <p class="min-w-0 flex-1 basis-60">
+        <% if application.extraction_in_progress? %>
+          <%= t('applications.extraction.in_progress') %>
+        <% elsif application.extraction_error %>
+          <%= enum_label(Application, :extraction_error, application.extraction_error) %>
+        <% end %>
+      </p>
+      <% if application.extraction_retryable? %>
+        <%= button_to application_extraction_path(application), class: 'btn btn-sm' do %>
+          <i class="fa-solid fa-rotate-right" aria-hidden="true"></i> <%= t('applications.extraction.retry') %>
+        <% end %>
+      <% end %>
+    </div>
+  <% end %>
+</div>

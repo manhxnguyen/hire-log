@@ -3,6 +3,9 @@
 <%# The form changes before Turbo caches the page, so Back must reload it to match the URL. %>
 <% content_for :head, tag.meta(name: 'turbo-cache-control', content: 'no-cache') %>
 
+<%= turbo_refreshes_with method: :morph, scroll: :preserve %>
+<%= turbo_stream_from(*Application.list_stream(Current.user.id)) %>
+
 <section class="mx-auto max-w-5xl">
   <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
     <h1 class="text-2xl font-bold"><%= t('.title') %></h1>
@@ -12,7 +15,9 @@
   </div>
 
   <% if @no_applications %>
-    <%= render 'shared/empty_state', icon: 'fa-briefcase', heading: t('.empty.heading'), body: t('.empty.body') %>
+    <%= render 'shared/empty_state', icon: 'fa-briefcase', heading: t('.empty.heading'), body: t('.empty.body') do %>
+      <%= render 'application_imports/form', id: 'empty_import', css: 'mt-2 w-full max-w-xl' %>
+    <% end %>
   <% else %>
     <%= render 'applications/filter', filter: @filter, needs_import: @needs_import %>
 
@@ -36,7 +41,10 @@
           <tbody>
             <% @applications.each do |application| %>
               <tr class="hover:bg-base-200">
-                <th scope="row"><%= link_to application.title, application, class: 'link link-hover break-words' %></th>
+                <th scope="row">
+                  <%= link_to application_title(application), application, class: 'link link-hover break-words' %>
+                  <%= extraction_badge(application.extraction_status) if application.extraction_status && !application.extraction_done? %>
+                </th>
                 <td><%= link_to application.company.name, application.company, class: 'link link-hover' if application.company %></td>
                 <td><%= status_badge(application.status) %></td>
                 <td class="whitespace-nowrap"><%= l(application.applied_at) if application.applied_at %></td>

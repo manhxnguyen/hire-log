@@ -1,6 +1,6 @@
 <%# Turbo Stream target for flash messages (later PRs append here). %>
 <div id="flash" class="toast toast-end toast-top z-50" aria-live="polite">
-  <% { notice: 'alert-success', alert: 'alert-error' }.each do |type, css| %>
+  <% { notice: 'alert-success', warning: 'alert-warning', alert: 'alert-error' }.each do |type, css| %>
     <% if flash[type].present? %>
       <div role="alert" class="alert <%= css %> shadow" data-controller="flash">
         <span><%= flash[type] %></span>

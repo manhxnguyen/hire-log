@@ -4,7 +4,7 @@
 <%= form_with model: application, class: 'flex flex-col gap-2' do |form| %>
   <fieldset class="fieldset">
     <%= form.label :title, class: 'fieldset-legend' %>
-    <%= form.text_field :title, required: true, autofocus: application.new_record?, maxlength: Application::TITLE_MAX_LENGTH, class: 'input w-full' %>
+    <%= form.text_field :title, required: !application.extraction_status?, autofocus: application.new_record?, maxlength: Application::TITLE_MAX_LENGTH, class: 'input w-full' %>
   </fieldset>
 
   <div class="grid gap-x-4 sm:grid-cols-2">

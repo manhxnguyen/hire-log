@@ -11,7 +11,9 @@ Rails.application.routes.draw do
   resources :passwords, param: :token, only: %i[new create edit update]
 
   # Job applications, with the HR people / referrers and the interview rounds of each one.
+  post 'applications/import', to: 'application_imports#create', as: :application_imports
   resources :applications do
+    resource :extraction, only: :create, controller: 'application_extractions'
     resources :contacts, only: %i[create destroy], controller: 'application_contacts'
     resources :interview_rounds, except: %i[index show]
   end

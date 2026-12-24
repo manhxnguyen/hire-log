@@ -9,6 +9,23 @@ module ApplicationsHelper
     tag.span(enum_label(Application, :status, status), class: [ 'badge whitespace-nowrap', STATUS_BADGES.fetch(status) ])
   end
 
+  EXTRACTION_BADGES = {
+    'pending' => 'badge-ghost', 'processing' => 'badge-info', 'done' => 'badge-success',
+    'needs_review' => 'badge-warning', 'failed' => 'badge-error'
+  }.freeze
+
+  def extraction_badge(status)
+    tag.span(enum_label(Application, :extraction_status, status), class: [ 'badge whitespace-nowrap', EXTRACTION_BADGES.fetch(status) ])
+  end
+
+  # The saved title, or "Job at jobs.lever.co" until the title of a pasted URL is known.
+  def application_title(application)
+    return application.title_in_database if application.title_in_database
+
+    host = URI.parse(application.source_url_in_database).host.delete_prefix('www.') if application.source_url_in_database
+    host ? t('applications.untitled_at', host:) : t('applications.untitled')
+  end
+
   # Table header that sorts by a column; clicking the active one reverses it.
   def sort_header(filter, column, label)
     active = filter.sort == column

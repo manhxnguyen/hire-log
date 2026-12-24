@@ -85,7 +85,7 @@ RSpec.describe 'Applications' do
       expect(response).to redirect_to(application)
       expect(application).to have_attributes(
         user_id: user.id, status: 'applied', applied_at: Date.current, salary_currency: 'USD', source_url: 'https://jobs.example.com/1',
-        extraction_status: nil, normalized_url: nil
+        extraction_status: nil, normalized_url: 'https://jobs.example.com/1'
       )
       expect(application.user_edited_fields).to match_array(%w[title company_id salary_min salary_currency])
     end

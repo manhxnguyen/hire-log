@@ -2,6 +2,8 @@
 class Application < ApplicationRecord
   include UserOwned
   include TracksStatusHistory
+  include TracksExtraction
+  include BroadcastsApplicationRefreshes
 
   TITLE_MAX_LENGTH = 300
   DESCRIPTION_MAX_LENGTH = 100_000
@@ -29,8 +31,6 @@ class Application < ApplicationRecord
   enum :employment_type, %w[full_time contract contract_to_hire].index_by(&:itself), prefix: true, validate: { allow_nil: true }
   enum :source, %w[linkedin company_site referral job_board other].index_by(&:itself), prefix: true, validate: { allow_nil: true }
   enum :salary_period, %w[hour month year].index_by(&:itself), prefix: true, validate: { allow_nil: true }
-  enum :extraction_status, %w[pending processing done needs_review failed].index_by(&:itself),
-       prefix: :extraction, validate: { allow_nil: true }
 
   # Normalizations
   normalizes :title, with: ->(title) { title.squish.presence }
@@ -39,7 +39,8 @@ class Application < ApplicationRecord
   normalizes :salary_currency, with: ->(currency) { currency.strip.upcase.presence }
 
   # Validations
-  validates :title, presence: true, length: { maximum: TITLE_MAX_LENGTH }
+  validates :title, presence: true, unless: :extraction_status? # unknown until the job page is read
+  validates :title, length: { maximum: TITLE_MAX_LENGTH }
   validates :source_url, :official_url, safe_url: true
   validates :linkedin_url, safe_url: { hosts: %w[linkedin.com] }
   validates :description, length: { maximum: DESCRIPTION_MAX_LENGTH }
@@ -48,6 +49,10 @@ class Application < ApplicationRecord
   validates :salary_currency, format: { with: /\A[A-Z]{3}\z/, message: :invalid_currency }, allow_nil: true
   validate :salary_range_must_be_ordered
   validate :company_must_belong_to_user
+  validate :source_url_must_be_new, if: :will_save_change_to_normalized_url?
+
+  # Callbacks
+  before_validation -> { self.normalized_url = UrlNormalizer.call(source_url) }, if: :will_save_change_to_source_url?
 
   # Scopes
   scope :recent_activity, -> { order(last_activity_at: :desc, id: :desc) }
@@ -60,6 +65,13 @@ class Application < ApplicationRecord
   end
 
   private
+
+  # The unique index is the real guard; this gives the form a readable error (spec A3).
+  def source_url_must_be_new
+    return if normalized_url.nil?
+
+    errors.add(:source_url, :duplicate_url) if self.class.where(user_id:, normalized_url:).where.not(id:).exists?
+  end
 
   def salary_range_must_be_ordered
     return unless salary_min.is_a?(Numeric) && salary_max.is_a?(Numeric)

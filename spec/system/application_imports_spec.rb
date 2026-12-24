@@ -1,0 +1,53 @@
+RSpec.describe 'Pasting a job URL' do
+  # Broadcasts reach the browser only with a real cable adapter.
+  around do |example|
+    config = ActionCable.server.config
+    original = config.cable
+    config.cable = { 'adapter' => 'async' }
+    ActionCable.server.restart
+    example.run
+  ensure
+    config.cable = original
+    ActionCable.server.restart
+  end
+
+  def read_job(application)
+    perform_enqueued_jobs do
+      JobExtractionJob.perform_later(application)
+      yield
+    end
+  end
+
+  it 'adds the application and updates its status without a reload', :js do
+    sign_in create(:user)
+    within('#dashboard_import') do
+      fill_in 'Job URL', with: 'jobs.lever.co/acme/42'
+      click_on 'Save job'
+    end
+    expect(page).to have_css('h1', text: 'Job at jobs.lever.co')
+    expect(page).to have_css('#extraction .badge', text: 'Waiting')
+    expect(page).to have_css('turbo-cable-stream-source[connected]', visible: :all)
+    fill_in 'Or a new contact', with: 'Jane D'
+
+    read_job(Application.last) do
+      expect(page).to have_css('#extraction .badge', text: 'Needs manual import')
+      expect(page).to have_field('Or a new contact', with: 'Jane D')
+      expect(page).to have_text('Job saved.')
+    end
+  end
+
+  it 'refreshes the list, and leaves a URL being typed alone', :js do
+    user = create(:user)
+    application = create(:application, user:, title: nil, source_url: 'https://acme.com/jobs/1', extraction_status: 'pending')
+    sign_in user
+    click_on 'Applications'
+    expect(page).to have_css('td, th', text: 'Waiting')
+    expect(page).to have_css('turbo-cable-stream-source[connected]', visible: :all)
+    fill_in 'Job URL', with: 'https://acme.com/jo'
+
+    read_job(application) do
+      expect(page).to have_css('td, th', text: 'Needs manual import')
+      expect(page).to have_field('Job URL', with: 'https://acme.com/jo')
+    end
+  end
+end
