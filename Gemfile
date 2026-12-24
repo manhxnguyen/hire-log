@@ -33,6 +33,9 @@ gem 'anthropic', '~> 2.20'
 # Markdown notes (raw HTML disabled, then sanitized)
 gem 'commonmarker', '~> 3.1'
 
+# Fetches job pages without letting a URL reach private networks (SafeFetcher)
+gem 'ssrf_filter', '~> 1.6'
+
 # Pagination
 gem 'pagy', '~> 43.8'
 
