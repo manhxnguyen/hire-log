@@ -4,7 +4,9 @@ module TracksExtraction
   extend ActiveSupport::Concern
 
   # Why a job could not be read; the UI has a message for each.
-  EXTRACTION_ERRORS = %w[unavailable unexpected].freeze
+  EXTRACTION_ERRORS = %w[
+    unavailable unexpected blocked needs_javascript not_found unreachable too_large unsupported_type forbidden_address
+  ].freeze
   STALLED_AFTER = 5.minutes
 
   included do

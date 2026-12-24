@@ -1,16 +1,20 @@
-# Reads a job's details from its URL. For now it only moves the status: fetching pages and
-# filling in the fields come with SafeFetcher and the extractors (M3/02–M3/04).
+# Reads a job's details from its URL (see JobExtraction::Run).
 class JobExtractionJob < ApplicationJob
   queue_as :extraction
   limits_concurrency to: 2, key: ->(application) { "user_#{application.user_id}" }
 
   discard_on ActiveJob::DeserializationError # the application was deleted
+  retry_on SafeFetcher::TemporaryError, attempts: 3, wait: :polynomially_longer do |job, error|
+    job.arguments.first.finish_extraction!('failed', error: error.reason)
+  end
 
   def perform(application)
     return unless application.extraction_in_progress? # already handled by another run
 
     application.update!(extraction_status: 'processing')
-    application.finish_extraction!('needs_review', error: 'unavailable')
+    JobExtraction::Run.call(application)
+  rescue SafeFetcher::TemporaryError
+    raise # retried above; the application stays "processing" meanwhile
   rescue StandardError
     application.finish_extraction!('failed', error: 'unexpected')
     raise

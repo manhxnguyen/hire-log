@@ -12,6 +12,7 @@ RSpec.describe 'Pasting a job URL' do
   end
 
   def read_job(application)
+    stub_page(application.source_url, status: 403)
     perform_enqueued_jobs do
       JobExtractionJob.perform_later(application)
       yield
