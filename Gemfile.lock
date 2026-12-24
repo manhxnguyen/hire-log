@@ -1,6 +1,7 @@
 GEM
   remote: https://rubygems.org/
   specs:
+    Ascii85 (3.0.0)
     action_text-trix (2.1.21)
       railties
     actioncable (8.1.4.1)
@@ -77,6 +78,7 @@ GEM
       uri (>= 0.13.1)
     addressable (2.10.0)
       public_suffix (>= 2.0.2, < 8.0)
+    afm (1.0.1)
     anonymous_loader (0.1.5)
       version_gem (~> 1.1, >= 1.1.17)
     anthropic (2.20.0)
@@ -90,7 +92,7 @@ GEM
     base64 (0.3.0)
     bcrypt (3.1.22)
     bcrypt_pbkdf (1.1.2)
-    bigdecimal (4.1.3)
+    bigdecimal (3.3.1)
     bindex (0.8.1)
     bootsnap (1.27.1)
       msgpack (~> 1.5)
@@ -127,6 +129,7 @@ GEM
       bigdecimal
       rexml
     crass (1.0.10)
+    csv (3.3.9)
     cuprite (1.0)
       capybara (~> 3.0)
       ferrum (~> 1.0)
@@ -166,6 +169,7 @@ GEM
     globalid (1.5.0)
       activesupport (>= 6.1)
     hashdiff (1.3.0)
+    hashery (2.2.2)
     hashie (6.1.0)
       logger
     highline (3.1.2)
@@ -316,6 +320,12 @@ GEM
     parser (3.3.14.0)
       ast (~> 2.4.1)
       racc
+    pdf-core (0.10.0)
+    pdf-reader (2.17.0)
+      Ascii85 (>= 1.0, < 4.0, != 2.0.0)
+      afm (>= 0.2.1, < 2)
+      hashery (~> 2.0)
+      ttfunk
     pg (1.7.1)
     pg (1.7.1-aarch64-linux)
     pg (1.7.1-aarch64-linux-musl)
@@ -327,6 +337,12 @@ GEM
       activesupport (>= 8.0)
     pp (0.6.4)
       prettyprint
+    prawn (2.5.0)
+      matrix (~> 0.4)
+      pdf-core (~> 0.10.0)
+      ttfunk (~> 1.8)
+    prawn-table (0.2.2)
+      prawn (>= 1.3.0, < 3.0.0)
     prettyprint (0.2.1)
     prism (2.3.0)
     prism (2.3.0-aarch64-linux-gnu)
@@ -507,6 +523,8 @@ GEM
     thruster (0.1.29-x86_64-linux)
     timeout (0.6.1)
     tsort (0.2.0)
+    ttfunk (1.8.0)
+      bigdecimal (~> 3.1)
     turbo-rails (2.0.23)
       actionpack (>= 7.1.0)
       railties (>= 7.1.0)
@@ -558,6 +576,7 @@ DEPENDENCIES
   bundler-audit
   capybara (~> 3.40)
   commonmarker (~> 3.1)
+  csv (~> 3.3)
   cuprite (~> 1.0)
   debug
   factory_bot_rails (~> 6.5)
@@ -570,8 +589,11 @@ DEPENDENCIES
   omniauth-google-oauth2 (~> 1.2)
   omniauth-rails_csrf_protection (~> 2.0)
   pagy (~> 43.8)
+  pdf-reader (~> 2.17)
   pg (~> 1.1)
   pg_search (~> 2.4)
+  prawn (~> 2.5)
+  prawn-table (~> 0.2.2)
   propshaft
   puma (>= 5.0)
   rails (~> 8.1.4, >= 8.1.4.1)
@@ -594,6 +616,7 @@ DEPENDENCIES
   webmock (~> 5.1)
 
 CHECKSUMS
+  Ascii85 (3.0.0) sha256=84b4fe7bf61e0ca1e24e03fac3fa3663c6e18bb96576d1101c0d27712f96925d
   action_text-trix (2.1.21) sha256=819376b7972a2f6a94263b66aa9199efd16a1349999aefb83ca691cb33dca982
   actioncable (8.1.4.1) sha256=007670f7297973e94809e9f32a56624a7aa60b6e9d6696cd078064ce86d1c7fc
   actionmailbox (8.1.4.1) sha256=18b43dd842bf3a3e31b8e38b7917c21e48c128fc8b263c893481cc66ee1a8f78
@@ -607,6 +630,7 @@ CHECKSUMS
   activestorage (8.1.4.1) sha256=0f4e2f114f3584723a80a2c089aacc6170e765a0b2c385c9782e26ed78f05c66
   activesupport (8.1.4.1) sha256=16ac4f341ca65c85a1fcdb8ac73f68891aae9e3c4a6f9c3a27daed8b00017ed7
   addressable (2.10.0) sha256=5e13b9c001adf01dd65ad6e0d2a91d2bc07885c0ff2b83f48cbcd95e08d9de62
+  afm (1.0.1) sha256=4fc98c6ea9cad60c25ae12bad517513b0d6fdbedc099e25be88bf47977b7d879
   anonymous_loader (0.1.5) sha256=c96a4a1b5f49f320037fae63e931ac15b3823686e4f0ee6f24f75a0ade4227cb
   anthropic (2.20.0) sha256=a6f6eb25e69069479418e758a4247d8f4354c05cc99594f0c3c3fc0b14a8d940
   ast (2.4.3) sha256=954615157c1d6a382bc27d690d973195e79db7f55e9765ac7c481c60bdb4d383
@@ -614,7 +638,7 @@ CHECKSUMS
   base64 (0.3.0) sha256=27337aeabad6ffae05c265c450490628ef3ebd4b67be58257393227588f5a97b
   bcrypt (3.1.22) sha256=1f0072e88c2d705d94aff7f2c5cb02eb3f1ec4b8368671e19112527489f29032
   bcrypt_pbkdf (1.1.2) sha256=c2414c23ce66869b3eb9f643d6a3374d8322dfb5078125c82792304c10b94cf6
-  bigdecimal (4.1.3) sha256=61ebe1e5e559bdc3cc6f2c0ee7f427321fc838f59611c294356eb04d6e21cf66
+  bigdecimal (3.3.1) sha256=eaa01e228be54c4f9f53bf3cc34fe3d5e845c31963e7fcc5bedb05a4e7d52218
   bindex (0.8.1) sha256=7b1ecc9dc539ed8bccfc8cb4d2732046227b09d6f37582ff12e50a5047ceb17e
   bootsnap (1.27.1) sha256=edb8a9b07cec3f0ae9471035a2ec9309abddaa2cbe68d65bf6f2a9701bce4676
   brakeman (8.1.1) sha256=a038d25ef911be910171222d2355e11ff5b5048cc4e2f08e7a4c11eccd4f418a
@@ -634,6 +658,7 @@ CHECKSUMS
   connection_pool (3.0.3) sha256=e0f8ee3ee0039396753e06e8a2dde0ef028e40f7df29e97f57da7577c489cb5e
   crack (1.0.1) sha256=ff4a10390cd31d66440b7524eb1841874db86201d5b70032028553130b6d4c7e
   crass (1.0.10) sha256=2265b74cc2ed5ebce23a0253fc51041ed37049bd48ad9669d330fd1b036306f1
+  csv (3.3.9) sha256=47e18b181c09dcff6e2dfb161fefffcfa0c595883d417106f9e474f5e87d8ca7
   cuprite (1.0) sha256=f885cd18364a120374766da4a5fa19b33aaddd520728c1b907e9c8d4f0e7224d
   date (3.7.0) sha256=8676f1f164308c4c8f93d7123559f3b7ac05663e91d19787b1b511d7fa78cbd0
   debug (1.13.2) sha256=6f55c806b0aec498cd021c177906c0f59ce974a3654715d27139a0572eea166b
@@ -653,6 +678,7 @@ CHECKSUMS
   fugit (1.14.0) sha256=e311a9cc85a54bb67649df45060e721282a1e2c8ebad40e41874a3a7d576f37e
   globalid (1.5.0) sha256=2b38ddb12f0765feba4a38b71032d8917ee341aaec0931f5d362eb5b192de4a3
   hashdiff (1.3.0) sha256=0b6724b8f3fef3961acc09489b175698ce0b7fd22c9cc5aa559d280cc6b65649
+  hashery (2.2.2) sha256=786b64d98ecb889caa854c7dc916ee016a87c817a7af0dd8d0df66bb585f19e5
   hashie (6.1.0) sha256=21977b474571c697bbefae8053f8346013bcbf4e777b33d8a725a7dd6732b86d
   highline (3.1.2) sha256=67cbd34d19f6ef11a7ee1d82ffab5d36dfd5b3be861f450fc1716c7125f4bb4a
   i18n (1.15.2) sha256=00f9eb62412fe593b2a65a97daa75300d37abb8f7202ec748e94b6d46a9dd1b5
@@ -705,6 +731,8 @@ CHECKSUMS
   pagy (43.8.15) sha256=b0634220d4a212ef0bb7abf081496cc063e1310b0147c10a49e3df5d736c56e4
   parallel (2.3.0) sha256=f75a3e904101ce6a1ccb6b8dc800cbafd42166d83330192438dcf29395167a6f
   parser (3.3.14.0) sha256=62f8f76af7b919425ee2d811880e9dcb8011ab40bfd59970dfb583141697e58f
+  pdf-core (0.10.0) sha256=0a5d101e2063c01e3f941e1ee47cbb97f1adfc1395b58372f4f65f1300f3ce91
+  pdf-reader (2.17.0) sha256=c11077c58e9b8ec198e35b455b159e9ecdd5e5820dcfd602d6759dc5632e1019
   pg (1.7.1) sha256=e03adf331a67554b3123289a562878089f630d434a00c6980098ef54c2a70f42
   pg (1.7.1-aarch64-linux) sha256=0f948a6a3d9d2efe22bbcd85a41d43b7dc2e576da18f6348c014fece0fed6c5b
   pg (1.7.1-aarch64-linux-musl) sha256=6b4c95bba9eedd44d59675406b51bc52533bdc8cdccbe2efb06266117d053993
@@ -713,6 +741,8 @@ CHECKSUMS
   pg (1.7.1-x86_64-linux-musl) sha256=989fede0ee7968e1254533c7e72aead89bdf82b7e8bc0d2e437b75d82b24b968
   pg_search (2.4.0) sha256=8b0b518aad9d0dcb507f7de35c0145d495c0dbe3c6e0babeeb3b226b5981ccaf
   pp (0.6.4) sha256=dfcb0fce700c41456265922884f9fe195d7fbb0674a3578e6c0f69588e82b570
+  prawn (2.5.0) sha256=f4e20e3b4f30bf5b9ae37dad15eb421831594553aa930b2391b0fa0a99c43cb6
+  prawn-table (0.2.2) sha256=336d46e39e003f77bf973337a958af6a68300b941c85cb22288872dc2b36addb
   prettyprint (0.2.1) sha256=d555d57ea6d7cf001d4774b693546a6bd88bec1e778ddffb5c60b68ceec4b7d4
   prism (2.3.0) sha256=1a12f07cfc8627ae13036759d3b02347752badaadd596a2e98b88d12f38d3ad3
   prism (2.3.0-aarch64-linux-gnu) sha256=ff27b3b05bed81018e58ea5f2ecf581105e1e674364317e917546146d559a4d6
@@ -781,6 +811,7 @@ CHECKSUMS
   thruster (0.1.29-x86_64-linux) sha256=8559f4a6a2b898c3b33a7bf22871b3317d8af90804ea6e55f53a767b3590c8ce
   timeout (0.6.1) sha256=78f57368a7e7bbadec56971f78a3f5ecbcfb59b7fcbb0a3ed6ddc08a5094accb
   tsort (0.2.0) sha256=9650a793f6859a43b6641671278f79cfead60ac714148aabe4e3f0060480089f
+  ttfunk (1.8.0) sha256=a7cbc7e489cc46e979dde04d34b5b9e4f5c8f1ee5fc6b1a7be39b829919d20ca
   turbo-rails (2.0.23) sha256=ee0d90733aafff056cf51ff11e803d65e43cae258cc55f6492020ec1f9f9315f
   tzinfo (2.0.6) sha256=8daf828cc77bcf7d63b0e3bdb6caa47e2272dcfaf4fbfe46f8c3a9df087a829b
   unicode-display_width (3.3.0) sha256=4b7aa66a4b11db50f6f7e98411215cd0dd10eaecb665d36eec5bcacb3fa0b613

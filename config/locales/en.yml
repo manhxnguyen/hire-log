@@ -8,6 +8,7 @@ en:
         company: Company
         company_id: Company
         company_name: Company
+        created_at: Added on
         description: Job description
         employment_type: Employment type
         last_activity_at: Last activity
@@ -286,6 +287,10 @@ en:
         other: Other
         recruiter: Recruiter
         referrer: Referrer
+    export:
+      format:
+        csv: CSV
+        pdf: PDF
     interview_round:
       interview_type:
         behavioral: Behavioral
@@ -306,6 +311,22 @@ en:
       duplicate_url: is already saved in another of your applications
       invalid_currency: must be a 3-letter code such as USD
       invalid_url: is not a valid web address
+  exports:
+    create: Export %{type}
+    download:
+      one: Download %{type} (1 application)
+      other: Download %{type} (%{count} applications)
+    failed: "%{type} export failed. Please try again."
+    pdf:
+      created:
+        one: Created %{time} · 1 application
+        other: Created %{time} · %{count} applications
+      period: Period
+      search: Search
+      title: Job applications
+    preparing: Preparing %{type}…
+    rate_limited: Too many exports at once. Please try again in a minute.
+    remove: Remove this export
   interview_rounds:
     add: Add round
     delete: Delete %{name}

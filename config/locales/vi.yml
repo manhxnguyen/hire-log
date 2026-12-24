@@ -8,6 +8,7 @@ vi:
         company: Công ty
         company_id: Công ty
         company_name: Công ty
+        created_at: Ngày thêm
         description: Mô tả công việc
         employment_type: Hình thức
         last_activity_at: Hoạt động gần nhất
@@ -286,6 +287,10 @@ vi:
         other: Khác
         recruiter: Nhà tuyển dụng
         referrer: Người giới thiệu
+    export:
+      format:
+        csv: CSV
+        pdf: PDF
     interview_round:
       interview_type:
         behavioral: Hành vi
@@ -306,6 +311,20 @@ vi:
       duplicate_url: đã được lưu ở một đơn ứng tuyển khác của bạn
       invalid_currency: phải là mã 3 chữ cái, ví dụ USD
       invalid_url: không phải địa chỉ web hợp lệ
+  exports:
+    create: Xuất %{type}
+    download:
+      other: Tải %{type} (%{count} đơn)
+    failed: Xuất %{type} thất bại. Vui lòng thử lại.
+    pdf:
+      created:
+        other: Tạo lúc %{time} · %{count} đơn
+      period: Khoảng thời gian
+      search: Tìm kiếm
+      title: Danh sách đơn ứng tuyển
+    preparing: Đang chuẩn bị %{type}…
+    rate_limited: Bạn xuất quá nhiều lần liên tiếp. Vui lòng thử lại sau một phút.
+    remove: Xoá file xuất này
   interview_rounds:
     add: Thêm vòng
     delete: Xoá %{name}

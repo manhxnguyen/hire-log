@@ -36,6 +36,11 @@ gem 'commonmarker', '~> 3.1'
 # Job descriptions from job boards: HTML → Markdown
 gem 'reverse_markdown', '~> 3.1'
 
+# Exports: CSV and PDF of the filtered list
+gem 'csv', '~> 3.3'
+gem 'prawn', '~> 2.5'
+gem 'prawn-table', '~> 0.2.2'
+
 # Full-text search in PostgreSQL (Search::Applications)
 gem 'pg_search', '~> 2.4'
 
@@ -96,6 +101,8 @@ group :development do
 end
 
 group :test do
+  gem 'pdf-reader', '~> 2.17' # text of generated PDFs
+
   gem 'shoulda-matchers', '~> 8.0'
   gem 'capybara', '~> 3.40'
   gem 'cuprite', '~> 1.0'

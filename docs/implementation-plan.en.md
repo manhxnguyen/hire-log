@@ -289,11 +289,11 @@ Paste URL ─► Applications::CreateFromUrl
 ## 8. Milestone 6 — Export + Dashboard + Account
 
 ### PR `m6/01-exports` · L
-- `exports` table (`user`, `format` (`csv` / `pdf` / `full`), `filters` jsonb, `status`, `error`, `row_count`) + Active Storage attachment (local disk in dev).
-- "Export CSV" / "Export PDF" buttons post the **current filter params** → create Export → `ExportJob` (**always background**, spec A15) → Turbo Stream replaces "Preparing…" with a download link.
-- `Exports::Csv`: one row per application. Formula-injection guard: cells starting with `= + - @ \t \r` get a `'` prefix.
+- `exports` table (`user`, `format` (`csv` / `pdf`; `full` comes with M6/03), `filters` jsonb, `status`, `row_count`) + Active Storage attachment (local disk in dev).
+- "Export CSV" / "Export PDF" buttons post the **current filter params** → create Export → `ExportJob` (**always background**, spec A15) → the list and board refresh themselves (the same Turbo morph refresh as other changes) and "Preparing…" becomes a download link. The last three exports of the day are shown.
+- `Exports::Csv`: one row per application. Formula-injection guard: cells starting with `= + - @ \t \r` get a `'` prefix. The job description is left out: it does not fit in a spreadsheet cell.
 - `Exports::Pdf` (Prawn + prawn-table, **embedded Noto Sans** so Vietnamese UI labels and Unicode names render): a table of applications, each followed by its interview rounds. The header shows the filters used and the generation time.
-- Downloads go through `ExportsController#download` scoped to `Current.user` (no public blob URLs). A recurring Solid Queue job purges exports older than 24 h.
+- Downloads go through `ExportsController#download` scoped to `Current.user` (no public blob URLs: Active Storage's own routes are off). A recurring Solid Queue job purges exports older than 24 h.
 
 **Tests:** CSV content and the formula guard; PDF generated (text extraction contains the expected titles); filter parity (export rows = filtered index rows); IDOR on download; the job failure path.
 

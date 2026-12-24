@@ -289,11 +289,11 @@ Dán URL ─► Applications::CreateFromUrl
 ## 8. Milestone 6 — Export + Dashboard + Tài khoản
 
 ### PR `m6/01-exports` · L
-- Bảng `exports` (`user`, `format` (`csv` / `pdf` / `full`), `filters` jsonb, `status`, `error`, `row_count`) + Active Storage attachment (lưu trên disk ở dev).
-- Nút "Export CSV" / "Export PDF" gửi **tham số bộ lọc hiện tại** → tạo Export → `ExportJob` (**luôn chạy nền**, spec A15) → Turbo Stream thay "Đang chuẩn bị…" bằng link tải.
-- `Exports::Csv`: mỗi đơn một dòng. Chống formula injection: ô bắt đầu bằng `= + - @ \t \r` được thêm `'` ở đầu.
+- Bảng `exports` (`user`, `format` (`csv` / `pdf`; `full` thêm ở M6/03), `filters` jsonb, `status`, `row_count`) + Active Storage attachment (lưu trên disk ở dev).
+- Nút "Export CSV" / "Export PDF" gửi **tham số bộ lọc hiện tại** → tạo Export → `ExportJob` (**luôn chạy nền**, spec A15) → bảng và Kanban tự làm mới (cùng cơ chế Turbo morph như các thay đổi khác), "Đang chuẩn bị…" thành link tải. Hiện ba export gần nhất trong ngày.
+- `Exports::Csv`: mỗi đơn một dòng. Chống formula injection: ô bắt đầu bằng `= + - @ \t \r` được thêm `'` ở đầu. Không có mô tả công việc vì quá dài cho một ô bảng tính.
 - `Exports::Pdf` (Prawn + prawn-table, **nhúng font Noto Sans** để hiện đúng nhãn tiếng Việt và tên có ký tự Unicode): bảng các đơn, dưới mỗi đơn là các vòng phỏng vấn. Phần đầu ghi bộ lọc đã dùng và thời điểm tạo.
-- Tải file qua `ExportsController#download`, giới hạn theo `Current.user` (không dùng URL blob công khai). Một recurring job của Solid Queue xoá các export cũ hơn 24 giờ.
+- Tải file qua `ExportsController#download`, giới hạn theo `Current.user` (không có URL blob công khai: đã tắt route của Active Storage). Một recurring job của Solid Queue xoá các export cũ hơn 24 giờ.
 
 **Test:** nội dung CSV và cơ chế chống formula; PDF được tạo (text trích ra có các tiêu đề mong đợi); số dòng export khớp với danh sách đang lọc; IDOR khi tải file; luồng job thất bại.
 
