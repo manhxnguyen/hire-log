@@ -102,7 +102,8 @@ group :development do
 end
 
 group :test do
-  gem 'pdf-reader', '~> 2.17' # text of generated PDFs
+  # Off until CVE-2026-159134 is fixed in a release (> 2.17.0); spec/services/exports/pdf_spec.rb needs it.
+  # gem 'pdf-reader', '~> 2.17' # text of generated PDFs
 
   gem 'shoulda-matchers', '~> 8.0'
   gem 'capybara', '~> 3.40'
