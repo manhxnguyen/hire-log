@@ -2,4 +2,7 @@
 # CVEs that are not relevant to the application can be enumerated on the ignore list below.
 
 ignore:
-  - CVE-THAT-DOES-NOT-APPLY
+  # pdf-reader <= 2.17.0: a crafted PDF can exhaust the CPU. No patched release yet.
+  # We only use it in specs, on PDFs the app generated itself, and it is not in the production image.
+  # Remove this line once a version after 2.17.0 is out, and update the gem.
+  - CVE-2026-159134
