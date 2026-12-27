@@ -28,7 +28,7 @@ gem 'omniauth-google-oauth2', '~> 1.2'
 gem 'omniauth-rails_csrf_protection', '~> 2.0'
 
 # Claude API (official SDK); each user brings their own key
-gem 'anthropic', '~> 2.20'
+gem 'anthropic', '~> 2.25'
 
 # Markdown notes (raw HTML disabled, then sanitized)
 gem 'commonmarker', '~> 3.1'
