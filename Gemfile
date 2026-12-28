@@ -90,7 +90,7 @@ group :development, :test do
   gem 'bullet', '~> 8.3'
 
   # Missing/unused translation keys [https://github.com/glebm/i18n-tasks]
-  gem 'i18n-tasks', '~> 1.2', require: false
+  gem 'i18n-tasks', '~> 1.3', require: false
 end
 
 group :development do
