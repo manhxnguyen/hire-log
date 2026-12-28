@@ -108,7 +108,7 @@ group :test do
   gem 'shoulda-matchers', '~> 8.0'
   gem 'capybara', '~> 3.40'
   gem 'cuprite', '~> 1.0'
-  gem 'webmock', '~> 5.1'
+  gem 'webmock', '~> 6.0'
   gem 'vcr', '~> 6.4'
 end
 
