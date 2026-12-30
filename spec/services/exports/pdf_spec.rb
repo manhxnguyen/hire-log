@@ -1,5 +1,4 @@
-# Skipped while the pdf-reader gem is commented out in the Gemfile (CVE-2026-159134)
-RSpec.describe Exports::Pdf, skip: 'needs a PDF text reader' do
+RSpec.describe Exports::Pdf do
   let(:user) { create(:user) }
 
   def reader(**filters)
